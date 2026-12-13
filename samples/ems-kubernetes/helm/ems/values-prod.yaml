@@ -1,0 +1,17 @@
+replicaCount: 3
+config:
+  logLevel: Warning
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+  limits:
+    memory: 1Gi
+autoscaling:
+  minReplicas: 3
+  maxReplicas: 10
+pdb:
+  minAvailable: 2
+gateway:
+  enabled: true
+  hostname: ems.example.com

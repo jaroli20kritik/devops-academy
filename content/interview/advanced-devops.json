@@ -1,0 +1,68 @@
+{
+  "module": "advanced-devops",
+  "questions": [
+    {
+      "id": "advanced-devops-1",
+      "level": "basic",
+      "question": "Terraform state file kyun important hai?",
+      "answer": "State real resources ka record hai jisse Terraform plan banata hai. Kho gayi to Terraform resources ko pehchaan nahi paata; team mein remote backend (Azure Storage) + locking, aur state mein secrets ho sakte hain — access restrict karo.",
+      "lesson": "advanced-devops/terraform/terraform-state-modules-and-ci"
+    },
+    {
+      "id": "advanced-devops-2",
+      "level": "basic",
+      "question": "GitOps mein push-based CD se kya alag hai?",
+      "answer": "Push CD mein pipeline cluster credentials se deploy karta hai. GitOps mein cluster ke andar agent (Argo CD) Git ko watch karke khud sync karta hai — CI ko cluster access nahi chahiye, drift automatically theek hota hai.",
+      "lesson": "advanced-devops/gitops/gitops-with-argo-cd"
+    },
+    {
+      "id": "advanced-devops-3",
+      "level": "basic",
+      "question": "Blue-green aur canary mein farak?",
+      "answer": "Blue-green: poora naya environment, traffic ek saath switch — simple rollback, double cost thodi der. Canary: traffic dheere-dheere (10% → 50% → 100%) metrics check karte hue — kam blast radius.",
+      "lesson": "advanced-devops/deployment-strategies/blue-green-canary-and-feature-flags"
+    },
+    {
+      "id": "advanced-devops-4",
+      "level": "intermediate",
+      "question": "Zero-downtime database migration kaise karoge?",
+      "answer": "Expand/contract: pehle backward-compatible change (naya column, nullable), app dono read/write kare, data backfill, phir naya version sirf naya column use kare, aur aakhir mein purana column hatao. Kabhi ek release mein rename/drop mat karo.",
+      "lesson": "advanced-devops/deployment-strategies/zero-downtime-database-migrations"
+    },
+    {
+      "id": "advanced-devops-5",
+      "level": "intermediate",
+      "question": "Software supply chain security ke 3 practical steps?",
+      "answer": "Dependencies aur actions ko pin karo (SHA, lock files), SBOM banao aur vulnerability scan karo, aur images sign/attest karke deploy pe verify karo (sirf trusted pipeline ki images chalein).",
+      "lesson": "advanced-devops/devsecops/supply-chain-security-sbom-and-signing"
+    },
+    {
+      "id": "advanced-devops-6",
+      "level": "intermediate",
+      "question": "DORA metrics kya hain aur kaise use karoge?",
+      "answer": "Deployment frequency, lead time, change fail rate, failed deployment recovery time, rework rate. Team ke trend ke liye use karo (sudhar ho raha hai?), teams compare karne ya targets ke dabav ke liye nahi.",
+      "lesson": "advanced-devops/production-excellence/ems-capstone-end-to-end-pipeline"
+    },
+    {
+      "id": "advanced-devops-7",
+      "level": "scenario",
+      "question": "Canary 10% pe hai aur error rate badh gaya. Kya hona chahiye?",
+      "answer": "Automated analysis (Argo Rollouts AnalysisTemplate) fail hoke rollout abort kare aur traffic stable version pe wapas. Manually: `kubectl argo rollouts abort`. Phir canary pod ke logs/traces se root cause, fix, naya canary.",
+      "lesson": "advanced-devops/deployment-strategies/progressive-delivery-with-argo-rollouts"
+    },
+    {
+      "id": "advanced-devops-8",
+      "level": "scenario",
+      "question": "RTO 30 minute aur RPO 5 minute chahiye EMS ke liye. Kya design suggest karoge?",
+      "answer": "Warm standby: doosre region mein chhota running stack (IaC + GitOps se synced), Azure SQL failover group (async geo-replication), Front Door failover, ACR geo-replication. Saath mein PITR backups aur regular DR drills — design kaagaz pe kaafi nahi.",
+      "lesson": "advanced-devops/reliability/high-availability-and-disaster-recovery"
+    },
+    {
+      "id": "advanced-devops-9",
+      "level": "scenario",
+      "question": "Production incident: deploy ke baad API slow. Incident ko kaise lead karoge?",
+      "answer": "Incident declare, roles (IC, comms), user impact pehle: recent deploy hai to rollback. Phir metrics → traces → dotnet-counters/dumps se diagnose, ek change ek baar. Status updates time pe. Baad mein blameless postmortem aur tracked action items.",
+      "lesson": "advanced-devops/production-excellence/production-troubleshooting"
+    }
+  ]
+}

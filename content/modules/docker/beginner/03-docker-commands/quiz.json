@@ -1,0 +1,93 @@
+{
+  "questions": [
+    {
+      "id": "docker-cmd-run-vs-start",
+      "difficulty": "beginner",
+      "question": "Stopped container `web1` ko uske purane data ke saath dobara chalana hai. Kaunsi command?",
+      "options": ["docker run web1", "docker start web1", "docker create web1", "docker exec web1"],
+      "correctIndex": 1,
+      "explanation": "`docker start` existing (stopped) container ko chalata hai. `docker run` hamesha naya container banata hai."
+    },
+    {
+      "id": "docker-cmd-logs-follow",
+      "difficulty": "beginner",
+      "question": "Container `ems-api` ke live logs ki sirf last 50 lines dekh ke follow karna hai. Sahi command?",
+      "options": [
+        "docker logs ems-api --all",
+        "docker logs -f --tail 50 ems-api",
+        "docker inspect -f ems-api",
+        "docker ps --logs ems-api"
+      ],
+      "correctIndex": 1,
+      "explanation": "`-f` follow karta hai (naye logs live), `--tail 50` sirf last 50 lines se shuru karta hai."
+    },
+    {
+      "id": "docker-cmd-port-default-dotnet",
+      "difficulty": "beginner",
+      "question": ".NET 10 ASP.NET Core image ka container bina kisi extra setting ke chalaya. Browser se localhost:5000 pe kholne ke liye mapping kya hogi?",
+      "options": ["-p 5000:80", "-p 5000:8080", "-p 8080:5000", "-p 80:5000"],
+      "correctIndex": 1,
+      "explanation": ".NET 8 se container images mein default ASP.NET Core port 8080 hai. Format HOST:CONTAINER hai, isliye 5000:8080."
+    },
+    {
+      "id": "docker-cmd-env-nested",
+      "difficulty": "intermediate",
+      "question": "appsettings.json ke `ConnectionStrings:Default` ko container mein env variable se override karna hai. Variable ka naam?",
+      "options": [
+        "ConnectionStrings.Default",
+        "ConnectionStrings:Default",
+        "ConnectionStrings__Default",
+        "CONNECTIONSTRINGS_DEFAULT_VALUE"
+      ],
+      "correctIndex": 2,
+      "explanation": "ASP.NET Core env variables mein double underscore `__` ko `:` (nested key) maanta hai. Linux env names mein `:` portable nahi."
+    },
+    {
+      "id": "docker-cmd-localhost",
+      "difficulty": "intermediate",
+      "question": "EMS API container ki connection string mein `Server=localhost` hai aur SQL Server doosre container mein chal raha hai. Kya hoga?",
+      "options": [
+        "Connection chal jayega kyunki dono same laptop pe hain",
+        "Connection fail hoga, kyunki container ke andar localhost container khud hai",
+        "Docker automatically SQL container dhoond lega",
+        "Sirf Windows pe chalega"
+      ],
+      "correctIndex": 1,
+      "explanation": "Har container ka apna network namespace hai. Doosre container tak pahunchne ke liye same network pe container ka naam use karo."
+    },
+    {
+      "id": "docker-cmd-exit-137",
+      "difficulty": "advanced",
+      "question": "`docker ps -a` mein container ka status `Exited (137)` hai. Sabse likely reason?",
+      "options": [
+        "App ne successfully kaam khatam kiya",
+        "Process ko SIGKILL mila — aksar memory limit cross hone pe OOM kill ya docker kill",
+        "Image ka tag galat hai",
+        "Port already allocated tha"
+      ],
+      "correctIndex": 1,
+      "explanation": "137 = 128 + 9 (SIGKILL). Memory limit ke wajah se OOM killer, `docker kill`, ya stop ke grace period ke baad force kill — teeno mein ye code aata hai."
+    },
+    {
+      "id": "docker-cmd-expose",
+      "difficulty": "advanced",
+      "question": "Dockerfile mein `EXPOSE 8080` likha hai lekin `docker run` mein `-p` nahi diya. Kya host se browser se app khulegi?",
+      "options": [
+        "Haan, EXPOSE port publish kar deta hai",
+        "Nahi, EXPOSE sirf documentation/metadata hai; publish ke liye -p ya -P chahiye",
+        "Haan, lekin sirf port 80 pe",
+        "Sirf Docker Compose mein"
+      ],
+      "correctIndex": 1,
+      "explanation": "EXPOSE batata hai container kaunsa port use karta hai, lekin host pe publish nahi karta. `-p HOST:CONTAINER` ya `-P` zaroori hai."
+    },
+    {
+      "id": "docker-cmd-config-precedence",
+      "difficulty": "advanced",
+      "question": "appsettings.json mein Logging level Information hai, appsettings.Production.json mein Warning, aur env variable `Logging__LogLevel__Default=Error`. Production container mein final value?",
+      "options": ["Information", "Warning", "Error", "Default .NET value"],
+      "correctIndex": 2,
+      "explanation": "ASP.NET Core default configuration mein environment variables JSON files ke baad add hote hain, isliye unki value override karti hai."
+    }
+  ]
+}

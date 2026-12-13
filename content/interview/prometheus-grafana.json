@@ -1,0 +1,68 @@
+{
+  "module": "prometheus-grafana",
+  "questions": [
+    {
+      "id": "prometheus-grafana-1",
+      "level": "basic",
+      "question": "Monitoring aur observability mein farak?",
+      "answer": "Monitoring known problems pe nazar rakhta hai (CPU, errors pe alerts). Observability unknown problems samajhne ki kshamata hai — metrics, logs aur traces jod ke 'kyun' pata karna.",
+      "lesson": "prometheus-grafana/observability-basics/what-is-observability-and-monitoring"
+    },
+    {
+      "id": "prometheus-grafana-2",
+      "level": "basic",
+      "question": "Counter, gauge aur histogram mein farak?",
+      "answer": "Counter sirf badhta hai (total requests) — `rate()` ke saath use. Gauge upar-neeche (memory, queue length). Histogram values ko buckets mein ginta hai (latency) — percentiles ke liye.",
+      "lesson": "prometheus-grafana/metrics-and-promql/metric-types-and-dotnet-instrumentation"
+    },
+    {
+      "id": "prometheus-grafana-3",
+      "level": "basic",
+      "question": "RED aur USE method kya hain?",
+      "answer": "RED (services ke liye): Rate, Errors, Duration. USE (resources ke liye): Utilization, Saturation, Errors. Dashboards aur alerts inhi pe banao.",
+      "lesson": "prometheus-grafana/observability-basics/what-is-observability-and-monitoring"
+    },
+    {
+      "id": "prometheus-grafana-4",
+      "level": "intermediate",
+      "question": "p95 latency PromQL mein kaise nikaaloge?",
+      "answer": "`histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_seconds_bucket[5m])))`. Buckets ka `le` label rakhna zaroori; route ke hisaab se chahiye to `by (le, http_route)`.",
+      "lesson": "prometheus-grafana/metrics-and-promql/promql-basics"
+    },
+    {
+      "id": "prometheus-grafana-5",
+      "level": "intermediate",
+      "question": "Alert fatigue kaise kam karoge?",
+      "answer": "Symptoms (user impact: error rate, latency SLO burn) pe alert, causes (CPU 80%) pe nahi. `for:` duration, severity levels, grouping/inhibition Alertmanager mein, har alert ka runbook link, aur jo alert action nahi maangta use hatao.",
+      "lesson": "prometheus-grafana/alerting/alerting-rules-and-alertmanager"
+    },
+    {
+      "id": "prometheus-grafana-6",
+      "level": "intermediate",
+      "question": "High cardinality kya hai aur kaise bachoge?",
+      "answer": "Har unique label combination ek time series hai. userId, orderId, full URL jaise labels series ko lakhon tak le jaate hain — memory aur cost phat-ti hai. Bounded labels (route template, status code) use karo; detail logs/traces mein.",
+      "lesson": "prometheus-grafana/scale-and-operations/cardinality-retention-and-long-term-storage"
+    },
+    {
+      "id": "prometheus-grafana-7",
+      "level": "scenario",
+      "question": "99.9% SLO hai, error budget 1 hafte mein 60% khatam. Kya karoge?",
+      "answer": "Burn rate alerts ne bataya — pehle kaunse releases/incidents ne budget khaya dekho. Risky releases rok ke reliability fixes priority pe, rollback/feature flags, aur postmortem action items. Product team ke saath data share karo — ye engineering-business decision hai.",
+      "lesson": "prometheus-grafana/kubernetes-monitoring/slos-and-error-budgets"
+    },
+    {
+      "id": "prometheus-grafana-8",
+      "level": "scenario",
+      "question": "Grafana dashboard pe 'No data' aa raha hai. Kya check karoge?",
+      "answer": "Prometheus targets page — target UP hai? Metric naam/labels Explore mein query karke confirm, dashboard variable/time range, data source sahi. App side: /metrics endpoint expose hai aur ServiceMonitor ka selector pod labels se match karta hai?",
+      "lesson": "prometheus-grafana/scale-and-operations/monitoring-troubleshooting-and-on-call"
+    },
+    {
+      "id": "prometheus-grafana-9",
+      "level": "scenario",
+      "question": "Raat 2 baje alert aaya: error rate 15%. Pehle 10 minute ka plan?",
+      "answer": "Acknowledge, dashboard pe scope (kaunsa route, kab se, sab pods ya kuch), recent deploy/config change check. Recent change hai to rollback; nahi to logs/traces se failing dependency. Status update channel mein. Root cause aur postmortem baad mein.",
+      "lesson": "prometheus-grafana/scale-and-operations/monitoring-troubleshooting-and-on-call"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "questions": [
+    {
+      "id": "gha-i1-q1",
+      "difficulty": "beginner",
+      "question": "GitHub Actions `schedule` cron kis timezone mein chalta hai?",
+      "options": ["Repo owner ka local time", "IST", "UTC", "Runner ka timezone setting"],
+      "correctIndex": 2,
+      "explanation": "Cron hamesha UTC mein; IST 02:00 ke liye \"30 20 * * *\" (pichle din UTC 20:30)."
+    },
+    {
+      "id": "gha-i1-q2",
+      "difficulty": "beginner",
+      "question": "Secret aur configuration variable mein kya farak hai?",
+      "options": [
+        "Koi farak nahi",
+        "Secret encrypted aur logs mein masked; variable plain config (`vars.`)",
+        "Variables sirf org level pe hote hain",
+        "Secrets sirf Docker ke liye"
+      ],
+      "correctIndex": 1,
+      "explanation": "Passwords / keys secrets mein; IDs, names, URLs variables mein."
+    },
+    {
+      "id": "gha-i1-q3",
+      "difficulty": "beginner",
+      "question": "GHCR pe push ke liye job ko GITHUB_TOKEN ki kaunsi permission chahiye?",
+      "options": ["contents: write", "packages: write", "actions: write", "pull-requests: write"],
+      "correctIndex": 1,
+      "explanation": "Container registry GitHub Packages ka hissa hai; push ke liye packages: write."
+    },
+    {
+      "id": "gha-i1-q4",
+      "difficulty": "intermediate",
+      "question": "Matrix `os: [ubuntu-latest, windows-latest]`, `dotnet: [\"8.0\", \"10.0\"]` aur exclude (windows, 8.0) — kitni jobs?",
+      "options": ["2", "3", "4", "5"],
+      "correctIndex": 1,
+      "explanation": "2 × 2 = 4 combinations, ek exclude → 3."
+    },
+    {
+      "id": "gha-i1-q5",
+      "difficulty": "intermediate",
+      "question": "Production deploy workflow ki concurrency ke liye sahi setting?",
+      "options": [
+        "group per commit, cancel-in-progress: true",
+        "Concurrency ki zarurat nahi",
+        "Fixed group (deploy-ems), cancel-in-progress: false",
+        "group: ${{ github.run_id }}"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ek waqt pe ek deploy (queue) aur chalta deploy beech mein cancel nahi hona chahiye."
+    },
+    {
+      "id": "gha-i1-q6",
+      "difficulty": "intermediate",
+      "question": "Workflow mein `permissions: { packages: write }` likha. `contents` permission ka kya hua?",
+      "options": [
+        "Default write rehti hai",
+        "read ho jaati hai",
+        "none ho jaati hai, kyunki unlisted scopes none hote hain",
+        "Error aata hai"
+      ],
+      "correctIndex": 2,
+      "explanation": "permissions block likhne pe jo scope list mein nahi wo none; isliye contents: read saath likho."
+    },
+    {
+      "id": "gha-i1-q7",
+      "difficulty": "advanced",
+      "question": "Docker push \"repository name must be lowercase\" se fail. Owner \"Ravi-Dev\" hai. Best fix?",
+      "options": [
+        "GitHub username badlo",
+        "Shell step mein ${GITHUB_REPOSITORY_OWNER,,} se lowercase image naam banao",
+        "Docker Hub use karo",
+        "Tag mein latest lagao"
+      ],
+      "correctIndex": 1,
+      "explanation": "Image references lowercase hone chahiye; bash ${VAR,,} lowercase karta hai — course mein ye asli bash pe chala ke dekha."
+    },
+    {
+      "id": "gha-i1-q8",
+      "difficulty": "advanced",
+      "question": "Private repo, GitHub Team plan: production environment pe required reviewers set nahi ho rahe. Docs ke hisaab se kyun?",
+      "options": [
+        "Team plan pe environments hi nahi hote",
+        "Free / Pro / Team pe required reviewers sirf public repos mein; private ke liye Enterprise",
+        "Reviewers sirf org owners ho sakte hain",
+        "Pehle wait timer lagana padta hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Deployment protection rules jaise required reviewers / wait timer private repos mein Enterprise plan maangte hain (Dec 2026 docs)."
+    },
+    {
+      "id": "gha-i1-q9",
+      "difficulty": "advanced",
+      "question": "Build provenance attestation kya guarantee karta hai?",
+      "options": [
+        "Image mein koi vulnerability nahi",
+        "Image ka digest kis repo, workflow aur commit se bana — signed record",
+        "Image sabse chhota hai",
+        "Image sirf private registry mein hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Attestation origin aur integrity batata hai (SLSA provenance), security scan nahi."
+    }
+  ]
+}

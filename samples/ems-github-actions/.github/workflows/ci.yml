@@ -1,0 +1,103 @@
+# EMS project step 8 — har push / PR pe build + unit tests.
+# Status: actionlint se validate kiya (11 Dec 2026). Asli GitHub runner pe NAHI chalaya gaya.
+name: ci
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "**.md"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Ek hi branch/PR ke purane runs cancel — sirf latest commit ka result chahiye.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Default: sirf code padh sakta hai. Jo job ko zyada chahiye, wo khud maange.
+permissions:
+  contents: read
+
+# `shell: bash` explicitly → GitHub `-eo pipefail` lagata hai (pipe mein fail chhupta nahi).
+defaults:
+  run:
+    shell: bash
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build-test:
+    name: build + test (.NET 10)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET (global.json se version)
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: "**/packages.lock.json"
+
+      - name: Restore
+        run: dotnet restore Ems.slnx --locked-mode
+
+      - name: Build
+        run: dotnet build Ems.slnx -c Release --no-restore
+
+      - name: Unit tests
+        run: >
+          dotnet test tests/Ems.UnitTests -c Release --no-build
+          --logger "trx;LogFileName=unit.trx"
+          --results-directory TestResults
+
+      - name: Upload test results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: TestResults/
+          retention-days: 7
+
+      - name: Publish API
+        if: github.event_name == 'push'
+        run: dotnet publish src/Ems.Api/Ems.Api.csproj -c Release --no-build -o out/api
+
+      - name: Upload API package
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ems-api-${{ github.sha }}
+          path: out/api/
+          retention-days: 14
+
+  integration-test:
+    name: integration tests (SQL Server container)
+    needs: build-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      sql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: ${{ secrets.CI_SQL_SA_PASSWORD }}   # sirf CI ka throwaway password
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' || exit 1"
+          --health-interval 10s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Integration tests
+        env:
+          ConnectionStrings__Default: "Server=localhost,1433;Database=EmsTest;User Id=sa;Password=${{ secrets.CI_SQL_SA_PASSWORD }};TrustServerCertificate=True"
+        run: dotnet test tests/Ems.IntegrationTests -c Release

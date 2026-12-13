@@ -1,0 +1,85 @@
+{
+  "questions": [
+    {
+      "id": "compose-what",
+      "difficulty": "beginner",
+      "question": "Docker Compose ka main kaam kya hai?",
+      "options": [
+        "Images ko registry pe push karna",
+        "Multi-container application ko ek YAML file se define karke ek command se chalana",
+        "Kubernetes cluster banana",
+        "Dockerfile likhna"
+      ],
+      "correctIndex": 1,
+      "explanation": "Compose services, networks aur volumes ko ek file mein describe karta hai aur `docker compose up` se sab chala deta hai."
+    },
+    {
+      "id": "compose-service-name",
+      "difficulty": "beginner",
+      "question": "Compose file mein SQL service ka naam `sqlserver` hai. API ki connection string mein Server kya likhoge?",
+      "options": ["localhost,1433", "sqlserver,1433", "ems-sqlserver-1,1433 hi chalega sirf", "0.0.0.0,1433"],
+      "correctIndex": 1,
+      "explanation": "Compose ke default network pe service naam hostname ki tarah resolve hota hai."
+    },
+    {
+      "id": "compose-down-v",
+      "difficulty": "beginner",
+      "question": "Kaunsi command database volume ka data bhi delete kar degi?",
+      "options": ["docker compose stop", "docker compose down", "docker compose down -v", "docker compose restart"],
+      "correctIndex": 2,
+      "explanation": "`down -v` named volumes bhi hata deta hai. Sirf `down` containers aur network hatata hai, volumes rehte hain."
+    },
+    {
+      "id": "compose-version-key",
+      "difficulty": "intermediate",
+      "question": "Nayi compose file mein top pe `version: \"3.8\"` likhna chahiye?",
+      "options": [
+        "Haan, iske bina file chalti nahi",
+        "Nahi, ye obsolete aur sirf informational hai; Compose latest spec se validate karta hai aur warning deta hai",
+        "Haan, sirf Windows pe",
+        "Version 2 likhna zaroori hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Docker docs ke hisaab se top-level `version` property backward compatibility ke liye hai aur ignore hoti hai."
+    },
+    {
+      "id": "compose-healthy",
+      "difficulty": "intermediate",
+      "question": "API ko tab start karna hai jab SQL Server actually queries accept kar raha ho. Compose mein kya chahiye?",
+      "options": [
+        "Sirf `depends_on: [sqlserver]`",
+        "SQL pe healthcheck aur API pe `depends_on: sqlserver: condition: service_healthy`",
+        "`restart: always`",
+        "API ki image pehle build karna"
+      ],
+      "correctIndex": 1,
+      "explanation": "Plain depends_on sirf start order deta hai. Healthy condition healthcheck pass hone ka wait karta hai."
+    },
+    {
+      "id": "compose-dollar",
+      "difficulty": "advanced",
+      "question": "Healthcheck command mein `$$MSSQL_SA_PASSWORD` kyun likha jata hai, `${SQL_SA_PASSWORD}` kyun nahi?",
+      "options": [
+        "Typo hai",
+        "`$$` Compose substitution se bachata hai aur literal `$MSSQL_SA_PASSWORD` container tak bhejta hai jise container ka shell resolve karta hai",
+        "Double $ password ko encrypt karta hai",
+        "Dono same hain"
+      ],
+      "correctIndex": 1,
+      "explanation": "`${VAR}` Compose file parse karte waqt host/.env se replace hota hai. `$$` escape hai — value container ke env se runtime pe aati hai."
+    },
+    {
+      "id": "compose-production",
+      "difficulty": "advanced",
+      "question": "Production mein Compose ki jagah Kubernetes / Container Apps kyun prefer kiye jaate hain?",
+      "options": [
+        "Compose YAML support nahi karta",
+        "Compose single host pe chalta hai — multi-node scheduling, failover, rolling updates aur autoscaling nahi deta",
+        "Compose sirf Windows pe chalta hai",
+        "Compose images build nahi kar sakta"
+      ],
+      "correctIndex": 1,
+      "explanation": "Orchestrators kai machines pe containers schedule karte hain, fail hone pe reschedule, zero-downtime updates aur scaling dete hain."
+    }
+  ]
+}

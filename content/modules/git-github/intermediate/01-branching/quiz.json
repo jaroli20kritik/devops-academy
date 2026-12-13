@@ -1,0 +1,91 @@
+{
+  "questions": [
+    {
+      "id": "git-br-create",
+      "difficulty": "beginner",
+      "question": "Nayi branch banake usi pe switch karne ka modern command?",
+      "options": ["git branch new feature/x", "git switch -c feature/x", "git merge -c feature/x", "git commit -b feature/x"],
+      "correctIndex": 1,
+      "explanation": "git switch -c create + switch karta hai (purana equivalent: git checkout -b)."
+    },
+    {
+      "id": "git-br-ff",
+      "difficulty": "beginner",
+      "question": "Fast-forward merge mein kya hota hai?",
+      "options": [
+        "Naya merge commit banta hai",
+        "Target branch ka pointer bas aage khisak jaata hai, koi merge commit nahi",
+        "Conflict hamesha aata hai",
+        "Remote branch delete hoti hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jab target branch pe naye commits nahi the, Git sirf pointer move karta hai."
+    },
+    {
+      "id": "git-br-abort",
+      "difficulty": "beginner",
+      "question": "Merge conflict aaya aur aap merge cancel karke pehle wali state chahte ho. Command?",
+      "options": ["git merge --abort", "git reset --hard origin", "git stash drop", "git branch -D main"],
+      "correctIndex": 0,
+      "explanation": "merge --abort working tree aur index ko merge se pehle ki state pe le aata hai."
+    },
+    {
+      "id": "git-br-markers",
+      "difficulty": "intermediate",
+      "question": "Conflict markers mein `<<<<<<< HEAD` aur `=======` ke beech kya hota hai (merge ke dauraan)?",
+      "options": ["Incoming branch ka version", "Current branch (jisme merge ho raha hai) ka version", "Base version", "Commit message"],
+      "correctIndex": 1,
+      "explanation": "HEAD = current branch; ======= ke baad incoming branch."
+    },
+    {
+      "id": "git-br-stash-u",
+      "difficulty": "intermediate",
+      "question": "Uncommitted changes aur nayi (untracked) files dono stash karni hain. Command?",
+      "options": ["git stash", "git stash push -u -m \"wip\"", "git stash pop", "git commit --stash"],
+      "correctIndex": 1,
+      "explanation": "-u (--include-untracked) ke bina nayi files stash nahi hoti."
+    },
+    {
+      "id": "git-br-golden-rule",
+      "difficulty": "intermediate",
+      "question": "Rebase ka golden rule?",
+      "options": [
+        "Hamesha main ko rebase karo",
+        "Jo commits shared hain (doosre use kar rahe hain) unhe rebase mat karo",
+        "Rebase ke baad kabhi push mat karo",
+        "Rebase sirf Windows pe"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rebase history rewrite karta hai (naye hashes); shared history rewrite karne se teammates ke clones mein confusion."
+    },
+    {
+      "id": "git-br-force-lease",
+      "difficulty": "advanced",
+      "question": "Apni feature branch rebase karke push karni hai. Sabse safe command?",
+      "options": ["git push --force", "git push --force-with-lease", "git push --delete", "git push --all"],
+      "correctIndex": 1,
+      "explanation": "--force-with-lease tabhi overwrite karta hai jab remote abhi bhi aapke last-known state pe ho."
+    },
+    {
+      "id": "git-br-semantic",
+      "difficulty": "advanced",
+      "question": "Merge bina conflict ke ho gaya lekin build fail — ek branch ne method rename kiya, doosri ne purane naam se call add kiya. Ise kya kehte hain?",
+      "options": ["Fast-forward", "Semantic conflict", "Detached HEAD", "Rebase conflict"],
+      "correctIndex": 1,
+      "explanation": "Text level pe conflict nahi, logic level pe — sirf build/tests pakadte hain. Isliye merge ke baad CI zaroori."
+    },
+    {
+      "id": "git-br-rebase-hashes",
+      "difficulty": "advanced",
+      "question": "Rebase ke baad aapke feature commits ke hashes badal gaye. Kyun?",
+      "options": [
+        "Git bug",
+        "Rebase naye parent ke upar naye commit objects banata hai; parent badla to hash badla",
+        "Hash random hota hai",
+        "Remote ne badle"
+      ],
+      "correctIndex": 1,
+      "explanation": "Commit hash parent, tree, author/committer aur message pe depend karta hai."
+    }
+  ]
+}

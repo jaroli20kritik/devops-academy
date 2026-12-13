@@ -1,0 +1,14 @@
+# JAAN-BOOJH KAR GALAT caller (lesson: reusable-workflows-and-composite-actions).
+# Reproduce: is file ko .github/workflows/ mein copy karo (repo git project ho) aur actionlint chalao.
+name: bad-caller-selfref
+on: push
+jobs:
+  tests:
+    uses: $/.github/workflows/reusable-dotnet-ci.yml
+    with:
+      solutoin: Ems.slnx
+  after:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ needs.tests.outputs.coverage }}"

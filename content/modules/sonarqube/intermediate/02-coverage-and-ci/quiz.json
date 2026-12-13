@@ -1,0 +1,111 @@
+{
+  "questions": [
+    {
+      "id": "sq-i2-q1",
+      "difficulty": "beginner",
+      "question": "SonarQube code coverage kaise jaanta hai?",
+      "options": [
+        "Khud tests chala ke",
+        "CI ke coverage tool ki report file import karke",
+        "Git history se andaza",
+        "IDE se"
+      ],
+      "correctIndex": 1,
+      "explanation": "Coverage dotnet-coverage / Coverlet / LCOV tools banate hain; Sonar file import karta hai."
+    },
+    {
+      "id": "sq-i2-q2",
+      "difficulty": "beginner",
+      "question": "Coverlet OpenCover format ke liye Sonar property?",
+      "options": ["sonar.cs.opencover.reportsPaths", "sonar.cs.vscoveragexml.reportsPaths", "sonar.javascript.lcov.reportPaths", "sonar.coverage.exclusions"],
+      "correctIndex": 0,
+      "explanation": "Format ke hisaab se property: OpenCover → opencover, dotnet-coverage XML → vscoveragexml, LCOV → lcov.reportPaths."
+    },
+    {
+      "id": "sq-i2-q3",
+      "difficulty": "beginner",
+      "question": "GitHub Actions mein SonarQube ke liye checkout pe kya setting zaroori hai?",
+      "options": ["fetch-depth: 0", "lfs: true", "submodules: true", "ref: main"],
+      "correctIndex": 0,
+      "explanation": "Pura git history chahiye — blame aur new code detection ke liye."
+    },
+    {
+      "id": "sq-i2-q4",
+      "difficulty": "intermediate",
+      "question": "Dashboard pe coverage 0% hai jabki tests chal rahe hain. Sabse likely?",
+      "options": [
+        "SonarQube coverage support nahi karta",
+        "Coverage file end ke baad bani, ya path / format-property mismatch",
+        "Tests bahut fast hain",
+        "Token galat"
+      ],
+      "correctIndex": 1,
+      "explanation": "Order begin → build → test(coverage) → end, aur format ke hisaab se sahi property."
+    },
+    {
+      "id": "sq-i2-q5",
+      "difficulty": "intermediate",
+      "question": "Course ke recorded Node run mein leave.js ki line coverage 78.57% aur branch 42.86% thi. Sahi interpretation?",
+      "options": [
+        "Code achhe se tested hai",
+        "Kai if / ternary raaste (error path, 'long' leave) test hi nahi hue — branch coverage asli gap dikhata hai",
+        "Tool galat hai",
+        "Branch coverage matter nahi karta"
+      ],
+      "correctIndex": 1,
+      "explanation": "LCOV mein BRF:7 BRH:3 aur DA:4,0 / DA:13,0 uncovered lines dikhe."
+    },
+    {
+      "id": "sq-i2-q6",
+      "difficulty": "intermediate",
+      "question": "EMS .NET repo ke liye GitHub Actions mein kaunsa Sonar tool?",
+      "options": [
+        "SonarSource/sonarqube-scan-action",
+        "dotnet-sonarscanner (begin / build / end)",
+        "SonarScanner for Maven",
+        "Sirf quality-gate action"
+      ],
+      "correctIndex": 1,
+      "explanation": "scan-action ka README .NET ke liye SonarScanner for .NET use karne ko kehta hai."
+    },
+    {
+      "id": "sq-i2-q7",
+      "difficulty": "advanced",
+      "question": "Hosted GitHub runner se SONAR_HOST_URL=http://localhost:9000 pe analysis fail. Kyun aur fix?",
+      "options": [
+        "Port galat; 8080 use karo",
+        "Runner GitHub ke cloud mein hai, tumhara localhost nahi dikhta — reachable URL, self-hosted runner ya Cloud",
+        "Token expire",
+        "fetch-depth missing"
+      ],
+      "correctIndex": 1,
+      "explanation": "Network reachability ka masla; runner aur server ek network mein hone chahiye."
+    },
+    {
+      "id": "sq-i2-q8",
+      "difficulty": "advanced",
+      "question": "Community Build use ho raha hai aur PR pe Sonar feedback chahiye. Realistic options?",
+      "options": [
+        "PR events pe analysis bhej do, chal jaayega",
+        "SonarQube for IDE + PR pe linters as required checks, ya Developer edition / Cloud plan",
+        "Gate band kar do",
+        "Coverage hata do"
+      ],
+      "correctIndex": 1,
+      "explanation": "Community Build sirf main analyse karta hai; PR analysis / decoration Developer+ / Cloud paid."
+    },
+    {
+      "id": "sq-i2-q9",
+      "difficulty": "advanced",
+      "question": "Course mein zizmor ne sonarqube.yml pe 3 unpinned-uses diye. Production ke liye kya karoge?",
+      "options": [
+        "Ignore karo",
+        "Actions ko full commit SHA pe pin (version comment ke saath) + Dependabot",
+        "Actions hata do",
+        "@main use karo"
+      ],
+      "correctIndex": 1,
+      "explanation": "GitHub Actions module ka hardening pattern: SHA pin + Dependabot cooldown."
+    }
+  ]
+}

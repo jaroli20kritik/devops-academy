@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "pg-b2-q1",
+      "difficulty": "beginner",
+      "question": "Total requests count ke liye kaunsa metric type sahi hai?",
+      "options": ["Gauge", "Counter", "Summary", "Info"],
+      "correctIndex": 1,
+      "explanation": "Counter sirf badhta hai; rate()/increase() se per-second ya window nikalte hain."
+    },
+    {
+      "id": "pg-b2-q2",
+      "difficulty": "beginner",
+      "question": "Active sessions (abhi kitne users logged-in) ke liye kaunsa type?",
+      "options": ["Counter", "Gauge", "Histogram", "Pushgateway"],
+      "correctIndex": 1,
+      "explanation": "Gauge current value hai jo upar-neeche hoti hai."
+    },
+    {
+      "id": "pg-b2-q3",
+      "difficulty": "beginner",
+      "question": "`rate(counter[5m])` kya return karta hai?",
+      "options": ["5 minute ka total", "Pichle 5 minute ka per-second average increase", "Counter ki current value", "Maximum value"],
+      "correctIndex": 1,
+      "explanation": "Total ke liye increase(); rate per-second average deta hai aur resets handle karta hai."
+    },
+    {
+      "id": "pg-b2-q4",
+      "difficulty": "intermediate",
+      "question": "p95 per route ki sahi query?",
+      "options": ["histogram_quantile(0.95, sum by (http_route) (rate(x_bucket[5m])))", "histogram_quantile(0.95, sum by (http_route, le) (rate(x_bucket[5m])))", "quantile(0.95, x_count)", "avg(x_sum) * 0.95"],
+      "correctIndex": 1,
+      "explanation": "`le` label ke bina buckets jud jaate hain aur quantile calculate nahi hota."
+    },
+    {
+      "id": "pg-b2-q5",
+      "difficulty": "intermediate",
+      "question": "Label ke roop mein kya NAHI rakhna chahiye?",
+      "options": ["http_route template", "http_response_status_code", "employee_id", "http_request_method"],
+      "correctIndex": 2,
+      "explanation": "Unbounded values (IDs, emails, raw URLs) har value pe naya series banate hain — cardinality explosion."
+    },
+    {
+      "id": "pg-b2-q6",
+      "difficulty": "intermediate",
+      "question": "OpenTelemetry.Exporter.Prometheus.AspNetCore package ka Dec 2026 status?",
+      "options": ["Stable 2.0", "Prerelease only — --prerelease se install", "Deprecated aur removed", "Sirf .NET Framework ke liye"],
+      "correctIndex": 1,
+      "explanation": "Ye experimental compatibility spec pe depend karta hai; stable path OTLP exporter + Collector hai."
+    },
+    {
+      "id": "pg-b2-q7",
+      "difficulty": "advanced",
+      "question": "Real run mein overall p95 0.38s tha lekin salary route ka p95 2.4s. Is se kya seekh?",
+      "options": ["Overall p95 galat calculate hua", "Aggregate percentile kam-traffic slow routes ko chhupa deta hai — per-route dekho", "Salary route ka histogram tuta hai", "p95 ki jagah average use karo"],
+      "correctIndex": 1,
+      "explanation": "Zyada traffic wale fast routes overall distribution dominate karte hain."
+    },
+    {
+      "id": "pg-b2-q8",
+      "difficulty": "advanced",
+      "question": "`sum(rate(c[5m]))` aur `rate(sum(c)[5m])` mein sahi kaunsa aur kyun?",
+      "options": ["Dono same", "sum(rate(...)) — rate har series pe resets handle karta hai, phir jodo", "rate(sum(...)) — fast hai", "Dono galat"],
+      "correctIndex": 1,
+      "explanation": "Pehle sum karne se ek pod ka restart jode hue counter mein girawat banata hai jise rate galat padhta hai."
+    },
+    {
+      "id": "pg-b2-q9",
+      "difficulty": "advanced",
+      "question": "Histogram ko summary pe prefer kyun karte hain services ke liye?",
+      "options": ["Histogram kam series banata hai", "Histogram buckets pods ke across aggregate ho sakte hain aur quantile query time pe choose hota hai", "Summary Prometheus support nahi karta", "Histogram exact percentiles deta hai"],
+      "correctIndex": 1,
+      "explanation": "Summary ke client-side quantiles jod nahi sakte; histogram approximate lekin aggregatable."
+    }
+  ]
+}

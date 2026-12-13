@@ -1,0 +1,48 @@
+# Local EMS monitoring stack. Prometheus + Alertmanager + Grafana + (demo) EMS metrics app.
+# Real EMS API ke saath: ems-api service ko Docker module ki compose file se jodo aur scrape target badlo.
+name: ems-monitoring
+services:
+  ems-api:
+    image: python:3.13-slim
+    command: ["sh", "-c", "pip install --no-cache-dir prometheus-client==0.26.0 && python /app/ems_metrics_demo.py 9464"]
+    volumes:
+      - ./demo-app:/app:ro
+    ports: ["9464:9464"]
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=15d
+      - --web.enable-lifecycle
+    volumes:
+      - ./prometheus/prometheus.compose.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/rules:/etc/prometheus/rules:ro
+      - prometheus-data:/prometheus
+    ports: ["9090:9090"]
+    depends_on: [ems-api]
+
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml"]
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - ./alertmanager/secrets:/etc/alertmanager/secrets:ro
+    ports: ["9093:9093"]
+
+  grafana:
+    image: grafana/grafana:13.4.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?GRAFANA_ADMIN_PASSWORD set karo}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["3000:3000"]
+    depends_on: [prometheus]
+
+volumes:
+  prometheus-data:
+  grafana-data:

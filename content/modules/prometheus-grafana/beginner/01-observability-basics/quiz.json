@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "pg-b1-q1",
+      "difficulty": "beginner",
+      "question": "RED method mein 'D' ka matlab?",
+      "options": ["Disk", "Duration (latency)", "Deployments", "DNS"],
+      "correctIndex": 1,
+      "explanation": "Rate, Errors, Duration — request-driven services ke core metrics."
+    },
+    {
+      "id": "pg-b1-q2",
+      "difficulty": "beginner",
+      "question": "Prometheus data kaise collect karta hai?",
+      "options": ["Apps Prometheus ko push karti hain", "Prometheus targets ke /metrics endpoint ko scrape (pull) karta hai", "Database replication se", "Log files padh ke"],
+      "correctIndex": 1,
+      "explanation": "Pull model: har scrape_interval pe Prometheus khud HTTP GET karta hai."
+    },
+    {
+      "id": "pg-b1-q3",
+      "difficulty": "beginner",
+      "question": "`up{job=\"ems-api\"} == 0` ka matlab?",
+      "options": ["Zero requests aayi", "Prometheus us target ko scrape nahi kar paaya", "CPU 0%", "Alert resolve ho gaya"],
+      "correctIndex": 1,
+      "explanation": "`up` har target ke last scrape ki success batata hai — free health signal."
+    },
+    {
+      "id": "pg-b1-q4",
+      "difficulty": "intermediate",
+      "question": "Dashboard pe average latency ke bajaye p95 kyun dekhte hain?",
+      "options": ["p95 calculate karna sasta hai", "Average slow users ko chhupa deta hai; p95 batata hai 95% requests kitni tez thi", "Grafana average support nahi karta", "p95 hamesha average se kam hota hai"],
+      "correctIndex": 1,
+      "explanation": "Tail latency user experience ka asli signal hai."
+    },
+    {
+      "id": "pg-b1-q5",
+      "difficulty": "intermediate",
+      "question": "Docker Compose mein Prometheus target `localhost:9464` likha aur target DOWN hai. Kyun?",
+      "options": ["Port galat format", "Container ke andar localhost Prometheus container khud hai — service naam use karo", "Prometheus Compose support nahi karta", "TLS missing"],
+      "correctIndex": 1,
+      "explanation": "Compose network mein doosri service ko uske naam (jaise ems-api:9464) se pahunchte hain."
+    },
+    {
+      "id": "pg-b1-q6",
+      "difficulty": "intermediate",
+      "question": "SLO 99.5% ho to error budget kitna hai?",
+      "options": ["99.5%", "5%", "0.5%", "0.05%"],
+      "correctIndex": 2,
+      "explanation": "Error budget = 100% − SLO; 30 din mein ye lagbhag 216 minute ke full outage ke barabar hai."
+    },
+    {
+      "id": "pg-b1-q7",
+      "difficulty": "advanced",
+      "question": "Is module ke real runs Prometheus 2.45.3 pe kyun hain jabki course 3.x sikhata hai?",
+      "options": ["2.45 latest hai", "Workspace mein sirf Ubuntu ka packaged 2.45.3 install ho saka; used features 3.x mein same chalte hain", "3.x mein promtool nahi hai", "3.x paid hai"],
+      "correctIndex": 1,
+      "explanation": "Honesty rule: kaun sa version recorded hai wo clearly likha hai; 2.45 production ke liye support se bahar hai."
+    },
+    {
+      "id": "pg-b1-q8",
+      "difficulty": "advanced",
+      "question": "Sirf ek demo app aur Prometheus khud ke saath real run mein kitni head series thi?",
+      "options": ["12", "80", "623", "50,000"],
+      "correctIndex": 2,
+      "explanation": "Histogram (routes × status codes × buckets) jaldi series badhata hai — cardinality ka pehla sabak."
+    },
+    {
+      "id": "pg-b1-q9",
+      "difficulty": "advanced",
+      "question": "Symptom-based alerting ka sahi example?",
+      "options": ["Node CPU 80% pe page", "GC pause 100ms pe page", "5xx error ratio 5% se upar 5 minute tak pe page", "Disk 50% pe page"],
+      "correctIndex": 2,
+      "explanation": "Users jo mehsoos karte hain uspe page; causes dashboards/tickets ke liye."
+    }
+  ]
+}

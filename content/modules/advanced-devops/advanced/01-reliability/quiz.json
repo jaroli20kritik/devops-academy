@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "ad-a1-q1",
+      "difficulty": "beginner",
+      "question": "RPO kya batata hai?",
+      "options": ["Service wapas aane ka time", "Maximum acceptable data loss (time ke roop mein)", "Requests per operation", "Replica count"],
+      "correctIndex": 1,
+      "explanation": "RTO = recovery time, RPO = kitna data kho sakte ho."
+    },
+    {
+      "id": "ad-a1-q2",
+      "difficulty": "beginner",
+      "question": "Chaos engineering ka main idea?",
+      "options": ["Production randomly todna", "Controlled failures inject karke resilience ka evidence lena", "Load test", "Backups lena"],
+      "correctIndex": 1,
+      "explanation": "Hypothesis, small blast radius, observe, learn."
+    },
+    {
+      "id": "ad-a1-q3",
+      "difficulty": "beginner",
+      "question": "Geo-replication ko backup kyun nahi maanna chahiye?",
+      "options": ["Slow hai", "Galat delete/corruption bhi turant secondary pe replicate ho jaata hai", "Mehenga hai", "Azure support nahi karta"],
+      "correctIndex": 1,
+      "explanation": "Availability ke liye replication, data protection ke liye PITR/immutable backups."
+    },
+    {
+      "id": "ad-a1-q4",
+      "difficulty": "intermediate",
+      "question": "Real rto_rpo.py run mein RTO 30m / RPO 5m ke liye sabse sasta option?",
+      "options": ["Backup & restore", "Pilot light", "Warm standby", "Active-active"],
+      "correctIndex": 2,
+      "explanation": "Pilot light ka RTO 45m target se zyada tha; warm standby 15m/1m pass."
+    },
+    {
+      "id": "ad-a1-q5",
+      "difficulty": "intermediate",
+      "question": "Real restore drill mein sirf backup file banana kaafi kyun nahi tha?",
+      "options": ["File chhoti thi", "Naye DB mein restore karke data/schema verify karna hi proof hai (aur RTO measure)", "pg_dump fail hua", "Compression nahi tha"],
+      "correctIndex": 1,
+      "explanation": "4 rows aur phone_number column verify hue — untested backup = backup nahi."
+    },
+    {
+      "id": "ad-a1-q6",
+      "difficulty": "intermediate",
+      "question": "Chaos injection ke baad Locust throughput 136 se 43 rps kyun gira?",
+      "options": ["Locust crash", "Closed model: 20 users slow responses ka wait karte rahe (latency badhi to rate gira)", "Server ne requests reject ki", "Network down"],
+      "correctIndex": 1,
+      "explanation": "Little's law; asli open-model traffic aise nahi girta."
+    },
+    {
+      "id": "ad-a1-q7",
+      "difficulty": "advanced",
+      "question": "Teen serial dependencies 99.95%, 99.99%, 99.95% — composite availability lagbhag?",
+      "options": ["99.99%", "99.95%", "99.89%", "99.5%"],
+      "correctIndex": 2,
+      "explanation": "Serial availability multiply hoti hai: 0.9995 × 0.9999 × 0.9995 ≈ 0.9989."
+    },
+    {
+      "id": "ad-a1-q8",
+      "difficulty": "advanced",
+      "question": "Retry storm rokne ke liye kya chahiye?",
+      "options": ["Zyada retries", "Exponential backoff + jitter, retry budget, circuit breaker, timeouts", "Retries band", "Sirf zyada replicas"],
+      "correctIndex": 1,
+      "explanation": ".NET mein Microsoft.Extensions.Http.Resilience standard pipeline."
+    },
+    {
+      "id": "ad-a1-q9",
+      "difficulty": "advanced",
+      "question": "Multi-region failover ke baad app start nahi hui. Common hidden reasons?",
+      "options": ["Front Door bug", "Images/secrets/identity sirf primary region mein (ACR geo-rep nahi, Key Vault strategy nahi)", "Zyada replicas", "Too much logging"],
+      "correctIndex": 1,
+      "explanation": "DR plan mein saari dependencies (DNS, secrets, images, identity) shamil karo."
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "questions": [
+    {
+      "id": "dockerfile-run-vs-entrypoint",
+      "difficulty": "beginner",
+      "question": "Dockerfile mein `RUN dotnet restore` kab chalta hai?",
+      "options": [
+        "Har baar container start hone pe",
+        "Image build ke time, aur uska result ek layer banta hai",
+        "Sirf `docker push` ke time",
+        "Kabhi nahi, ye sirf comment hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "RUN build time instruction hai. Container start pe ENTRYPOINT/CMD chalta hai."
+    },
+    {
+      "id": "dockerfile-context",
+      "difficulty": "beginner",
+      "question": "`docker build -f src/Ems.Api/Dockerfile -t ems-api:1.0 .` mein aakhri `.` kya hai?",
+      "options": [
+        "Image ka tag",
+        "Build context — current folder, jiske relative COPY paths chalte hain",
+        "Dockerfile ka naam",
+        "Registry ka address"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aakhri argument build context hai. Iski files (dockerignore ke baad) builder ko jaati hain."
+    },
+    {
+      "id": "dockerfile-same-image-id",
+      "difficulty": "beginner",
+      "question": "`-t ems-api:1.0 -t ems-api:latest` se build kiya. Disk pe kya hoga?",
+      "options": [
+        "Do alag images, double size",
+        "Ek image, do tags (same IMAGE ID)",
+        "Sirf latest tag banega",
+        "Error aayega"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tags sirf naam hain. Dono same image ID ko point karte hain, storage double nahi hota."
+    },
+    {
+      "id": "dockerfile-multistage",
+      "difficulty": "intermediate",
+      "question": ".NET Dockerfile mein multi-stage build ka main fayda kya hai?",
+      "options": [
+        "Build parallel ho jata hai isliye image bada hota hai",
+        "SDK aur source code final image mein nahi jaate; final image mein sirf runtime + published output",
+        "Container zyada RAM use karta hai",
+        "Ek Dockerfile se do containers chalte hain"
+      ],
+      "correctIndex": 1,
+      "explanation": "Build stage (sdk) mein publish hota hai; final stage (aspnet) mein sirf `COPY --from=build` se output aata hai. Image chhoti aur safe."
+    },
+    {
+      "id": "dockerfile-csproj-first",
+      "difficulty": "intermediate",
+      "question": "Dockerfile mein `.csproj` copy + `dotnet restore` ko `COPY . .` se pehle kyun rakhte hain?",
+      "options": [
+        "Kyunki Docker alphabetical order mein files copy karta hai",
+        "Taaki restore layer cache ho; code badalne pe dependencies dobara download na hon",
+        "Kyunki dotnet restore source code ke bina fail hota hai",
+        "Image size badhane ke liye"
+      ],
+      "correctIndex": 1,
+      "explanation": "Restore layer ka cache csproj pe depend karta hai. Source code changes se csproj nahi badalta, to restore CACHED aata hai aur build fast hota hai."
+    },
+    {
+      "id": "dockerfile-running-container-old",
+      "difficulty": "intermediate",
+      "question": "Naya image build kiya lekin browser mein purana behaviour dikh raha hai. Kyun?",
+      "options": [
+        "Browser cache",
+        "Running container purani image se bana hai; naye image se container recreate karna padega",
+        "Docker build fail hua",
+        "Port mapping galat hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Build se chalta container update nahi hota. `docker rm -f` karke naye tag se `docker run` karo."
+    },
+    {
+      "id": "dockerfile-exec-form",
+      "difficulty": "advanced",
+      "question": "`ENTRYPOINT dotnet Ems.Api.dll` (shell form) ki jagah `ENTRYPOINT [\"dotnet\", \"Ems.Api.dll\"]` kyun behtar hai?",
+      "options": [
+        "Shell form Linux pe chalta hi nahi",
+        "Exec form mein app PID 1 hoti hai aur SIGTERM directly app tak pahunchta hai, graceful shutdown ke liye",
+        "Exec form image chhoti karta hai",
+        "Dono mein koi farak nahi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Shell form `/bin/sh -c` ke through chalta hai; shell PID 1 ban jata hai aur signal forward nahi karta. `docker stop` timeout ke baad force kill karta hai."
+    },
+    {
+      "id": "dockerfile-app-uid",
+      "difficulty": "advanced",
+      "question": "`USER app` ki jagah `USER $APP_UID` kyun recommend kiya jata hai?",
+      "options": [
+        "`app` user .NET images mein exist nahi karta",
+        "Kubernetes runAsNonRoot check numeric UID dekhta hai; $APP_UID numeric UID deta hai bina number hardcode kiye",
+        "$APP_UID root user hai",
+        "Image size kam hota hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kubernetes image metadata se verify karta hai ki user non-root hai, jo username se possible nahi. .NET 8+ images $APP_UID env variable provide karti hain."
+    },
+    {
+      "id": "dockerfile-secret-arg",
+      "difficulty": "advanced",
+      "question": "Private NuGet feed ka token build mein chahiye. Sabse safe tareeka?",
+      "options": [
+        "`ARG NUGET_TOKEN` aur `--build-arg`",
+        "`ENV NUGET_TOKEN=...` Dockerfile mein",
+        "BuildKit secret mount (`RUN --mount=type=secret`) — secret kisi layer mein save nahi hota",
+        "Token ko nuget.config mein likh ke COPY karna"
+      ],
+      "correctIndex": 2,
+      "explanation": "ARG/ENV/COPY wale secrets image history ya layers mein reh jaate hain. Secret mount sirf us RUN step ke time milta hai."
+    }
+  ]
+}

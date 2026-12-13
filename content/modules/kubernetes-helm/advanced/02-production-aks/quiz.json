@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "k8s-a2-q1",
+      "difficulty": "beginner",
+      "question": "AKS Free tier mein kis cheez ka charge nahi lagta?",
+      "options": ["Worker node VMs", "Control plane (cluster management)", "Load balancer public IP", "Managed disks"],
+      "correctIndex": 1,
+      "explanation": "Free tier mein cluster management free hai; nodes, disks, networking ka paisa lagta hai."
+    },
+    {
+      "id": "k8s-a2-q2",
+      "difficulty": "beginner",
+      "question": "Crash hue container ke pichle run ke logs dekhne ka flag?",
+      "options": ["--all", "--previous", "--crash", "--history"],
+      "correctIndex": 1,
+      "explanation": "`kubectl logs <pod> --previous` last terminated container ke logs dikhata hai."
+    },
+    {
+      "id": "k8s-a2-q3",
+      "difficulty": "beginner",
+      "question": "Har pod ko stable naam aur apna persistent volume chahiye. Kaunsa object?",
+      "options": ["Deployment", "StatefulSet", "DaemonSet", "ReplicaSet"],
+      "correctIndex": 1,
+      "explanation": "StatefulSet `volumeClaimTemplates` se per-pod PVC aur stable identity deta hai."
+    },
+    {
+      "id": "k8s-a2-q4",
+      "difficulty": "intermediate",
+      "question": "Workload Identity mein federated credential ka subject kya hota hai?",
+      "options": ["Pod ka IP", "system:serviceaccount:<namespace>:<serviceaccount>", "Node ka naam", "Image digest"],
+      "correctIndex": 1,
+      "explanation": "Trust exact namespace + ServiceAccount tak limited hota hai."
+    },
+    {
+      "id": "k8s-a2-q5",
+      "difficulty": "intermediate",
+      "question": "Pod ImagePullBackOff with 401 Unauthorized ACR se. Pehla check?",
+      "options": ["Memory limit", "Kubelet identity ka ACR pe AcrPull role / az aks check-acr", "NetworkPolicy ingress", "HPA target"],
+      "correctIndex": 1,
+      "explanation": "AKS nodes kubelet managed identity se pull karte hain; role missing ho to 401."
+    },
+    {
+      "id": "k8s-a2-q6",
+      "difficulty": "intermediate",
+      "question": "EF Core migrations ko 3-replica app ke startup mein chalane ki jagah kya karna chahiye?",
+      "options": ["CronJob har minute", "Dedicated Job (Helm pre-upgrade hook ya pipeline step) ek baar, alag identity ke saath", "DaemonSet", "Sidecar har pod mein"],
+      "correctIndex": 1,
+      "explanation": "Ek hi baar controlled execution race conditions se bachata hai aur app ko DDL permissions nahi chahiye."
+    },
+    {
+      "id": "k8s-a2-q7",
+      "difficulty": "advanced",
+      "question": "Real Bicep lint run mein AKS ke `2024-09-01` API version pe kya hua?",
+      "options": ["Error, exit 1", "use-recent-api-versions warning (832 din purana) lekin exit 0", "Lint ne file auto-update kar di", "Koi output nahi"],
+      "correctIndex": 1,
+      "explanation": "Warning CI ko fail nahi karta, isliye output padhna zaroori; version 2026-08-01 pe update kiya gaya."
+    },
+    {
+      "id": "k8s-a2-q8",
+      "difficulty": "advanced",
+      "question": "Cluster 1.35 pe hai aur 1.37 chahiye. Sahi upgrade path?",
+      "options": ["Seedha 1.37", "1.35 → 1.36 → 1.37, har step pe control plane phir nodes", "Pehle nodes 1.37, phir control plane", "Naya cluster hi ek option hai"],
+      "correctIndex": 1,
+      "explanation": "Minor versions ek-ek karke; kubelet API server se naya nahi ho sakta isliye control plane pehle."
+    },
+    {
+      "id": "k8s-a2-q9",
+      "difficulty": "advanced",
+      "question": "Simulated incident mein naya pod CrashLoopBackOff tha phir bhi users affect kyun nahi hue?",
+      "options": ["HPA ne pods badha diye", "maxUnavailable 0 + readiness: purane Ready pods hate hi nahi aur traffic unhi ko gaya", "NetworkPolicy ne crash roka", "PDB ne naya pod delete kiya"],
+      "correctIndex": 1,
+      "explanation": "Rollout stuck hua lekin capacity bani rahi; mitigation ke liye helm rollback, phir root cause fix."
+    }
+  ]
+}

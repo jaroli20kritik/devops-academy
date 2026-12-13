@@ -1,0 +1,101 @@
+{
+  "questions": [
+    {
+      "id": "gh-basics-origin",
+      "difficulty": "beginner",
+      "question": "`origin` kya hai?",
+      "options": ["Pehla commit", "Remote repository ka default naam", "Main branch ka doosra naam", "GitHub ka server"],
+      "correctIndex": 1,
+      "explanation": "git clone remote ko origin naam deta hai; ye sirf ek convention naam hai."
+    },
+    {
+      "id": "gh-basics-fetch-pull",
+      "difficulty": "beginner",
+      "question": "Remote ke naye commits download karne hain lekin apni branch abhi nahi badalni. Kaunsa command?",
+      "options": ["git pull", "git fetch", "git push", "git clone"],
+      "correctIndex": 1,
+      "explanation": "fetch sirf origin/* update karta hai; pull fetch + merge karta hai."
+    },
+    {
+      "id": "gh-basics-gitignore-bin",
+      "difficulty": "beginner",
+      "question": "ASP.NET project mein kaunse folders commit nahi karne chahiye?",
+      "options": ["src/", "bin/ aur obj/", "tests/", "Controllers/"],
+      "correctIndex": 1,
+      "explanation": "bin/obj build output hain; har build pe dobara bante hain."
+    },
+    {
+      "id": "gh-basics-rejected",
+      "difficulty": "intermediate",
+      "question": "`git push` pe \"rejected (fetch first)\" aata hai. Sahi step?",
+      "options": [
+        "git push --force",
+        "git pull karke (conflicts resolve karke) phir push",
+        "Repo delete karke dobara banao",
+        "GitHub support ko email"
+      ],
+      "correctIndex": 1,
+      "explanation": "Remote pe aise commits hain jo aapke paas nahi; force push unhe mita sakta hai."
+    },
+    {
+      "id": "gh-basics-tracked-ignore",
+      "difficulty": "intermediate",
+      "question": "appsettings.Development.json pehle commit ho chuki thi. Ab .gitignore mein add ki, phir bhi status mein dikh rahi hai. Kyun aur fix?",
+      "options": [
+        ".gitignore galat folder mein hai; kuch nahi ho sakta",
+        ".gitignore sirf untracked files pe kaam karta hai; git rm --cached karke commit karo",
+        "Git ko restart karo",
+        "File ka naam badlo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tracked file ko pehle index se hatana padta hai; disk pe file rehti hai."
+    },
+    {
+      "id": "gh-basics-check-ignore",
+      "difficulty": "intermediate",
+      "question": "Ek file status mein dikh hi nahi rahi aur aapko reason chahiye. Kaunsa command?",
+      "options": ["git log -p", "git check-ignore -v <path>", "git status --ignored-off", "git blame .gitignore"],
+      "correctIndex": 1,
+      "explanation": "check-ignore -v batata hai kaunsi .gitignore file ki kaunsi line file ko ignore kar rahi hai."
+    },
+    {
+      "id": "gh-basics-secret-leak",
+      "difficulty": "advanced",
+      "question": "Galti se database password GitHub pe push ho gaya. Sabse pehla step?",
+      "options": [
+        "git rm --cached karke commit",
+        "Password turant rotate / revoke karo, phir code se hatao aur cleanup",
+        "Repo private kar do, bas",
+        "Commit message badal do"
+      ],
+      "correctIndex": 1,
+      "explanation": "Secret history aur clones mein reh chuka hai; asli suraksha rotation hai, cleanup uske baad."
+    },
+    {
+      "id": "gh-basics-ci-token",
+      "difficulty": "advanced",
+      "question": "CI pipeline ko repo access ke liye personal access token kyun avoid karna chahiye?",
+      "options": [
+        "PAT kaam hi nahi karta",
+        "PAT ek insaan se bandha hota hai aur aksar broad permissions; GITHUB_TOKEN ya GitHub App scoped aur org-owned hote hain",
+        "PAT paid hai",
+        "PAT sirf SSH ke saath chalta hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Insaan team chhode to pipeline toot jaati hai; scoped, short-lived credentials zyada safe."
+    },
+    {
+      "id": "gh-basics-tracking",
+      "difficulty": "advanced",
+      "question": "`git status` kehta hai \"Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded\". Iska matlab?",
+      "options": [
+        "Aapke local commits remote pe nahi gaye",
+        "Remote pe 1 naya commit hai, aapke paas koi alag commit nahi; git pull bina merge commit ke aage le aayega",
+        "Merge conflict hai",
+        "Remote branch delete ho gayi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fast-forward = sirf pointer aage badhana; history diverge nahi hui."
+    }
+  ]
+}

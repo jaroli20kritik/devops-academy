@@ -1,0 +1,101 @@
+{
+  "questions": [
+    {
+      "id": "linux-script-exit",
+      "difficulty": "beginner",
+      "question": "Script ka exit code 0 ka matlab?",
+      "options": ["Fail", "Success", "Timeout", "Unknown"],
+      "correctIndex": 1,
+      "explanation": "0 success; non-zero failure. CI/cron isi pe decide karte hain."
+    },
+    {
+      "id": "linux-script-private-key",
+      "difficulty": "beginner",
+      "question": "SSH private key ke liye sahi permission?",
+      "options": ["644", "600", "755", "777"],
+      "correctIndex": 1,
+      "explanation": "ssh khule permissions wali private key use karne se mana karta hai."
+    },
+    {
+      "id": "linux-script-authorized-keys",
+      "difficulty": "beginner",
+      "question": "Server pe key-based login ke liye public key kahan jaati hai?",
+      "options": ["~/.ssh/known_hosts", "~/.ssh/authorized_keys (server ke us user ka)", "/etc/passwd", "~/.bashrc"],
+      "correctIndex": 1,
+      "explanation": "known_hosts client pe servers ki identity rakhta hai."
+    },
+    {
+      "id": "linux-script-pipefail",
+      "difficulty": "intermediate",
+      "question": "`false | true` ka exit code bina pipefail aur pipefail ke saath?",
+      "options": ["1 aur 1", "0 aur 1", "1 aur 0", "0 aur 0"],
+      "correctIndex": 1,
+      "explanation": "Default pipeline status aakhri command ka; pipefail ke saath kisi bhi failure ka."
+    },
+    {
+      "id": "linux-script-quotes",
+      "difficulty": "intermediate",
+      "question": "`rm -rf $LOG_DIR/*.log` mein sabse bada risk?",
+      "options": [
+        "Slow chalega",
+        "LOG_DIR khali/unset ho to /*.log; spaces se galat paths — quotes aur ${LOG_DIR:?} guard chahiye",
+        "Koi risk nahi",
+        "*.log kaam nahi karta"
+      ],
+      "correctIndex": 1,
+      "explanation": "ShellCheck SC2086 yahi pakadta hai."
+    },
+    {
+      "id": "linux-script-cron",
+      "difficulty": "intermediate",
+      "question": "Script manually chalti hai lekin cron mein fail. Sabse common reason?",
+      "options": [
+        "cron buggy hai",
+        "cron ka environment minimal (PATH, .bashrc nahi) aur relative paths",
+        "Script bahut badi",
+        "cron sirf root ke liye"
+      ],
+      "correctIndex": 1,
+      "explanation": "Absolute paths aur output redirect karo."
+    },
+    {
+      "id": "linux-script-ssh-n",
+      "difficulty": "advanced",
+      "question": "`while read host; do ssh $host uptime; done < hosts.txt` sirf pehle host pe chalta hai. Kyun?",
+      "options": [
+        "hosts.txt galat",
+        "ssh ne loop ka stdin (baaki hosts) padh liya; ssh -n use karo",
+        "uptime fail",
+        "while loop bash mein nahi"
+      ],
+      "correctIndex": 1,
+      "explanation": "ssh -n stdin ko /dev/null se jodta hai."
+    },
+    {
+      "id": "linux-script-dollar-q",
+      "difficulty": "advanced",
+      "question": "`./deploy.sh` fail hua, phir `echo done`, phir `echo $?` ne 0 diya. Kyun?",
+      "options": [
+        "deploy.sh actually pass hua",
+        "$? hamesha turant pichhle command ka hota hai — yahan echo done ka",
+        "bash bug",
+        "set -e ki wajah se"
+      ],
+      "correctIndex": 1,
+      "explanation": "Exit code turant capture karo: ./deploy.sh; rc=$?"
+    },
+    {
+      "id": "linux-script-host-changed",
+      "difficulty": "advanced",
+      "question": "SSH 'REMOTE HOST IDENTIFICATION HAS CHANGED' warning de raha hai. Sahi step?",
+      "options": [
+        "StrictHostKeyChecking=no hamesha ke liye",
+        "Admin/cloud console se naya host fingerprint verify karo, phir ssh-keygen -R host",
+        "Private key delete",
+        "Port badlo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Server rebuild ho sakta hai, ya man-in-the-middle — verify ke bina accept mat karo."
+    }
+  ]
+}

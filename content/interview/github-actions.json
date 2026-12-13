@@ -1,0 +1,68 @@
+{
+  "module": "github-actions",
+  "questions": [
+    {
+      "id": "github-actions-1",
+      "level": "basic",
+      "question": "Workflow, job aur step mein farak?",
+      "answer": "Workflow ek YAML file hai jo events pe trigger hoti hai. Job ek runner pe chalta hai (jobs default parallel). Step job ke andar ek command ya action hai, sequence mein.",
+      "lesson": "github-actions/ci-cd-basics/workflow-anatomy"
+    },
+    {
+      "id": "github-actions-2",
+      "level": "basic",
+      "question": "Secrets aur variables mein farak?",
+      "answer": "Secrets encrypted hote hain aur logs mein mask hote hain (passwords, keys). Variables plain config hain (region, app naam). Dono repo/environment/org level pe ho sakte hain.",
+      "lesson": "github-actions/workflow-features/secrets-variables-environments"
+    },
+    {
+      "id": "github-actions-3",
+      "level": "basic",
+      "question": "`needs` kya karta hai?",
+      "answer": "Job dependencies: `needs: build` matlab ye job build ke successfully khatam hone ke baad hi chalega, aur uske outputs padh sakta hai.",
+      "lesson": "github-actions/ci-cd-basics/workflow-anatomy"
+    },
+    {
+      "id": "github-actions-4",
+      "level": "intermediate",
+      "question": "Azure mein deploy ke liye OIDC kyun, client secret kyun nahi?",
+      "answer": "OIDC mein GitHub har run pe short-lived token deta hai jo Entra federated credential (specific repo/branch/environment) se trust hota hai. Koi long-lived secret store nahi, rotate karne ka jhanjhat nahi, leak hone pe bhi limited.",
+      "lesson": "github-actions/deployment/cd-to-azure-with-oidc"
+    },
+    {
+      "id": "github-actions-5",
+      "level": "intermediate",
+      "question": "Third-party actions ko commit SHA pe pin kyun karte hain?",
+      "answer": "Tags mutable hain — attacker ya maintainer tag ko naye malicious code pe move kar sakta hai (2026 ka trivy-action incident). SHA immutable hai. Dependabot pinned SHAs ko update PR ke saath update karta hai.",
+      "lesson": "github-actions/security-and-operations/actions-security-hardening"
+    },
+    {
+      "id": "github-actions-6",
+      "level": "intermediate",
+      "question": "CI fast kaise karoge?",
+      "answer": "NuGet/npm cache, Docker layer cache (buildx gha cache), jobs parallel, sirf affected paths pe trigger (paths filter), concurrency se purane runs cancel, aur slow tests ko alag job/nightly mein.",
+      "lesson": "github-actions/dotnet-ci/artifacts-and-caching"
+    },
+    {
+      "id": "github-actions-7",
+      "level": "scenario",
+      "question": "PR se aaye workflow mein secrets nahi mil rahe. Kyun, aur kya karoge?",
+      "answer": "Fork se aaye `pull_request` runs ko security ke liye secrets nahi milte. `pull_request_target` mein untrusted code checkout karna khatarnak hai. Secret-wale steps (deploy, Sonar) ko merge ke baad ya trusted labels/approval ke saath chalao.",
+      "lesson": "github-actions/security-and-operations/actions-security-hardening"
+    },
+    {
+      "id": "github-actions-8",
+      "level": "scenario",
+      "question": "Prod deploy approval ke bina na ho — kaise setup karoge?",
+      "answer": "GitHub environment `prod` mein required reviewers + wait timer, deployment branch rule (sirf main/tags), aur prod ke federated credential ka subject sirf `environment:prod`. Job mein `environment: prod`.",
+      "lesson": "github-actions/workflow-features/secrets-variables-environments"
+    },
+    {
+      "id": "github-actions-9",
+      "level": "scenario",
+      "question": "Workflow kabhi-kabhi random fail hota hai (flaky). Kaise handle karoge?",
+      "answer": "Logs se pattern dhoondho: network timeout, race condition, test order dependency, shared state. Flaky test ko quarantine/fix karo, retries sirf network calls pe. Blind 'rerun until green' se asli bugs chhupte hain.",
+      "lesson": "github-actions/security-and-operations/self-hosted-runners-costs-troubleshooting"
+    }
+  ]
+}

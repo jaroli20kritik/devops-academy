@@ -1,0 +1,93 @@
+{
+  "questions": [
+    {
+      "id": "data-net-volume-survives",
+      "difficulty": "beginner",
+      "question": "SQL Server container `-v ems-sqldata:/var/opt/mssql` ke saath chal raha tha. `docker rm -f` ke baad data ka kya hua?",
+      "options": [
+        "Data delete ho gaya",
+        "Data `ems-sqldata` volume mein bacha hai; same volume ke saath naya container chalao to milega",
+        "Data image mein chala gaya",
+        "Data Docker Hub pe upload ho gaya"
+      ],
+      "correctIndex": 1,
+      "explanation": "Named volume container ki life se alag hai. Explicitly `docker volume rm` kiye bina wo delete nahi hota."
+    },
+    {
+      "id": "data-net-bind-vs-volume",
+      "difficulty": "beginner",
+      "question": "Host ka folder seedha container ke andar dikhana hai taaki host pe edit karte hi container ko change dikhe. Kya use karoge?",
+      "options": ["Named volume", "Bind mount", "tmpfs mount", "docker commit"],
+      "correctIndex": 1,
+      "explanation": "Bind mount host ke path ko container mein map karta hai; dono same files dekhte hain."
+    },
+    {
+      "id": "data-net-dns",
+      "difficulty": "beginner",
+      "question": "EMS API container ko SQL container `ems-sql` se connect karna hai. Connection string mein Server kya hoga (dono same user-defined network pe)?",
+      "options": ["localhost,1433", "ems-sql,1433", "127.0.0.1,1433", "host,1433"],
+      "correctIndex": 1,
+      "explanation": "User-defined network pe Docker DNS container naam ko uske IP mein resolve karta hai."
+    },
+    {
+      "id": "data-net-default-bridge",
+      "difficulty": "intermediate",
+      "question": "Do containers bina `--network` ke chalaye (default bridge). Ek se `wget http://web2` 'bad address' deta hai. Kyun?",
+      "options": [
+        "web2 container crash ho gaya",
+        "Default bridge network pe naam-based DNS discovery nahi hoti",
+        "wget Alpine mein nahi hota",
+        "Port publish nahi kiya"
+      ],
+      "correctIndex": 1,
+      "explanation": "Naam se discovery sirf user-defined networks (aur Compose networks) pe milti hai. Default bridge pe sirf IP."
+    },
+    {
+      "id": "data-net-sql-password",
+      "difficulty": "intermediate",
+      "question": "SQL Server container start hote hi exit ho jata hai. `docker logs` mein password related error hai. Kaunsa password chalega?",
+      "options": ["sa123", "password", "Ems_Dev_Pass123!", "12345678"],
+      "correctIndex": 2,
+      "explanation": "SQL Server policy: kam se kam 8 characters aur uppercase, lowercase, digit, symbol mein se teen types."
+    },
+    {
+      "id": "data-net-bind-hides",
+      "difficulty": "intermediate",
+      "question": "`-v ./src:/app` lagate hi ASP.NET Core container start hona band ho gaya. Kyun?",
+      "options": [
+        "Bind mount read-only hota hai",
+        "Host folder ne image ke /app (published DLLs) ko dhak diya, Ems.Api.dll ab dikh nahi raha",
+        "Port mapping toot gayi",
+        "Volume ka naam galat hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bind mount target path ki image wali files ko hide kar deta hai. Sirf zaroori file/folder mount karo."
+    },
+    {
+      "id": "data-net-empty-volume-copy",
+      "difficulty": "advanced",
+      "question": "Khaali named volume ko us path pe mount kiya jahan image mein pehle se files hain. Kya hota hai?",
+      "options": [
+        "Image ki files delete ho jaati hain",
+        "Docker image ki files volume mein copy kar deta hai (named volume ka behaviour)",
+        "Container start nahi hota",
+        "Bind mount jaisa hi — files chhup jaati hain"
+      ],
+      "correctIndex": 1,
+      "explanation": "Named volume khaali ho to Docker us path ka image content volume mein populate karta hai. Bind mounts mein ye nahi hota."
+    },
+    {
+      "id": "data-net-segmentation",
+      "difficulty": "advanced",
+      "question": "Security ke liye web frontend ko database tak directly pahunchne se rokna hai, lekin API ko dono se baat karni hai. Best Docker design?",
+      "options": [
+        "Sab containers ek network pe, database ka password strong",
+        "Do networks: frontend (web + API) aur backend (API + DB); API dono pe",
+        "Database ko --network host pe chalao",
+        "Database ka port publish mat karo, bas"
+      ],
+      "correctIndex": 1,
+      "explanation": "Network segmentation: web aur DB ka koi common network nahi, to web compromise hone pe bhi DB direct reachable nahi."
+    }
+  ]
+}

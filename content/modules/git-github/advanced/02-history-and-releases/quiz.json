@@ -1,0 +1,96 @@
+{
+  "questions": [
+    {
+      "id": "git-hist-revert",
+      "difficulty": "beginner",
+      "question": "Pushed main branch pe ek bad commit undo karna hai. Safe command?",
+      "options": ["git reset --hard HEAD~1 + force push", "git revert <commit>", "git branch -D main", "git stash"],
+      "correctIndex": 1,
+      "explanation": "Revert naya ulta commit banata hai; shared history rewrite nahi hoti."
+    },
+    {
+      "id": "git-hist-semver",
+      "difficulty": "beginner",
+      "question": "SemVer mein backward-compatible bug fix pe kaunsa number badhta hai?",
+      "options": ["MAJOR", "MINOR", "PATCH", "Koi nahi"],
+      "correctIndex": 2,
+      "explanation": "MAJOR breaking, MINOR feature, PATCH fix."
+    },
+    {
+      "id": "git-hist-tag-push",
+      "difficulty": "beginner",
+      "question": "Tag banaya lekin GitHub pe nahi dikha. Kyun?",
+      "options": [
+        "Tags GitHub pe support nahi",
+        "git push tags by default nahi bhejta; git push origin <tag> chahiye",
+        "Tag lightweight tha",
+        "Branch protected hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tags explicitly push karne padte hain (ya --follow-tags)."
+    },
+    {
+      "id": "git-hist-reset-modes",
+      "difficulty": "intermediate",
+      "question": "Aakhri unpushed commit hatana hai lekin uske changes staged rehne chahiye. Command?",
+      "options": ["git reset --hard HEAD~1", "git reset --soft HEAD~1", "git revert HEAD", "git restore ."],
+      "correctIndex": 1,
+      "explanation": "--soft pointer peeche le jaata hai, changes staged rehte hain."
+    },
+    {
+      "id": "git-hist-reflog",
+      "difficulty": "intermediate",
+      "question": "Galti se `git reset --hard HEAD~2` kar diya (commits push nahi hue the). Commits wapas kaise?",
+      "options": [
+        "Wapas nahi aa sakte",
+        "git reflog se pehle wali entry dhoondh ke git reset --hard HEAD@{n}",
+        "git pull",
+        "git stash pop"
+      ],
+      "correctIndex": 1,
+      "explanation": "Committed kaam reflog mein milta hai (expiry ke andar). Uncommitted changes nahi."
+    },
+    {
+      "id": "git-hist-annotated",
+      "difficulty": "intermediate",
+      "question": "Release ke liye kaunsa tag type recommended hai?",
+      "options": ["Lightweight", "Annotated (git tag -a)", "Branch", "Stash"],
+      "correctIndex": 1,
+      "explanation": "Annotated tag mein tagger, date, message hota hai aur sign ho sakta hai."
+    },
+    {
+      "id": "git-hist-cherry",
+      "difficulty": "advanced",
+      "question": "main ka ek security fix release/1.x branch pe chahiye. Best approach?",
+      "options": [
+        "main ko release/1.x mein merge",
+        "git cherry-pick -x <fix-commit> release/1.x pe, phir patch tag",
+        "release branch delete",
+        "Fix manually copy-paste bina commit"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cherry-pick sirf woh change laata hai; -x traceability deta hai."
+    },
+    {
+      "id": "git-hist-breaking",
+      "difficulty": "advanced",
+      "question": "EMS API ka response field `fullName` rename karke `name` kar diya. SemVer ke hisaab se?",
+      "options": ["PATCH", "MINOR", "MAJOR (breaking change)", "Version mat badlo"],
+      "correctIndex": 2,
+      "explanation": "Existing clients toot sakte hain; ya expand-contract se pehle naya field add karo."
+    },
+    {
+      "id": "git-hist-prod-rollback",
+      "difficulty": "advanced",
+      "question": "Naye release ke baad production down. Sabse tez user-impact kam karne ka step?",
+      "options": [
+        "Root cause dhoondhna pehle",
+        "Pichhla known-good image/tag redeploy (deployment rollback), phir Git revert PR",
+        "Force push main",
+        "Repo delete"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rollback impact rokta hai; revert source of truth ko consistent karta hai."
+    }
+  ]
+}

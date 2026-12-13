@@ -1,0 +1,10 @@
+EMS {{ .Chart.AppVersion }} release "{{ .Release.Name }}" namespace "{{ .Release.Namespace }}" mein install hua.
+
+Status dekho:
+  kubectl rollout status deployment/{{ include "ems.fullname" . }} -n {{ .Release.Namespace }}
+{{- if .Values.gateway.enabled }}
+
+Gateway address:
+  kubectl get gateway {{ include "ems.fullname" . }} -n {{ .Release.Namespace }}
+  Host: {{ .Values.gateway.hostname }}
+{{- end }}

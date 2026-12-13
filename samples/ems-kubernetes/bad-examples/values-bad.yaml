@@ -1,0 +1,8 @@
+# JAAN-BOOJHKAR GALAT overlay — schema isko reject karega
+replicaCount: 0
+image:
+  digest: "latest"
+config:
+  aspnetcoreEnvironment: Prod
+autoscaling:
+  targetCPUUtilizationPercentage: 150

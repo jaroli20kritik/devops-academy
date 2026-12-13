@@ -1,0 +1,25 @@
+{{- if and .Values.networkPolicy.enabled .Values.gateway.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "ems.fullname" . }}-from-gateway
+  labels:
+    {{- include "ems.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "ems.selectorLabels" . | nindent 6 }}
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              gateway.networking.k8s.io/gateway-name: {{ include "ems.fullname" . }}
+        # `helm test` pod ko bhi allow karo, warna test NetworkPolicy se block hoga
+        - podSelector:
+            matchLabels:
+              ems.academy/helm-test: "true"
+      ports:
+        - protocol: TCP
+          port: {{ .Values.service.targetPort }}
+{{- end }}

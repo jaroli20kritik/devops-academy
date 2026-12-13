@@ -1,0 +1,16 @@
+# Prometheus Operator (kube-prometheus-stack) CRD: EMS Service ke "http" port ka /metrics scrape karo.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: ems-api
+  namespace: ems-stg
+  labels:
+    release: kps            # kube-prometheus-stack ka default selector release label dekhta hai
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ems-api
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s

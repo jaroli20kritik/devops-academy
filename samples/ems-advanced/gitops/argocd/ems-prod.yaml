@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ems-prod
+  namespace: argocd
+spec:
+  project: ems
+  source:
+    repoURL: https://github.com/contoso/ems-gitops.git
+    targetRevision: main
+    path: overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ems-prod
+  syncPolicy:
+    syncOptions:
+      - ServerSideApply=true
+      - CreateNamespace=true
+    # automated nahi: prod sync manual (ya PR merge + approval ke baad pipeline se)

@@ -1,0 +1,11 @@
+{
+  "slug": "advanced-devops",
+  "title": "Advanced DevOps",
+  "level": 7,
+  "order": 1,
+  "summary": "Terraform, deployment strategies, security, high availability, production troubleshooting",
+  "prerequisites": [
+    "kubernetes-helm",
+    "prometheus-grafana"
+  ]
+}

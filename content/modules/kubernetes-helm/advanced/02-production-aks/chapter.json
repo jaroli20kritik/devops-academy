@@ -1,0 +1,1 @@
+{ "slug": "production-aks", "title": "Production AKS", "order": 2, "summary": "AKS tiers, workload identity, Key Vault CSI, StatefulSets, upgrades aur troubleshooting" }

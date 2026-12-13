@@ -1,0 +1,106 @@
+{
+  "questions": [
+    {
+      "id": "vs-test-aaa",
+      "difficulty": "beginner",
+      "question": "Unit test ka AAA pattern kya hai?",
+      "options": ["Async, Await, Assert", "Arrange, Act, Assert", "Add, Apply, Approve", "Analyze, Allocate, Audit"],
+      "correctIndex": 1,
+      "explanation": "Arrange setup karta hai, Act method call karta hai, Assert result check karta hai."
+    },
+    {
+      "id": "vs-test-theory",
+      "difficulty": "beginner",
+      "question": "xUnit mein same test ko kai inputs ke saath chalane ke liye kya use karte hain?",
+      "options": ["[Fact]", "[Theory] + [InlineData]", "[TestMethod]", "[Ignore]"],
+      "correctIndex": 1,
+      "explanation": "Theory parameterized test hai; har InlineData row ek test case."
+    },
+    {
+      "id": "vs-prof-shortcut",
+      "difficulty": "beginner",
+      "question": "Visual Studio mein Performance Profiler kholne ka shortcut?",
+      "options": ["F5", "Ctrl+E, T", "Alt+F2", "Ctrl+Shift+B"],
+      "correctIndex": 2,
+      "explanation": "Alt+F2 (Debug → Performance Profiler). Ctrl+E, T Test Explorer hai."
+    },
+    {
+      "id": "vs-test-coverage-cmd",
+      "difficulty": "intermediate",
+      "question": "CI mein code coverage file (cobertura XML) generate karne ke liye kaunsa command?",
+      "options": [
+        "dotnet build --coverage",
+        "dotnet test --collect:\"XPlat Code Coverage\"",
+        "dotnet run --profile",
+        "dotnet coverage-report"
+      ],
+      "correctIndex": 1,
+      "explanation": "coverlet data collector ke through TestResults folder mein coverage.cobertura.xml banti hai."
+    },
+    {
+      "id": "vs-prof-release",
+      "difficulty": "intermediate",
+      "question": "Profiling Release build mein kyun karni chahiye?",
+      "options": [
+        "Release build mein profiler free hota hai",
+        "Debug build mein optimizations off hoti hain, isliye hot path aur timings misleading ho sakte hain",
+        "Debug build profile ho hi nahi sakta",
+        "Release build mein logs nahi hote"
+      ],
+      "correctIndex": 1,
+      "explanation": "Production Release code chalata hai; measurement bhi wahi conditions mein hona chahiye."
+    },
+    {
+      "id": "vs-test-flaky",
+      "difficulty": "intermediate",
+      "question": "Ek test kabhi pass kabhi fail hota hai bina code change ke. Sabse likely cause?",
+      "options": [
+        "Visual Studio ka bug",
+        "Shared state, DateTime.Now, network ya test order pe dependency",
+        "xUnit outdated hai",
+        "Test ka naam lamba hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Flaky tests aksar non-determinism se hote hain; isolation aur fakes (TimeProvider) se fix."
+    },
+    {
+      "id": "vs-prof-self-total",
+      "difficulty": "advanced",
+      "question": "Method A ka Total CPU 60% hai lekin Self CPU 1%. Iska kya matlab?",
+      "options": [
+        "A khud bahut expensive hai",
+        "Time A ke andar call hone wale methods mein ja raha hai — drill down karo",
+        "Profiler galat hai",
+        "A kabhi call nahi hua"
+      ],
+      "correctIndex": 1,
+      "explanation": "Total includes callees; Self sirf method ka apna code."
+    },
+    {
+      "id": "vs-prof-n-plus-1",
+      "difficulty": "advanced",
+      "question": "Database tool mein same `SELECT COUNT(*) ... WHERE DepartmentId = @p` query 50 baar dikhti hai ek request mein. Best fix?",
+      "options": [
+        "Database server bada karo",
+        "Ek projection query (Select ke andar Count) jo sab departments ka count ek saath laaye",
+        "Har query ke beech delay",
+        "Caching disable karo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ye N+1 pattern hai; ek set-based query round trips 1+N se 1 kar deti hai."
+    },
+    {
+      "id": "vs-test-coverage-meaning",
+      "difficulty": "advanced",
+      "question": "Coverage 95% hai lekin production mein calculation bug aaya. Sabse sahi explanation?",
+      "options": [
+        "Coverage tool galat hai",
+        "Coverage sirf batata hai code execute hua; asserts weak ya edge cases miss ho sakte hain",
+        "95% kam hai, 100% chahiye tha",
+        "Production mein alag compiler hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Coverage quality ka indicator hai, guarantee nahi; meaningful asserts aur edge cases zaroori."
+    }
+  ]
+}

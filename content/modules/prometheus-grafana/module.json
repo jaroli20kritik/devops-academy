@@ -1,0 +1,10 @@
+{
+  "slug": "prometheus-grafana",
+  "title": "Prometheus aur Grafana",
+  "level": 6,
+  "order": 1,
+  "summary": "Metrics, PromQL, exporters, dashboards, alerts, Kubernetes monitoring",
+  "prerequisites": [
+    "kubernetes-helm"
+  ]
+}

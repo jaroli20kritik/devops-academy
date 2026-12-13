@@ -1,0 +1,43 @@
+# Pehla workflow (lesson: first-workflow). actionlint se validate; GitHub pe nahi chalaya.
+name: smoke
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      greeting:
+        description: "Kisko greet karna hai"
+        type: string
+        default: "EMS team"
+      verbose:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Greet
+        env:
+          GREETING: ${{ inputs.greeting || 'push event' }}
+        run: echo "Hello $GREETING from $GITHUB_ACTOR on $GITHUB_REF_NAME ($RUNNER_OS)"
+
+      - name: Tools on runner
+        run: |
+          dotnet --list-sdks | tail -3
+          docker --version
+          node --version
+
+      - name: Repo files
+        if: ${{ inputs.verbose }}
+        run: ls -la
+
+      - name: Summary
+        run: |
+          echo "### Smoke run" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Commit: \`${GITHUB_SHA::7}\`" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,101 @@
+{
+  "questions": [
+    {
+      "id": "net-k8s-svc",
+      "difficulty": "beginner",
+      "question": "Kubernetes mein pods ke changing IPs ke aage stable naam/IP kaun deta hai?",
+      "options": ["ConfigMap", "Service", "Deployment", "Secret"],
+      "correctIndex": 1,
+      "explanation": "Service ClusterIP + DNS naam deti hai aur healthy pods mein load balance karti hai."
+    },
+    {
+      "id": "net-docker-p",
+      "difficulty": "beginner",
+      "question": "`docker run -p 8080:80` mein 8080 kya hai?",
+      "options": ["Container port", "Host port", "Docker daemon port", "DNS port"],
+      "correctIndex": 1,
+      "explanation": "Format HOST:CONTAINER — host ke 8080 pe aane wala traffic container ke 80 pe."
+    },
+    {
+      "id": "net-docker-localhost",
+      "difficulty": "beginner",
+      "question": "API container mein `Server=localhost,1433` hai aur SQL alag container mein. Kya hoga?",
+      "options": [
+        "Chal jayega",
+        "Fail — container ka localhost sirf wahi container hai; service naam (sql) use karo",
+        "Docker automatic redirect karega",
+        "Sirf Linux pe chalega"
+      ],
+      "correctIndex": 1,
+      "explanation": "Har container ka apna network namespace aur loopback."
+    },
+    {
+      "id": "net-docker-veth",
+      "difficulty": "intermediate",
+      "question": "Container ka network host ke bridge se kaise juda hota hai?",
+      "options": ["USB", "veth pair (ek sira container mein eth0, doosra host pe bridge se juda)", "DNS", "NAT only"],
+      "correctIndex": 1,
+      "explanation": "Lab mein eth0@if8 ↔ v-app (index 8) yahi dikhata hai."
+    },
+    {
+      "id": "net-k8s-endpoints",
+      "difficulty": "intermediate",
+      "question": "Service bani hai lekin endpointslices khaali hain. Sabse likely?",
+      "options": [
+        "CoreDNS down",
+        "Service selector pod labels se match nahi karta, ya pods Ready nahi",
+        "NodePort range",
+        "TLS"
+      ],
+      "correctIndex": 1,
+      "explanation": "Endpoints selector + readiness se bante hain."
+    },
+    {
+      "id": "net-k8s-dns",
+      "difficulty": "intermediate",
+      "question": "Namespace `ems` mein Service `ems-sql` ka poora DNS naam?",
+      "options": ["ems-sql.cluster.local", "ems-sql.ems.svc.cluster.local", "ems.ems-sql.local", "sql.ems.k8s"],
+      "correctIndex": 1,
+      "explanation": "<service>.<namespace>.svc.cluster.local"
+    },
+    {
+      "id": "net-docker-dnat-ip",
+      "difficulty": "advanced",
+      "question": "Lab mein DNAT port mapping ke baad backend ko client IP 192.168.100.50 dikha, jabki nginx LB ke peeche LB ka IP dikha tha. Kyun?",
+      "options": [
+        "DNAT bug",
+        "DNAT sirf destination badalta hai (source same); reverse proxy naya TCP connection kholta hai (source = proxy)",
+        "DNS ka farak",
+        "TLS ka farak"
+      ],
+      "correctIndex": 1,
+      "explanation": "L4 NAT vs L7 proxy — isliye proxy X-Forwarded-For header deta hai."
+    },
+    {
+      "id": "net-k8s-ingress-nginx",
+      "difficulty": "advanced",
+      "question": "Naya AKS cluster setup kar rahe ho (Dec 2026). Community ingress-nginx controller ke baare mein sahi kya?",
+      "options": [
+        "Recommended default",
+        "March 2026 mein retire ho chuka; security patches nahi — Gateway API / maintained alternatives choose karo",
+        "Sirf Windows nodes pe",
+        "Gateway API ka naya naam"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kubernetes SIG Network ne retirement announce kiya; Ingress API frozen hai, Gateway API recommended."
+    },
+    {
+      "id": "net-docker-ufw-bypass",
+      "difficulty": "advanced",
+      "question": "Production server pe SQL container `ports: [\"1433:1433\"]` ke saath. Risk aur fix?",
+      "options": [
+        "Koi risk nahi, ufw rokega",
+        "Host ke saare interfaces pe exposed (Docker rules firewall bypass kar sakte); DB port publish mat karo ya 127.0.0.1 pe bind",
+        "Sirf performance issue",
+        "DNS issue"
+      ],
+      "correctIndex": 1,
+      "explanation": "Internal services ko sirf internal networks pe rakho."
+    }
+  ]
+}

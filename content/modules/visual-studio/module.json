@@ -1,0 +1,8 @@
+{
+  "slug": "visual-studio",
+  "title": "Visual Studio 2026",
+  "level": 1,
+  "order": 1,
+  "summary": "IDE, ASP.NET MVC aur Core projects, debugging, NuGet, publish, testing",
+  "prerequisites": []
+}

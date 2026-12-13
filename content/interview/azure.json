@@ -1,0 +1,68 @@
+{
+  "module": "azure",
+  "questions": [
+    {
+      "id": "azure-1",
+      "level": "basic",
+      "question": "Subscription, resource group aur resource ka rishta?",
+      "answer": "Subscription billing aur access ki boundary hai. Resource group related resources ka folder (ek saath deploy/delete/permissions). Resource asli service — App Service, SQL DB, Key Vault.",
+      "lesson": "azure/cloud-and-azure-basics/subscriptions-resource-groups-and-azure-cli"
+    },
+    {
+      "id": "azure-2",
+      "level": "basic",
+      "question": "IaaS, PaaS aur SaaS — Azure examples?",
+      "answer": "IaaS: Virtual Machines (OS aap sambhalo). PaaS: App Service, Azure SQL, Container Apps (platform Azure sambhale). SaaS: Microsoft 365. Developers ke liye PaaS zyada tar sabse kam operations.",
+      "lesson": "azure/cloud-and-azure-basics/what-is-cloud-and-azure"
+    },
+    {
+      "id": "azure-3",
+      "level": "basic",
+      "question": "Managed identity kya hai?",
+      "answer": "Azure resource ki apni Entra ID identity — App Service bina password ke Key Vault/SQL access kare. System-assigned resource ke saath banti/mitti hai; user-assigned alag resource hai jo kai jagah share ho sakti hai.",
+      "lesson": "azure/identity-and-secrets/entra-id-rbac-and-managed-identity"
+    },
+    {
+      "id": "azure-4",
+      "level": "intermediate",
+      "question": "App Service, Container Apps aur AKS mein kab kya chunoge?",
+      "answer": "App Service: simple web app/API, minimum ops. Container Apps: containers + microservices, scale-to-zero, bina Kubernetes ke. AKS: poora Kubernetes control chahiye, bahut services, platform team. Complexity aur ops cost isi order mein badhti hai.",
+      "lesson": "azure/containers-in-azure/azure-container-apps"
+    },
+    {
+      "id": "azure-5",
+      "level": "intermediate",
+      "question": "Bicep deploy se pehle changes kaise preview karte ho?",
+      "answer": "`az deployment group what-if` — kya create/modify/delete hoga dikhata hai. CI mein PR pe what-if output comment karo, apply sirf approval ke baad.",
+      "lesson": "azure/infrastructure-as-code/bicep-fundamentals"
+    },
+    {
+      "id": "azure-6",
+      "level": "intermediate",
+      "question": "Azure cost control kaise karoge?",
+      "answer": "Budgets + alerts, tags (env, owner), dev/test ke liye chhote SKUs aur auto-shutdown, unused resources cleanup (resource group delete), reservations/savings plans stable workloads ke liye, aur Cost Management reports regularly.",
+      "lesson": "azure/cloud-and-azure-basics/azure-costs-and-free-services"
+    },
+    {
+      "id": "azure-7",
+      "level": "scenario",
+      "question": "App Service deploy ke baad 500 error aa raha hai. Kaise debug karoge?",
+      "answer": "Log stream/App Service logs aur Application Insights failures dekho. Aksar missing app setting/connection string, Key Vault reference fail (managed identity ko permission nahi), ya galat runtime. Kudu console se files aur env check karo.",
+      "lesson": "azure/first-deployments/app-service-for-aspnet-core"
+    },
+    {
+      "id": "azure-8",
+      "level": "scenario",
+      "question": "App ko Key Vault se secret padhne mein 403 Forbidden aa raha hai. Kya check karoge?",
+      "answer": "App ki managed identity enable hai? Key Vault RBAC mode mein us identity ko 'Key Vault Secrets User' role sahi scope pe diya? Network (firewall/private endpoint) allow karta hai? Role assignment propagate hone mein kuch minute lag sakte hain.",
+      "lesson": "azure/identity-and-secrets/key-vault-and-app-configuration"
+    },
+    {
+      "id": "azure-9",
+      "level": "scenario",
+      "question": "Production SQL Database pe ghalti se data delete ho gaya. Recover kaise?",
+      "answer": "Azure SQL point-in-time restore se delete se pehle ke time ka naya database banao, zaroori rows compare karke wapas copy karo (seedha overwrite mat karo). Phir root cause, permissions review, aur restore drill process mein jodo.",
+      "lesson": "azure/first-deployments/azure-sql-database"
+    }
+  ]
+}

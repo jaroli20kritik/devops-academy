@@ -1,0 +1,6 @@
+{
+  "slug": "troubleshooting",
+  "title": "Logs aur Troubleshooting",
+  "order": 2,
+  "summary": "Crash hote containers, networking aur build problems ko systematically debug karna"
+}

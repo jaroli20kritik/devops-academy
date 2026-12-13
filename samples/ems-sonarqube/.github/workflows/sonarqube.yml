@@ -1,0 +1,75 @@
+# EMS project step 10 — SonarQube analysis + quality gate (.NET: SonarScanner for .NET).
+# Status: actionlint se validate kiya (12 Dec 2026). Asli SonarQube server / GitHub runner pe NAHI chalaya.
+name: sonarqube
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sonar-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  analyze:
+    # Community Build sirf main branch analyse karta hai. PR analysis (Developer+ / Cloud) ho to
+    # repo variable SONAR_PR_ANALYSIS=true set karo. Fork PRs ko secret nahi milta — unhe skip.
+    if: >
+      github.event_name != 'pull_request' ||
+      (vars.SONAR_PR_ANALYSIS == 'true' && github.event.pull_request.head.repo.fork == false)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}      # Cloud ke liye: https://sonarcloud.io
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0              # pura history: new code period + blame ke liye
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Cache Sonar analyzers
+        uses: actions/cache@v6
+        with:
+          path: ~/.sonar/cache
+          key: sonar-${{ runner.os }}
+
+      - name: Install scanner + coverage tool
+        run: |
+          dotnet tool install --global dotnet-sonarscanner --version 12.1.0
+          dotnet tool install --global dotnet-coverage
+
+      - name: Begin analysis
+        run: >
+          dotnet sonarscanner begin
+          /k:"ems-api"
+          /n:"EMS API"
+          /d:sonar.host.url="$SONAR_HOST_URL"
+          /d:sonar.token="$SONAR_TOKEN"
+          /d:sonar.cs.vscoveragexml.reportsPaths=coverage.xml
+          /d:sonar.exclusions="**/Migrations/**,**/wwwroot/lib/**"
+          /d:sonar.qualitygate.wait=true
+          /d:sonar.qualitygate.timeout=300
+
+      - name: Build
+        run: dotnet build Ems.slnx -c Release --no-incremental
+
+      - name: Test with coverage
+        run: dotnet-coverage collect "dotnet test Ems.slnx -c Release --no-build" -f xml -o coverage.xml
+
+      - name: End analysis (upload + wait for quality gate)
+        run: dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"

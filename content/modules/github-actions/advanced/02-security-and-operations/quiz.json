@@ -1,0 +1,116 @@
+{
+  "questions": [
+    {
+      "id": "gha-a2-q1",
+      "difficulty": "beginner",
+      "question": "PR title ko `run:` script mein safely kaise use karte hain?",
+      "options": [
+        "run: echo \"${{ github.event.pull_request.title }}\"",
+        "env: TITLE: ${{ github.event.pull_request.title }} aur run mein \"$TITLE\"",
+        "Title ko secret bana do",
+        "shell: python use karo"
+      ],
+      "correctIndex": 1,
+      "explanation": "env: se value data rehti hai; ${{ }} seedha script mein paste hone se injection hota hai."
+    },
+    {
+      "id": "gha-a2-q2",
+      "difficulty": "beginner",
+      "question": "Self-hosted runner GitHub se kaise connect hota hai?",
+      "options": [
+        "GitHub runner pe inbound SSH karta hai",
+        "Runner outbound HTTPS se GitHub ko poll karta hai",
+        "VPN zaroori hai",
+        "Webhook port 8080 pe"
+      ],
+      "correctIndex": 1,
+      "explanation": "Runner agent outbound long-poll karta hai; inbound firewall port nahi kholna padta."
+    },
+    {
+      "id": "gha-a2-q3",
+      "difficulty": "beginner",
+      "question": "Public repository mein standard GitHub-hosted runners ka kharcha?",
+      "options": ["$0.006 / min", "Free", "Sirf Windows free", "$12 / month fixed"],
+      "correctIndex": 1,
+      "explanation": "Public repos mein standard hosted runners free hain; larger runners paid."
+    },
+    {
+      "id": "gha-a2-q4",
+      "difficulty": "intermediate",
+      "question": "`uses: some-org/some-action@v2` ki jagah full commit SHA pin kyun?",
+      "options": [
+        "SHA se action fast chalta hai",
+        "Tag move karke compromised code aa sakta hai; SHA immutable hai",
+        "GitHub tags support nahi karta",
+        "SHA se secrets encrypt hote hain"
+      ],
+      "correctIndex": 1,
+      "explanation": "Supply-chain attacks mein tags re-point kiye gaye hain; SHA + version comment + Dependabot best practice."
+    },
+    {
+      "id": "gha-a2-q5",
+      "difficulty": "intermediate",
+      "question": "Private repo pe Actions minutes ka kharcha kam karne ka sabse kam-risk pehla kadam?",
+      "options": [
+        "Saare tests hata do",
+        "Concurrency cancel-in-progress + changes detection se duplicate / bekaar runs band",
+        "Sab jobs macOS pe",
+        "Artifacts retention 90 din"
+      ],
+      "correctIndex": 1,
+      "explanation": "Duplicate aur docs-only runs band karna quality ghataye bina minutes bachata hai."
+    },
+    {
+      "id": "gha-a2-q6",
+      "difficulty": "intermediate",
+      "question": "Node 24 wale actions (jaise setup-dotnet v6) self-hosted runner pe fail. Sabse likely wajah?",
+      "options": [
+        "Runner agent v2.327.1 se purana",
+        "global.json missing",
+        "Repo public hai",
+        "Secrets missing"
+      ],
+      "correctIndex": 0,
+      "explanation": "Node 24 runtime actions ko runner v2.327.1+ chahiye; auto-update on rakho."
+    },
+    {
+      "id": "gha-a2-q7",
+      "difficulty": "advanced",
+      "question": "\"Pwn request\" ka sabse sahi description?",
+      "options": [
+        "PR mein bada file add karna",
+        "pull_request_target / workflow_run jaise privileged context mein fork PR ka code chalana, jisse secrets / write token attacker tak",
+        "Main branch pe force push",
+        "Dependabot PR auto-merge"
+      ],
+      "correctIndex": 1,
+      "explanation": "Privileged trigger + untrusted code checkout = attacker ka code tumhare secrets ke saath. checkout v7 default mein aise fork checkout block karta hai."
+    },
+    {
+      "id": "gha-a2-q8",
+      "difficulty": "advanced",
+      "question": "Course mein zizmor (offline) bad example pe chala. Kaunsi baat sahi nikli?",
+      "options": [
+        "Saari galtiyan pakdi gayi",
+        "Template injection, dangerous trigger, unpinned action, permissions pakde — lekin secret echo wali line alag finding nahi bani",
+        "Koi finding nahi mili",
+        "Sirf YAML syntax errors mile"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tools known patterns pakadte hain, sab nahi — isliye linters + review + least privilege teeno."
+    },
+    {
+      "id": "gha-a2-q9",
+      "difficulty": "advanced",
+      "question": "Public open-source repo mein self-hosted runner kyun nahi lagana chahiye?",
+      "options": [
+        "Self-hosted public repos pe kaam hi nahi karte",
+        "Fork PR tumhari machine / network pe code chala sakta hai aur persistent runner pe state / secrets chura sakta hai",
+        "Self-hosted bahut mehenge hain",
+        "GitHub license ke khilaaf hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Untrusted contributors ka code tumhare infrastructure pe — GitHub docs bhi public repos ke liye self-hosted runners discourage karte hain."
+    }
+  ]
+}

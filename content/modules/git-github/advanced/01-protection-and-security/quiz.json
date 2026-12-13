@@ -1,0 +1,111 @@
+{
+  "questions": [
+    {
+      "id": "git-sec-codeowners",
+      "difficulty": "beginner",
+      "question": "CODEOWNERS file ka kaam?",
+      "options": [
+        "Repo ka licence batana",
+        "Path patterns ke hisaab se owners define karna; un files ke PRs pe owners automatically reviewer bante hain",
+        "Secrets store karna",
+        "CI pipeline chalana"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rules mein 'require review from Code Owners' on ho to unka approval zaroori hota hai."
+    },
+    {
+      "id": "git-sec-push-protection",
+      "difficulty": "beginner",
+      "question": "Push protection kya karta hai?",
+      "options": [
+        "Force push allow karta hai",
+        "Push ke waqt hi supported secret patterns pakad ke push block karta hai",
+        "Repo ko private karta hai",
+        "Dependencies update karta hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ye prevention hai — secret repo tak pahunchne se pehle ruk jaata hai."
+    },
+    {
+      "id": "git-sec-leak-first-step",
+      "difficulty": "beginner",
+      "question": "Secret leak hone pe sabse pehla kaam?",
+      "options": ["Commit delete", "Secret rotate / revoke", "Repo rename", "Issue kholna"],
+      "correctIndex": 1,
+      "explanation": "History, forks aur clones mein secret reh sakta hai; rotation hi asli fix hai."
+    },
+    {
+      "id": "git-sec-plan",
+      "difficulty": "intermediate",
+      "question": "GitHub Free pe private repo mein rulesets / protected branches ke baare mein sahi kya hai (Dec 2026 docs)?",
+      "options": [
+        "Free pe private repos mein bhi available",
+        "Free pe sirf public repos mein; private repos ke liye Pro, Team ya Enterprise",
+        "Kisi plan mein available nahi",
+        "Sirf Enterprise Server pe"
+      ],
+      "correctIndex": 1,
+      "explanation": "GitHub docs ke mutabiq rulesets aur protected branches Free pe public repos ke liye hain."
+    },
+    {
+      "id": "git-sec-evaluate",
+      "difficulty": "intermediate",
+      "question": "Naya ruleset team ko block kiye bina test karna hai. Kaunsa status?",
+      "options": ["Active", "Evaluate", "Disabled", "Bypass"],
+      "correctIndex": 1,
+      "explanation": "Evaluate mode rules enforce nahi karta lekin insights mein dikhata hai kya block hota."
+    },
+    {
+      "id": "git-sec-dependabot",
+      "difficulty": "intermediate",
+      "question": "Dependabot security updates kya karte hain?",
+      "options": [
+        "Secrets rotate",
+        "Vulnerable dependency ke fixed version ke liye automatic PR",
+        "Code review",
+        "Branches delete"
+      ],
+      "correctIndex": 1,
+      "explanation": "Alert ke saath patch available ho to Dependabot PR kholta hai; CI + review ke baad merge."
+    },
+    {
+      "id": "git-sec-status-check-stuck",
+      "difficulty": "advanced",
+      "question": "PR pe required check 'Expected — Waiting for status to be reported' pe atka hai. Sabse likely reason?",
+      "options": [
+        "GitHub down",
+        "Ruleset mein check ka naam workflow job ke naam se match nahi karta, ya workflow PR pe trigger nahi hota",
+        "Reviewer offline",
+        "Branch bahut purani"
+      ],
+      "correctIndex": 1,
+      "explanation": "Required check naam se match hota hai; actual run mein exact naam dekho."
+    },
+    {
+      "id": "git-sec-workflows-owner",
+      "difficulty": "advanced",
+      "question": "Koi developer workflow YAML badal ke tests skip karde, ise kaise rokoge?",
+      "options": [
+        "Workflows delete kar do",
+        ".github/workflows/ pe CODEOWNERS (DevOps team review) + code owner review rule + required checks",
+        "Sabko admin bana do",
+        "Force push allow karo"
+      ],
+      "correctIndex": 1,
+      "explanation": "CI configuration bhi code hai; sensitive path ko owner review se protect karo."
+    },
+    {
+      "id": "git-sec-oidc",
+      "difficulty": "advanced",
+      "question": "GitHub Actions se Azure mein deploy ke liye long-lived secret ki jagah better option?",
+      "options": [
+        "Password repo mein encrypted rakho",
+        "OIDC federated credentials — short-lived token, koi stored secret nahi",
+        "Personal access token",
+        "SSH private key commit karo"
+      ],
+      "correctIndex": 1,
+      "explanation": "OIDC trust relationship se har run ko short-lived token milta hai; leak hone layak secret hi nahi."
+    }
+  ]
+}

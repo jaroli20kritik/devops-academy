@@ -1,0 +1,101 @@
+{
+  "questions": [
+    {
+      "id": "linux-svc-enable",
+      "difficulty": "beginner",
+      "question": "Service ko boot pe automatically start karwane ke liye?",
+      "options": ["systemctl start", "systemctl enable", "systemctl status", "journalctl -f"],
+      "correctIndex": 1,
+      "explanation": "enable boot pe start set karta hai; --now ke saath abhi bhi."
+    },
+    {
+      "id": "linux-svc-df",
+      "difficulty": "beginner",
+      "question": "Disk kitni bhari hai dekhne ka command?",
+      "options": ["free -h", "df -h", "ss -tlnp", "top"],
+      "correctIndex": 1,
+      "explanation": "df filesystems ka used/available dikhata hai; du folders ka size."
+    },
+    {
+      "id": "linux-svc-refused",
+      "difficulty": "beginner",
+      "question": "curl pe 'Connection refused' ka matlab?",
+      "options": [
+        "DNS fail",
+        "Host tak pahunche lekin us port pe koi listen nahi kar raha",
+        "Firewall ne block kiya (timeout)",
+        "App ne 500 diya"
+      ],
+      "correctIndex": 1,
+      "explanation": "Refused = port pe koi nahi; timeout = raasta block."
+    },
+    {
+      "id": "linux-svc-daemon-reload",
+      "difficulty": "intermediate",
+      "question": "Unit file mein ExecStart badla, restart kiya, lekin purana command hi chal raha. Kya bhoole?",
+      "options": ["enable", "systemctl daemon-reload", "reboot", "journalctl --vacuum"],
+      "correctIndex": 1,
+      "explanation": "systemd ko unit file changes reload karne padte hain."
+    },
+    {
+      "id": "linux-svc-available",
+      "difficulty": "intermediate",
+      "question": "`free -h` mein free 300Mi, available 6Gi. Kya memory problem hai?",
+      "options": [
+        "Haan, turant RAM badhao",
+        "Nahi — Linux cache ke liye RAM use karta hai; available column asli capacity batata hai",
+        "Swap band karo",
+        "Reboot"
+      ],
+      "correctIndex": 1,
+      "explanation": "buff/cache zarurat pe reclaim hota hai."
+    },
+    {
+      "id": "linux-svc-bind",
+      "difficulty": "intermediate",
+      "question": "`ss -tlnp` mein app `127.0.0.1:8080` pe LISTEN hai, lekin container ke bahar se reachable nahi. Fix?",
+      "options": [
+        "Port 80 use karo",
+        "App ko 0.0.0.0 (saare interfaces) pe bind karo",
+        "Firewall band",
+        "chmod 777"
+      ],
+      "correctIndex": 1,
+      "explanation": "127.0.0.1 sirf usi machine/container ke andar se reachable hai."
+    },
+    {
+      "id": "linux-svc-203",
+      "difficulty": "advanced",
+      "question": "systemctl status mein 'status=203/EXEC'. Sabse likely cause?",
+      "options": [
+        "App ka bug",
+        "ExecStart ka binary path galat ya executable nahi",
+        "Port busy",
+        "Memory kam"
+      ],
+      "correctIndex": 1,
+      "explanation": "203/EXEC = systemd command execute hi nahi kar paaya; systemd-analyze verify pakad leta hai."
+    },
+    {
+      "id": "linux-svc-inodes",
+      "difficulty": "advanced",
+      "question": "'No space left on device' lekin `df -h` mein 40% free. Kya check karoge?",
+      "options": ["free -h", "df -i (inodes) aur deleted-but-open files", "ss -tlnp", "uptime"],
+      "correctIndex": 1,
+      "explanation": "Bahut saari chhoti files inodes khatam kar sakti hain."
+    },
+    {
+      "id": "linux-svc-timeout-vs-refused",
+      "difficulty": "advanced",
+      "question": "Service A ko DB (1433) se timeout mil raha, refused nahi. Sabse pehle kis cheez pe shak?",
+      "options": [
+        "DB process band hai",
+        "Network path: firewall / NSG / network policy / galat IP / routing",
+        "Disk full",
+        "SQL syntax"
+      ],
+      "correctIndex": 1,
+      "explanation": "Refused ka matlab host ne jawab diya; timeout ka matlab packets ka jawab hi nahi aaya."
+    }
+  ]
+}

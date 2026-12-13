@@ -1,0 +1,24 @@
+# Composite action: EMS ke saare jobs ka common setup ek jagah.
+name: Setup EMS toolchain
+description: .NET SDK (global.json se) install + NuGet cache + locked restore
+
+inputs:
+  solution:
+    description: Solution path
+    required: false
+    default: Ems.slnx
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-dotnet@v6
+      with:
+        global-json-file: global.json
+        cache: true
+        cache-dependency-path: "**/packages.lock.json"
+
+    - name: Restore (locked)
+      shell: bash
+      env:
+        SLN: ${{ inputs.solution }}
+      run: dotnet restore "$SLN" --locked-mode

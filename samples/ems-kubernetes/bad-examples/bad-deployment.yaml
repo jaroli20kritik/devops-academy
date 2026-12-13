@@ -1,0 +1,18 @@
+# JAAN-BOOJHKAR GALAT — lesson "mistakes" section ke liye. Deploy mat karna.
+apiVersion: extensions/v1beta1        # removed API (Kubernetes 1.16 mein hata)
+kind: Deployment
+metadata:
+  name: ems-api
+spec:
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: ems
+    spec:
+      containers:
+        - name: api
+          image: emsacr.azurecr.io/ems-api:latest
+          env:
+            - name: ConnectionStrings__EmsDb
+              value: "Server=sql;User Id=sa;Password=P@ssw0rd123"

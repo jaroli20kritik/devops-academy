@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: ems
+  namespace: argocd
+spec:
+  description: EMS application (stg + prod)
+  sourceRepos:
+    - https://github.com/contoso/ems-gitops.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: ems-stg
+    - server: https://kubernetes.default.svc
+      namespace: ems-prod
+  clusterResourceWhitelist: []          # EMS cluster-scoped objects nahi bana sakta
+  namespaceResourceBlacklist:
+    - group: ""
+      kind: ResourceQuota

@@ -1,0 +1,53 @@
+name: k8s-validate
+
+on:
+  pull_request:
+    paths:
+      - "samples/ems-kubernetes/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: samples/ems-kubernetes
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: azure/setup-helm@v5
+        with:
+          version: v4.3.3
+
+      - name: Install validators
+        run: pip install kubernetes-validate==1.37.0 yamllint==1.38.0 checkov==3.4.14 pyyaml
+
+      - name: yamllint (plain manifests)
+        run: yamllint k8s/
+
+      - name: Semantic checks (removed APIs, selector mismatch, :latest)
+        run: python3 scripts/semantic_check.py k8s/base/deployment.yaml k8s/dev-sql/sqlserver-statefulset.yaml
+
+      - name: Schema-validate plain manifests (Kubernetes 1.36)
+        run: kubernetes-validate -k 1.36.0 --strict k8s/base/*.yaml k8s/dev-sql/*.yaml
+
+      - name: helm lint (all environments)
+        run: |
+          helm lint helm/ems --strict
+          helm lint helm/ems --strict -f helm/ems/values-stg.yaml
+          helm lint helm/ems --strict -f helm/ems/values-prod.yaml
+
+      - name: helm template | schema validate
+        run: |
+          helm template ems helm/ems -n ems-stg -f helm/ems/values-stg.yaml > /tmp/stg.yaml
+          kubernetes-validate -k 1.36.0 /tmp/stg.yaml
+          python3 scripts/semantic_check.py /tmp/stg.yaml
+
+      - name: checkov (security misconfig scan)
+        run: checkov -d k8s/base --framework kubernetes --compact --quiet --soft-fail-on CKV_K8S_35   # known gap: Key Vault CSI lesson mein fix

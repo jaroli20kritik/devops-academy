@@ -1,0 +1,10 @@
+{
+  "slug": "sonarqube",
+  "title": "SonarQube",
+  "level": 3,
+  "order": 2,
+  "summary": "Code quality, static analysis, quality gates, C# analysis in CI",
+  "prerequisites": [
+    "github-actions"
+  ]
+}

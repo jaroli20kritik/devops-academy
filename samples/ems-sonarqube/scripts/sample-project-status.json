@@ -1,0 +1,12 @@
+{
+  "_note": "SAMPLE (handwritten) — api/qualitygates/project_status response ke shape jaisa; asli server se nahi aaya",
+  "projectStatus": {
+    "status": "ERROR",
+    "conditions": [
+      { "status": "ERROR", "metricKey": "new_violations", "comparator": "GT", "errorThreshold": "0", "actualValue": "3" },
+      { "status": "OK", "metricKey": "new_security_hotspots_reviewed", "comparator": "LT", "errorThreshold": "100", "actualValue": "100.0" },
+      { "status": "ERROR", "metricKey": "new_coverage", "comparator": "LT", "errorThreshold": "80", "actualValue": "71.4" },
+      { "status": "OK", "metricKey": "new_duplicated_lines_density", "comparator": "GT", "errorThreshold": "3", "actualValue": "0.0" }
+    ]
+  }
+}

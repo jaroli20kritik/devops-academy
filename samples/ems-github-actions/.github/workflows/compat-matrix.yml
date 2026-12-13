@@ -1,0 +1,53 @@
+# Matrix: EMS library ko do OS aur do .NET versions pe test karna + nightly schedule.
+# Status: actionlint se validate kiya (11 Dec 2026). GitHub pe NAHI chalaya gaya.
+name: compat-matrix
+
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "**/*.csproj"
+      - ".github/workflows/compat-matrix.yml"
+  schedule:
+    - cron: "30 20 * * 1-5"     # UTC 20:30 = IST 02:00, Mon–Fri
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compat-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (${{ matrix.os }}, net${{ matrix.dotnet }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        dotnet: ["8.0", "10.0"]
+        exclude:
+          - os: windows-latest
+            dotnet: "8.0"
+        include:
+          - os: ubuntu-latest
+            dotnet: "10.0"
+            coverage: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: ${{ matrix.dotnet }}.x
+      - name: Test
+        shell: bash
+        env:
+          TFM: net${{ matrix.dotnet }}
+        run: dotnet test tests/Ems.Domain.Tests -f "$TFM" -c Release
+      - name: Coverage (sirf ek combination)
+        if: matrix.coverage
+        run: dotnet test tests/Ems.Domain.Tests -f net10.0 --collect:"XPlat Code Coverage"

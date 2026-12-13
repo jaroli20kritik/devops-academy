@@ -1,0 +1,30 @@
+# kube-prometheus-stack values (chart 96.x) — EMS staging cluster ke liye chhota setup.
+# Install: helm upgrade --install kps oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack \
+#            --version 96.2.1 -n monitoring --create-namespace -f k8s/kps-values.yaml
+prometheus:
+  prometheusSpec:
+    retention: 15d
+    retentionSize: 40GB
+    resources:
+      requests: { cpu: 500m, memory: 2Gi }
+      limits: { memory: 4Gi }
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: managed-csi
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 50Gi
+alertmanager:
+  alertmanagerSpec:
+    replicas: 2
+grafana:
+  admin:
+    existingSecret: grafana-admin       # kubectl create secret generic grafana-admin --from-literal=admin-user=admin --from-literal=admin-password=...
+    userKey: admin-user
+    passwordKey: admin-password
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard          # is label wale ConfigMaps dashboards ban jaate hain

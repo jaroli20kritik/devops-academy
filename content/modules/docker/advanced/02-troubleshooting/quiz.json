@@ -1,0 +1,108 @@
+{
+  "questions": [
+    {
+      "id": "troubleshoot-first-step",
+      "difficulty": "beginner",
+      "question": "Container kaam nahi kar raha. Troubleshooting ka pehla step kya hona chahiye?",
+      "options": [
+        "Image dobara build karna",
+        "`docker ps -a` se status aur exit code dekhna",
+        "Docker Desktop reinstall karna",
+        "`docker system prune -a`"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pehle symptom samjho: running hai, exit hua, restart loop hai — uske hisaab se aage logs/inspect."
+    },
+    {
+      "id": "troubleshoot-logs-stopped",
+      "difficulty": "beginner",
+      "question": "Crash ho chuke (Exited) container ke logs dekh sakte ho?",
+      "options": [
+        "Nahi, sirf running containers ke logs milte hain",
+        "Haan, `docker logs` se jab tak container remove nahi hua",
+        "Sirf `docker events` se",
+        "Sirf image se"
+      ],
+      "correctIndex": 1,
+      "explanation": "Logs container ke saath store rehte hain; `docker rm` ke baad chale jaate hain."
+    },
+    {
+      "id": "troubleshoot-oom",
+      "difficulty": "intermediate",
+      "question": "`docker inspect` mein ExitCode=137 aur OOMKilled=true hai. Kya hua?",
+      "options": [
+        "App ne normal exit kiya",
+        "Container ne memory limit cross ki aur kernel ne process kill kiya",
+        "Network fail hua",
+        "Image corrupt hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "137 = SIGKILL, OOMKilled=true confirm karta hai ki memory limit wajah thi."
+    },
+    {
+      "id": "troubleshoot-port",
+      "difficulty": "intermediate",
+      "question": "`docker ps` PORTS mein `0.0.0.0:5000->80/tcp` hai aur logs mein 'Now listening on: http://[::]:8080'. Browser fail. Fix?",
+      "options": [
+        "Container restart karo",
+        "Mapping ko `5000:8080` karo",
+        "Firewall band karo",
+        "Image ko root se chalao"
+      ],
+      "correctIndex": 1,
+      "explanation": "App 8080 pe sun rahi hai, mapping 80 pe ja rahi hai. Container port actual listening port se match hona chahiye."
+    },
+    {
+      "id": "troubleshoot-distroless-net",
+      "difficulty": "intermediate",
+      "question": "Chiseled API container SQL tak connect nahi ho pa raha. Container mein shell nahi hai. Network kaise test karoge?",
+      "options": [
+        "Production image mein curl install karo",
+        "Same Docker network pe alpine debug container chala ke nslookup aur nc -zv se test karo",
+        "SQL ka port publish kar do",
+        "Network test possible nahi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Debug container same network ke DNS aur routing use karta hai — production image ko touch kiye bina diagnosis."
+    },
+    {
+      "id": "troubleshoot-restart-loop",
+      "difficulty": "advanced",
+      "question": "Compose mein API 'Restarting (1)' loop mein hai aur logs mein 'Login failed for user sa'. `docker compose config` mein connection string ka password khaali dikhta hai. Root cause?",
+      "options": [
+        "SQL Server image galat hai",
+        "Compose file ka variable naam `.env` ke variable naam se match nahi karta, isliye khaali substitute hua",
+        "Port mapping galat hai",
+        "Memory limit kam hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Compose unset variable ko khaali string se replace karta hai (warning ke saath). Naam match karo."
+    },
+    {
+      "id": "troubleshoot-exec-fix",
+      "difficulty": "advanced",
+      "question": "Production container mein `docker exec` se config file edit karke issue fix ho gaya. Ye approach galat kyun hai?",
+      "options": [
+        "exec production mein kaam nahi karta",
+        "Container recreate / scale hone pe fix gayab, doosre replicas mein nahi, aur koi audit trail nahi",
+        "Isse image size badhta hai",
+        "Ye bilkul sahi approach hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Containers disposable hain. Fix image, config ya code mein hona chahiye aur pipeline se deploy."
+    },
+    {
+      "id": "troubleshoot-healthy",
+      "difficulty": "advanced",
+      "question": "Container 'Up' dikh raha hai lekin requests timeout ho rahi hain. Kaunsa concept is gap ko pakadta hai?",
+      "options": [
+        "Restart policy",
+        "Healthcheck — running aur healthy alag hain",
+        "Image tag",
+        "Volume"
+      ],
+      "correctIndex": 1,
+      "explanation": "Process zinda ho sakta hai lekin app deadlock ya dependency fail mein ho. Healthcheck actual readiness test karta hai."
+    }
+  ]
+}

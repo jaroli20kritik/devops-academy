@@ -1,0 +1,116 @@
+{
+  "questions": [
+    {
+      "id": "prod-img-why-small",
+      "difficulty": "beginner",
+      "question": "Production image chhota rakhne ka sabse important fayda kaunsa NAHI hai?",
+      "options": [
+        "Kubernetes pe naye pods jaldi start hote hain (fast pull)",
+        "Kam packages = kam vulnerabilities",
+        "App ka business logic automatically fast ho jata hai",
+        "Registry storage aur network cost kam"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chhota image deploy speed, security aur cost mein madad karta hai, lekin app ke code ki performance nahi badalta."
+    },
+    {
+      "id": "prod-img-dotnet10-default",
+      "difficulty": "beginner",
+      "question": ".NET 10 ki `mcr.microsoft.com/dotnet/aspnet:10.0` default tag kis Linux pe based hai?",
+      "options": ["Debian 12", "Ubuntu 24.04 (Noble)", "Alpine", "Windows Nano Server"],
+      "correctIndex": 1,
+      "explanation": ".NET 10 se default tags Ubuntu pe hain; .NET 9 tak Debian the."
+    },
+    {
+      "id": "prod-img-nonroot",
+      "difficulty": "beginner",
+      "question": "Container ko non-root user se chalane ka main reason?",
+      "options": [
+        "App fast chalti hai",
+        "Compromise hone pe attacker ke paas kam privileges hon (least privilege)",
+        "Port 80 use karne ke liye",
+        "Image size kam karne ke liye"
+      ],
+      "correctIndex": 1,
+      "explanation": "Root container compromise hone pe damage aur escape ka risk zyada hai."
+    },
+    {
+      "id": "prod-img-chiseled-icu",
+      "difficulty": "intermediate",
+      "question": "EMS API plain `10.0-noble-chiseled` image pe 'Couldn't find a valid ICU package' error ke saath crash hoti hai. Sahi fix?",
+      "options": [
+        "Container root se chalao",
+        "`-chiseled-extra` variant use karo (ICU + tzdata) ya testing ke baad InvariantGlobalization=true",
+        "apt-get install libicu final stage mein",
+        "Port 80 pe chalao"
+      ],
+      "correctIndex": 1,
+      "explanation": "Plain chiseled mein ICU nahi hota; usme package manager bhi nahi. Extra variant ya invariant mode."
+    },
+    {
+      "id": "prod-img-readonly",
+      "difficulty": "intermediate",
+      "question": "`--read-only` ke saath app temp files likhte waqt fail hoti hai. Minimum safe fix?",
+      "options": [
+        "--read-only hata do",
+        "--privileged lagao",
+        "--tmpfs /tmp add karo aur logs stdout pe likho",
+        "Container root se chalao"
+      ],
+      "correctIndex": 2,
+      "explanation": "tmpfs /tmp ko memory-based writable banata hai, baaki filesystem read-only rehta hai."
+    },
+    {
+      "id": "prod-img-cache-mount",
+      "difficulty": "intermediate",
+      "question": "`RUN --mount=type=cache,target=/root/.nuget/packages dotnet restore` ka fayda?",
+      "options": [
+        "NuGet packages final image mein aa jaate hain",
+        "NuGet package cache builds ke beech reuse hota hai aur image mein save nahi hota",
+        "Restore skip ho jata hai hamesha",
+        "Secrets safe ho jaate hain"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cache mount persistent build cache folder hai; csproj badalne pe bhi pehle se downloaded packages dobara download nahi hote."
+    },
+    {
+      "id": "prod-img-docker-sock",
+      "difficulty": "advanced",
+      "question": "Container mein `/var/run/docker.sock` mount karna dangerous kyun hai?",
+      "options": [
+        "Isse container slow ho jata hai",
+        "Container Docker Engine control kar ke privileged container chala sakta hai — practically host root access",
+        "Socket sirf Windows pe kaam karta hai",
+        "Ye image size badhata hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Docker API access = naye containers, host mounts, privileged mode — sab possible."
+    },
+    {
+      "id": "prod-img-scan-limit",
+      "difficulty": "advanced",
+      "question": "Image scan mein 0 Critical/High CVEs aaye. Kya image ko production-secure maan sakte hain?",
+      "options": [
+        "Haan, scan sab kuch check karta hai",
+        "Nahi — scanner sirf known package CVEs dekhta hai; code bugs, misconfiguration, secrets aur runtime hardening alag se chahiye",
+        "Haan, agar image chiseled hai",
+        "Sirf Medium CVEs bhi zero hon tab"
+      ],
+      "correctIndex": 1,
+      "explanation": "Defense in depth: SAST (SonarQube), secret scanning, non-root, read-only, cap-drop, network controls."
+    },
+    {
+      "id": "prod-img-dataprotection",
+      "difficulty": "advanced",
+      "question": "Read-only, multi-replica ASP.NET Core containers mein restart ke baad users logout ho jaate hain. Sabse likely reason?",
+      "options": [
+        "JWT library bug",
+        "Data Protection keys ephemeral/local storage mein hain; shared persistent key store configure nahi",
+        "Port mapping galat",
+        "CPU limit kam"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cookies Data Protection keys se protect hoti hain. Keys har container mein alag ya restart pe nayi hon to purani cookies invalid ho jaati hain."
+    }
+  ]
+}

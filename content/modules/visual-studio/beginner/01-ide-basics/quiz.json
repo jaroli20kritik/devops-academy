@@ -1,0 +1,93 @@
+{
+  "questions": [
+    {
+      "id": "vs-ide-vs-editor",
+      "difficulty": "beginner",
+      "question": "IDE (Visual Studio) aur code editor (VS Code) mein main farak kya hai?",
+      "options": [
+        "IDE sirf Linux pe chalta hai",
+        "IDE mein debugger, build integration, test runner, profiler jaise tools built-in hote hain; editor mainly editing ke liye hai",
+        "Code editor mein C# nahi likh sakte",
+        "Dono bilkul same hain"
+      ],
+      "correctIndex": 1,
+      "explanation": "IDE poora development lifecycle cover karta hai. VS Code jaise editors mein ye features extensions se aate hain."
+    },
+    {
+      "id": "vs-f5-ctrlf5",
+      "difficulty": "beginner",
+      "question": "App ko bina debugger ke jaldi chalana hai. Kaunsa shortcut?",
+      "options": ["F5", "Ctrl+F5", "F9", "Ctrl+Shift+B"],
+      "correctIndex": 1,
+      "explanation": "Ctrl+F5 = Start Without Debugging. F5 debugger attach karta hai, F9 breakpoint, Ctrl+Shift+B build."
+    },
+    {
+      "id": "vs-workload-web",
+      "difficulty": "beginner",
+      "question": "ASP.NET Core MVC aur Web API templates ke liye kaunsa workload chahiye?",
+      "options": ["Desktop development with C++", "ASP.NET and web development", "Game development", "Mobile development with .NET"],
+      "correctIndex": 1,
+      "explanation": "ASP.NET and web development workload mein ASP.NET Core templates aur .NET SDK aate hain."
+    },
+    {
+      "id": "vs-net10-version",
+      "difficulty": "intermediate",
+      "question": "VS 2022 mein net10.0 project kholne pe 'The current Visual Studio version does not support targeting .NET 10.0' warning aati hai. Kyun?",
+      "options": [
+        ".NET 10 SDK corrupt hai",
+        "net10.0 targeting officially Visual Studio 18.0 (VS 2026) aur uske baad hi support hota hai",
+        "Project file galat hai",
+        "Community edition .NET 10 support nahi karta"
+      ],
+      "correctIndex": 1,
+      "explanation": "Har naye target framework ke liye naya Visual Studio version chahiye. .NET 10 ke liye VS 2026."
+    },
+    {
+      "id": "vs-msbuild",
+      "difficulty": "intermediate",
+      "question": "Visual Studio mein F5 se build aur CI server pe `dotnet build` — dono andar kya use karte hain?",
+      "options": [
+        "Dono alag compilers",
+        "Dono MSBuild + .NET SDK (Roslyn compiler)",
+        "Visual Studio IIS use karta hai",
+        "CI server Visual Studio install karta hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Isi wajah se jo project IDE mein build hota hai, wo CI pe bina IDE ke bhi build ho sakta hai."
+    },
+    {
+      "id": "vs-vsconfig",
+      "difficulty": "intermediate",
+      "question": "Team ke saare developers same Visual Studio workloads install karein — iske liye kya use karoge?",
+      "options": ["global.json", ".vsconfig (Installer export/import)", "appsettings.json", ".gitignore"],
+      "correctIndex": 1,
+      "explanation": ".vsconfig Installer configuration ko file mein export karta hai jise doosre developers import karte hain."
+    },
+    {
+      "id": "vs-community-license",
+      "difficulty": "advanced",
+      "question": "Ek company ke 400 PCs hain. Wahan ke developers internal line-of-business app ke liye Visual Studio Community use kar sakte hain?",
+      "options": [
+        "Haan, Community hamesha free hai",
+        "Nahi, ye 'enterprise' organization hai (250+ PCs); Community sirf open source, academic research aur classroom learning ke liye allowed hai",
+        "Haan, agar 5 se kam developers hon",
+        "Sirf weekend pe"
+      ],
+      "correctIndex": 1,
+      "explanation": "Microsoft ki definition: 250 se zyada PCs ya 1 million USD se zyada revenue = enterprise; commercial use ke liye paid edition."
+    },
+    {
+      "id": "vs-global-json",
+      "difficulty": "advanced",
+      "question": "Machine pe .NET 9 aur .NET 10 dono SDKs installed hain. Saare developers aur CI ek hi SDK use karein — kaise?",
+      "options": [
+        "Purane SDK delete karo",
+        "Solution root pe global.json se SDK version pin karo",
+        "csproj mein LangVersion set karo",
+        "Visual Studio reinstall karo"
+      ],
+      "correctIndex": 1,
+      "explanation": "global.json SDK selection control karta hai (rollForward policy ke saath)."
+    }
+  ]
+}

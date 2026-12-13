@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "pg-i2-q1",
+      "difficulty": "beginner",
+      "question": "Alert rule mein `for: 5m` ka matlab?",
+      "options": ["Har 5 minute mein email", "Condition 5 minute lagataar true rahe tab firing", "5 minute baad alert khud resolve", "Rule 5 minute mein ek baar chale"],
+      "correctIndex": 1,
+      "explanation": "Tab tak alert pending rehta hai; chhote spikes pe page nahi aata."
+    },
+    {
+      "id": "pg-i2-q2",
+      "difficulty": "beginner",
+      "question": "Notifications ko group, route aur silence kaun karta hai?",
+      "options": ["Prometheus", "Alertmanager", "Grafana dashboard", "kubelet"],
+      "correctIndex": 1,
+      "explanation": "Prometheus alerts banata hai; Alertmanager unhe receivers tak pahunchata hai."
+    },
+    {
+      "id": "pg-i2-q3",
+      "difficulty": "beginner",
+      "question": "Planned maintenance ke dauraan alerts mute karne ka sahi tareeka?",
+      "options": ["Prometheus band karna", "amtool silence add (comment + expiry ke saath)", "Rules file delete karna", "Receiver ka email galat karna"],
+      "correctIndex": 1,
+      "explanation": "Silence time-bound aur auditable hai."
+    },
+    {
+      "id": "pg-i2-q4",
+      "difficulty": "intermediate",
+      "question": "EmsApiDown firing ho to EMS ke warning alerts ko automatically dabaane ka feature?",
+      "options": ["Silence", "Inhibition rule", "group_wait", "repeat_interval"],
+      "correctIndex": 1,
+      "explanation": "inhibit_rules: source alert firing ho to matching target alerts (equal labels ke saath) mute."
+    },
+    {
+      "id": "pg-i2-q5",
+      "difficulty": "intermediate",
+      "question": "Rule unit test mein `values: \"0+60x20\"` kya banata hai?",
+      "options": ["60 ki constant value", "0 se shuru, har interval +60, 20 steps (counter jaisa)", "Random values", "20 ki value 60 baar"],
+      "correctIndex": 1,
+      "explanation": "Expanding notation se synthetic counters aasaani se bante hain."
+    },
+    {
+      "id": "pg-i2-q6",
+      "difficulty": "intermediate",
+      "question": "Real run mein bad-alerts.yml mein do galtiyan thi. promtool ne kitni batayi?",
+      "options": ["Dono", "Sirf pehli (YAML-level 'not a valid duration string')", "Koi nahi", "Teen"],
+      "correctIndex": 1,
+      "explanation": "Fix karke dobara chalao — tab agli galti dikhegi."
+    },
+    {
+      "id": "pg-i2-q7",
+      "difficulty": "advanced",
+      "question": "Real run mein EmsSalaryRunSlow firing hua aur ems-team-chat route mila, phir bhi notification fail hui. Kyun?",
+      "options": ["Route galat tha", "Webhook URL ki secret file (url_file) workspace mein mount nahi thi — runtime error", "Alert silence tha", "Prometheus ne alert nahi bheja"],
+      "correctIndex": 1,
+      "explanation": "amtool check-config file ka hona check nahi karta; deploy ke baad test alert aur notifications_failed metric monitor karo."
+    },
+    {
+      "id": "pg-i2-q8",
+      "difficulty": "advanced",
+      "question": "EMS test 2 mein 200 counter +540/min aur 500 counter +60/min hai. ems:http_errors:ratio_rate5m kitna?",
+      "options": ["0.06", "0.1", "0.11", "0.9"],
+      "correctIndex": 1,
+      "explanation": "60 / (540 + 60) = 0.1; promql_expr_test isi ko assert karta hai aur real run pass hua."
+    },
+    {
+      "id": "pg-i2-q9",
+      "difficulty": "advanced",
+      "question": "Alerting pipeline khud toot jaaye (Alertmanager down) to kaise pata chalega?",
+      "options": ["Pata nahi chal sakta", "Watchdog / dead man's switch alert jo hamesha firing ho aur external heartbeat ko jaaye", "Grafana dashboard refresh", "promtool test rules"],
+      "correctIndex": 1,
+      "explanation": "Heartbeat aana band = pipeline problem; external service alert karti hai."
+    }
+  ]
+}

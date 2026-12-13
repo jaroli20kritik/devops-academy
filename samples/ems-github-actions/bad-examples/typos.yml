@@ -1,0 +1,17 @@
+# JAAN-BOOJH KAR GALAT: pehle workflow ki typical typos.
+name: hello
+on:
+  push:
+    branchs: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latst
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "Hello ${{ github.actr }}"
+  report:
+    needs: biuld
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo done

@@ -1,0 +1,116 @@
+{
+  "questions": [
+    {
+      "id": "docker-basics-image-vs-container",
+      "difficulty": "beginner",
+      "question": "Docker image aur container ke beech sahi relation kya hai?",
+      "options": [
+        "Container read-only template hai, image uska running instance",
+        "Image read-only template hai, container uska running instance",
+        "Dono same cheez ke do naam hain",
+        "Image sirf Windows pe chalti hai, container sirf Linux pe"
+      ],
+      "correctIndex": 1,
+      "explanation": "Image ek read-only blueprint hai (jaise C# class) aur container us image ka chalta hua instance hai (jaise object). Ek image se kai containers chal sakte hain."
+    },
+    {
+      "id": "docker-basics-ps-a",
+      "difficulty": "beginner",
+      "question": "`docker run hello-world` ke baad wo container `docker ps` mein kyun nahi dikhta?",
+      "options": [
+        "Container create hi nahi hua",
+        "Container message print karke exit ho gaya, aur `docker ps` sirf running containers dikhata hai",
+        "hello-world image delete ho gayi",
+        "`docker ps` sirf images dikhata hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "hello-world container apna message print karke exit ho jata hai. Stopped containers dekhne ke liye `docker ps -a` chahiye."
+    },
+    {
+      "id": "docker-basics-vm-kernel",
+      "difficulty": "beginner",
+      "question": "Container aur Virtual Machine mein sabse bada architectural farak kya hai?",
+      "options": [
+        "Container ka apna kernel hota hai, VM host ka kernel share karta hai",
+        "Container host ka kernel share karta hai, VM ka apna guest OS aur kernel hota hai",
+        "Dono hypervisor pe chalte hain",
+        "VM sirf Linux pe chalta hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "VM hardware virtualize karta hai aur har VM apna poora OS boot karta hai. Container ek isolated process hai jo host kernel share karta hai — isliye halka aur fast hai."
+    },
+    {
+      "id": "docker-basics-port-mapping",
+      "difficulty": "intermediate",
+      "question": "`docker run -p 8081:80 nginx` ke baad browser mein kaunsa URL Nginx kholega?",
+      "options": [
+        "http://localhost:80",
+        "http://localhost:8081",
+        "http://localhost:8080",
+        "Port mapping ke baad bhi browser se nahi khulega"
+      ],
+      "correctIndex": 1,
+      "explanation": "Format HOST:CONTAINER hai. Host ka port 8081 container ke port 80 se juda hai, isliye browser mein localhost:8081 kholna hoga."
+    },
+    {
+      "id": "docker-basics-data-loss",
+      "difficulty": "intermediate",
+      "question": "SQL Server container mein data insert kiya, phir `docker rm` se container delete kiya. Data ka kya hoga (bina volume ke)?",
+      "options": [
+        "Data image mein save ho jayega",
+        "Data Docker Hub pe backup ho jayega",
+        "Data container ki writable layer ke saath delete ho jayega",
+        "Data host ke C: drive pe automatically copy ho jayega"
+      ],
+      "correctIndex": 2,
+      "explanation": "Container jo likhta hai wo uski writable layer mein jata hai, jo container delete hote hi chali jati hai. Permanent data ke liye volume use karte hain."
+    },
+    {
+      "id": "docker-basics-layer-cache",
+      "difficulty": "intermediate",
+      "question": "EMS API mein sirf ek C# file badli aur nayi image bani. Server pe deploy karte waqt kya download hoga?",
+      "options": [
+        "Poori image, saari layers dobara",
+        "Sirf badli hui layer (app DLLs), base aur runtime layers cache se",
+        "Kuch nahi, Docker purani image hi chalayega",
+        "Sirf Dockerfile"
+      ],
+      "correctIndex": 1,
+      "explanation": "Image layers mein hoti hai. Base OS aur .NET runtime layers same hain, to server pe pehle se cached hain; sirf app wali layer download hoti hai."
+    },
+    {
+      "id": "docker-basics-wsl-kernel",
+      "difficulty": "advanced",
+      "question": "Windows laptop pe Docker Desktop Linux containers kaise chalata hai?",
+      "options": [
+        "Har container ke andar poora Linux OS boot hota hai",
+        "Windows kernel Linux system calls directly samajhta hai",
+        "WSL 2 ke andar ek real Linux kernel chalta hai jise Linux containers share karte hain",
+        "Linux containers Windows pe chal hi nahi sakte"
+      ],
+      "correctIndex": 2,
+      "explanation": "Containers host kernel share karte hain. Docker Desktop WSL 2 ke lightweight VM mein real Linux kernel chalata hai, aur Linux containers usi kernel pe chalte hain."
+    },
+    {
+      "id": "docker-basics-latest-tag",
+      "difficulty": "advanced",
+      "question": "Production deployment mein `employee-api:latest` ki jagah `employee-api:1.4.2` ya digest kyun use karna chahiye?",
+      "options": [
+        "`latest` tag wali images bade size ki hoti hain",
+        "Specific tag / digest immutable version batata hai, jisse traceability aur safe rollback milta hai",
+        "Kubernetes `latest` tag support nahi karta",
+        "`latest` tag sirf Docker Hub pe kaam karta hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "`latest` ek moving pointer hai jo kabhi bhi doosri image ko point kar sakta hai. Specific version ya digest se pata rehta hai exactly kaunsa code chal raha hai aur rollback predictable hota hai."
+    },
+    {
+      "id": "docker-basics-namespaces",
+      "difficulty": "advanced",
+      "question": "Linux mein container ko apna alag process list aur network dikhana kaunsa kernel feature karta hai?",
+      "options": ["cgroups", "Namespaces", "Hypervisor", "Copy-on-write"],
+      "correctIndex": 1,
+      "explanation": "Namespaces har container ko processes, network, mount points aur hostname ka alag view dete hain. cgroups resource limits ke liye hain, copy-on-write storage ke liye."
+    }
+  ]
+}

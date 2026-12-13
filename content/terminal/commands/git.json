@@ -1,0 +1,831 @@
+{
+  "mode": "git",
+  "title": "Git",
+  "intro": "EMS API folder mein Program.cs aur .gitignore pehle se hain. Repo banao, commit karo, branch pe kaam karo, merge karo aur GitHub remote pe push karo. Simulator Git ka state yaad rakhta hai (staged, committed, branch).",
+  "prompt": "kritik@dev:~/source/ems-api$",
+  "initialState": [],
+  "vars": {
+    "branch": [
+      {
+        "when": "on-salary",
+        "value": "feature/salary"
+      },
+      {
+        "value": "main"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "id": "git-version",
+      "match": "git --version",
+      "example": "git --version",
+      "output": "git version 2.43.0",
+      "explanation": "Installed Git ka version batata hai. Aapki machine pe version alag hoga — Git for Windows mein end mein `.windows.1` jaisa suffix bhi aata hai.",
+      "lesson": "git-github/git-basics/install-and-configure-git"
+    },
+    {
+      "id": "git-config-name",
+      "match": "git config --global user\\.name \"[^\"]+\"",
+      "example": "git config --global user.name \"Kritik\"",
+      "output": "",
+      "explanation": "Har commit mein jaane wala author naam set karta hai. `--global` matlab is user ke saare repos ke liye. Success pe Git kuch print nahi karta — Linux ki tarah 'no news is good news'.",
+      "lesson": "git-github/git-basics/install-and-configure-git",
+      "sets": [
+        "name"
+      ]
+    },
+    {
+      "id": "git-config-email",
+      "match": "git config --global user\\.email \"[^\"@ ]+@[^\" ]+\"",
+      "example": "git config --global user.email \"kritik@example.com\"",
+      "output": "",
+      "explanation": "Commit author email set karta hai. GitHub isi email se commits ko aapke account se jodta hai — privacy chahiye to GitHub ka noreply email use karo.",
+      "lesson": "git-github/git-basics/install-and-configure-git",
+      "sets": [
+        "email"
+      ]
+    },
+    {
+      "id": "git-config-list",
+      "match": "git config --global --list",
+      "example": "git config --global --list",
+      "output": "user.name=Kritik\nuser.email=kritik@example.com\ninit.defaultbranch=main",
+      "explanation": "Global config ki saari settings dikhata hai. Simulator fixed example values dikhata hai; asli machine pe wahi aayega jo aapne set kiya.",
+      "lesson": "git-github/git-basics/install-and-configure-git"
+    },
+    {
+      "id": "git-init",
+      "match": "git init( -b main)?",
+      "example": "git init -b main",
+      "output": "Initialized empty Git repository in /home/kritik/source/ems-api/.git/",
+      "explanation": "Current folder mein `.git` folder banata hai — yahi repository hai (history, branches, config). `-b main` pehli branch ka naam main rakhta hai. Folder mein Program.cs aur .gitignore pehle se hain, wo abhi untracked hain.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "unless": [
+        "repo"
+      ],
+      "sets": [
+        "repo",
+        "untracked"
+      ]
+    },
+    {
+      "id": "git-init-again",
+      "match": "git init( -b main)?",
+      "example": "git init",
+      "output": "Reinitialized existing Git repository in /home/kritik/source/ems-api/.git/",
+      "explanation": "Repo pehle se hai; dobara `git init` safe hai — history delete nahi hoti, bas config refresh hota hai.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "repo"
+      ]
+    },
+    {
+      "id": "git-status-untracked",
+      "match": "git status",
+      "example": "git status",
+      "output": "On branch main\n\nNo commits yet\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.gitignore\n\tProgram.cs\n\nnothing added to commit but untracked files present (use \"git add\" to track)",
+      "explanation": "Untracked = Git ko file dikh rahi hai, lekin abhi track nahi kar raha. `git add` se staging area mein bhejo.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "repo",
+        "untracked"
+      ]
+    },
+    {
+      "id": "git-status-staged-first",
+      "match": "git status",
+      "example": "git status",
+      "output": "On branch main\n\nNo commits yet\n\nChanges to be committed:\n  (use \"git rm --cached <file>...\" to unstage)\n\tnew file:   .gitignore\n\tnew file:   Program.cs\n",
+      "explanation": "Dono files staging area (index) mein hain — agla `git commit` inhi ko save karega.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "repo",
+        "staged"
+      ],
+      "unless": [
+        "committed"
+      ]
+    },
+    {
+      "id": "git-status-staged",
+      "match": "git status",
+      "example": "git status",
+      "output": "On branch {branch}\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tmodified:   Program.cs\n",
+      "explanation": "Program.cs ka change staged hai. Galti se stage hua to `git restore --staged Program.cs` se wapas unstaged karo.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "repo",
+        "staged",
+        "committed"
+      ]
+    },
+    {
+      "id": "git-status-modified",
+      "match": "git status",
+      "example": "git status",
+      "output": "On branch {branch}\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   Program.cs\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")",
+      "explanation": "File badli hai lekin stage nahi hui. `git diff` se change dekho, phir `git add` ya `git restore`.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "repo",
+        "modified"
+      ]
+    },
+    {
+      "id": "git-status-clean",
+      "match": "git status",
+      "example": "git status",
+      "output": "On branch {branch}\nnothing to commit, working tree clean",
+      "explanation": "Sab kuch committed hai — working folder aur last commit same hain.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "repo"
+      ],
+      "missing": {
+        "output": "fatal: not a git repository (or any of the parent directories): .git",
+        "explanation": "Ye folder abhi Git repository nahi hai. Pehle `git init` chalao (ya sahi folder mein `cd` karo)."
+      }
+    },
+    {
+      "id": "git-add-untracked",
+      "match": "git add (\\.|-A|--all|Program\\.cs)",
+      "example": "git add .",
+      "output": "",
+      "explanation": "Files ko staging area mein daalta hai. `.` matlab current folder ki saari changes. Output khaali hai — `git status` se confirm karo.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "repo",
+        "untracked"
+      ],
+      "sets": [
+        "staged"
+      ],
+      "clears": [
+        "untracked"
+      ],
+      "errors": [
+        {
+          "problem": "`git add .` se bin/ aur obj/ bhi add ho gaye",
+          "fix": "Pehle .gitignore mein `bin/` aur `obj/` likho; galti se add hua to `git rm -r --cached bin obj`."
+        }
+      ]
+    },
+    {
+      "id": "git-add-modified",
+      "match": "git add (\\.|-A|--all|Program\\.cs)",
+      "example": "git add Program.cs",
+      "output": "",
+      "explanation": "Modified file ko stage karta hai — agla commit isi version ko lega.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "repo",
+        "modified"
+      ],
+      "sets": [
+        "staged"
+      ],
+      "clears": [
+        "modified"
+      ]
+    },
+    {
+      "id": "git-add-noop",
+      "match": "git add (\\.|-A|--all|Program\\.cs)",
+      "example": "git add .",
+      "output": "",
+      "explanation": "Koi change nahi tha, isliye kuch stage nahi hua (Git chup rehta hai).",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "repo"
+      ],
+      "missing": {
+        "output": "fatal: not a git repository (or any of the parent directories): .git",
+        "explanation": "Ye folder abhi Git repository nahi hai. Pehle `git init` chalao (ya sahi folder mein `cd` karo)."
+      }
+    },
+    {
+      "id": "git-edit-file",
+      "match": "echo \"[^\"]*\" >> Program\\.cs",
+      "example": "echo \"// salary endpoint\" >> Program.cs",
+      "output": "",
+      "explanation": "Simulator mein file edit karne ka tareeka: line Program.cs ke end mein jud jaati hai. Asli kaam mein ye Visual Studio mein code likhna hai.",
+      "requires": [
+        "repo",
+        "committed"
+      ],
+      "sets": [
+        "modified"
+      ],
+      "missing": {
+        "output": "",
+        "explanation": "File badal gayi, lekin pehle `git init` aur pehla commit karo taaki Git change track kar sake."
+      }
+    },
+    {
+      "id": "git-commit-first",
+      "match": "git commit -m \"([^\"]+)\"",
+      "example": "git commit -m \"Initial EMS API\"",
+      "output": "[main (root-commit) bf6224c] $1\n 2 files changed, 4 insertions(+)\n create mode 100644 .gitignore\n create mode 100644 Program.cs",
+      "explanation": "Staged changes ka permanent snapshot. `root-commit` = repo ka pehla commit; `bf6224c` commit hash ka short form hai (asli hash har machine pe alag hoga).",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "staged"
+      ],
+      "unless": [
+        "committed"
+      ],
+      "sets": [
+        "committed"
+      ],
+      "clears": [
+        "staged"
+      ],
+      "errors": [
+        {
+          "problem": "Author identity unknown — *** Please tell me who you are.",
+          "fix": "Pehle `git config --global user.name` aur `user.email` set karo."
+        }
+      ]
+    },
+    {
+      "id": "git-commit-feature",
+      "match": "git commit -m \"([^\"]+)\"",
+      "example": "git commit -m \"Add salary endpoint\"",
+      "output": "[feature/salary 14390bf] $1\n 1 file changed, 1 insertion(+)",
+      "explanation": "Commit feature/salary branch pe bana — main abhi bhi purane commit pe hai. Yahi branch ka fayda hai: kaam alag, main safe.",
+      "lesson": "git-github/branching/branches-and-merging",
+      "requires": [
+        "staged",
+        "on-salary"
+      ],
+      "sets": [
+        "salary-committed"
+      ],
+      "clears": [
+        "staged"
+      ]
+    },
+    {
+      "id": "git-commit-main",
+      "match": "git commit -m \"([^\"]+)\"",
+      "example": "git commit -m \"Update Program.cs\"",
+      "output": "[main 7a1c3e9] $1\n 1 file changed, 1 insertion(+)",
+      "explanation": "Main branch pe naya commit bana.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "staged",
+        "committed"
+      ],
+      "clears": [
+        "staged"
+      ]
+    },
+    {
+      "id": "git-commit-untracked",
+      "match": "git commit -m \"([^\"]+)\"",
+      "example": "git commit -m \"Initial EMS API\"",
+      "output": "On branch main\n\nNo commits yet\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.gitignore\n\tProgram.cs\n\nnothing added to commit but untracked files present (use \"git add\" to track)",
+      "explanation": "Commit sirf staged changes leta hai — pehle `git add .` chalao.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "repo",
+        "untracked"
+      ]
+    },
+    {
+      "id": "git-commit-modified",
+      "match": "git commit -m \"([^\"]+)\"",
+      "example": "git commit -m \"WIP\"",
+      "output": "On branch {branch}\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   Program.cs\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")",
+      "explanation": "Change hai lekin stage nahi hua. `git add Program.cs` pehle.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "repo",
+        "modified"
+      ]
+    },
+    {
+      "id": "git-commit-clean",
+      "match": "git commit -m \"([^\"]+)\"",
+      "example": "git commit -m \"x\"",
+      "output": "On branch {branch}\nnothing to commit, working tree clean",
+      "explanation": "Commit karne ko kuch nahi hai.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "repo"
+      ],
+      "missing": {
+        "output": "fatal: not a git repository (or any of the parent directories): .git",
+        "explanation": "Ye folder abhi Git repository nahi hai. Pehle `git init` chalao (ya sahi folder mein `cd` karo)."
+      }
+    },
+    {
+      "id": "git-log-two-main",
+      "match": "git log --oneline( --graph)?",
+      "example": "git log --oneline",
+      "output": "14390bf Add salary endpoint\nbf6224c Initial EMS API",
+      "explanation": "Fast-forward merge ke baad main pe dono commits — naye upar. Short hash + message ek line mein.",
+      "lesson": "git-github/branching/branches-and-merging",
+      "requires": [
+        "merged"
+      ],
+      "unless": [
+        "on-salary"
+      ]
+    },
+    {
+      "id": "git-log-two-feature",
+      "match": "git log --oneline( --graph)?",
+      "example": "git log --oneline",
+      "output": "14390bf Add salary endpoint\nbf6224c Initial EMS API",
+      "explanation": "Feature branch pe naya commit upar, uske neeche main se aaya initial commit.",
+      "lesson": "git-github/branching/branches-and-merging",
+      "requires": [
+        "on-salary",
+        "salary-committed"
+      ]
+    },
+    {
+      "id": "git-log-one",
+      "match": "git log --oneline( --graph)?",
+      "example": "git log --oneline",
+      "output": "bf6224c Initial EMS API",
+      "explanation": "Abhi history mein ek commit hai.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "committed"
+      ]
+    },
+    {
+      "id": "git-log-empty",
+      "match": "git log --oneline( --graph)?",
+      "example": "git log --oneline",
+      "output": "fatal: your current branch 'main' does not have any commits yet",
+      "explanation": "Repo hai lekin commit nahi — pehle add + commit karo.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "repo"
+      ],
+      "missing": {
+        "output": "fatal: not a git repository (or any of the parent directories): .git",
+        "explanation": "Ye folder abhi Git repository nahi hai. Pehle `git init` chalao (ya sahi folder mein `cd` karo)."
+      }
+    },
+    {
+      "id": "git-diff-modified",
+      "match": "git diff",
+      "example": "git diff",
+      "output": "diff --git a/Program.cs b/Program.cs\nindex 147d043..e9d42c1 100644\n--- a/Program.cs\n+++ b/Program.cs\n@@ -1,2 +1,3 @@\n var app = WebApplication.Create(args);\n app.Run();\n+// salary endpoint",
+      "explanation": "Working folder vs staging area ka farak. `+` wali line nayi hai. Staged change dekhne ke liye `git diff --staged`.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "modified"
+      ]
+    },
+    {
+      "id": "git-diff-none",
+      "match": "git diff",
+      "example": "git diff",
+      "output": "",
+      "explanation": "Koi unstaged change nahi, isliye output khaali.",
+      "lesson": "git-github/git-basics/first-repository-init-add-commit",
+      "requires": [
+        "repo"
+      ],
+      "missing": {
+        "output": "fatal: not a git repository (or any of the parent directories): .git",
+        "explanation": "Ye folder abhi Git repository nahi hai. Pehle `git init` chalao (ya sahi folder mein `cd` karo)."
+      }
+    },
+    {
+      "id": "git-switch-create",
+      "match": "git (switch -c|checkout -b) feature/salary",
+      "example": "git switch -c feature/salary",
+      "output": "Switched to a new branch 'feature/salary'",
+      "explanation": "Nayi branch banake uspe chala jata hai. `git switch -c` naya, saaf command hai; `git checkout -b` purana tareeka — dono same kaam.",
+      "lesson": "git-github/branching/branches-and-merging",
+      "requires": [
+        "committed"
+      ],
+      "unless": [
+        "branch-salary"
+      ],
+      "sets": [
+        "branch-salary",
+        "on-salary"
+      ],
+      "missing": {
+        "output": "fatal: not a git repository (or any of the parent directories): .git",
+        "explanation": "Pehle repo banao aur ek commit karo, phir branch."
+      }
+    },
+    {
+      "id": "git-switch-create-exists",
+      "match": "git (switch -c|checkout -b) feature/salary",
+      "example": "git switch -c feature/salary",
+      "output": "fatal: a branch named 'feature/salary' already exists",
+      "explanation": "Branch pehle se hai — `git switch feature/salary` se uspe jao.",
+      "lesson": "git-github/branching/branches-and-merging",
+      "requires": [
+        "branch-salary"
+      ]
+    },
+    {
+      "id": "git-branch-feature",
+      "match": "git branch",
+      "example": "git branch",
+      "output": "* feature/salary\n  main",
+      "explanation": "`*` current branch dikhata hai.",
+      "lesson": "git-github/branching/branches-and-merging",
+      "requires": [
+        "on-salary"
+      ]
+    },
+    {
+      "id": "git-branch-main-two",
+      "match": "git branch",
+      "example": "git branch",
+      "output": "  feature/salary\n* main",
+      "explanation": "Do branches; aap main pe ho.",
+      "lesson": "git-github/branching/branches-and-merging",
+      "requires": [
+        "branch-salary"
+      ]
+    },
+    {
+      "id": "git-branch-main",
+      "match": "git branch",
+      "example": "git branch",
+      "output": "* main",
+      "explanation": "Abhi sirf main branch hai.",
+      "lesson": "git-github/branching/branches-and-merging",
+      "requires": [
+        "committed"
+      ],
+      "missing": {
+        "output": "",
+        "explanation": "Pehle commit ke bina branch list khaali dikhti hai (ya repo hi nahi hai)."
+      }
+    },
+    {
+      "id": "git-switch-main",
+      "match": "git (switch|checkout) main",
+      "example": "git switch main",
+      "output": "Switched to branch 'main'",
+      "explanation": "Main branch pe wapas. Working folder main ke last commit jaisa ho jata hai.",
+      "lesson": "git-github/branching/branches-and-merging",
+      "requires": [
+        "on-salary"
+      ],
+      "unless": [
+        "modified",
+        "staged"
+      ],
+      "clears": [
+        "on-salary"
+      ]
+    },
+    {
+      "id": "git-switch-main-dirty",
+      "match": "git (switch|checkout) main",
+      "example": "git switch main",
+      "output": "error: Your local changes to the following files would be overwritten by checkout:\n\tProgram.cs\nPlease commit your changes or stash them before you switch branches.\nAborting",
+      "explanation": "Uncommitted change switch mein kho sakta tha, isliye Git ne roka. Pehle commit karo (ya `git stash`).",
+      "lesson": "git-github/branching/rebase-and-stash",
+      "requires": [
+        "on-salary"
+      ]
+    },
+    {
+      "id": "git-switch-main-already",
+      "match": "git (switch|checkout) main",
+      "example": "git switch main",
+      "output": "Already on 'main'",
+      "explanation": "Aap pehle se main pe ho.",
+      "lesson": "git-github/branching/branches-and-merging",
+      "requires": [
+        "repo"
+      ],
+      "missing": {
+        "output": "fatal: not a git repository (or any of the parent directories): .git",
+        "explanation": "Ye folder abhi Git repository nahi hai. Pehle `git init` chalao (ya sahi folder mein `cd` karo)."
+      }
+    },
+    {
+      "id": "git-switch-feature",
+      "match": "git (switch|checkout) feature/salary",
+      "example": "git switch feature/salary",
+      "output": "Switched to branch 'feature/salary'",
+      "explanation": "Existing branch pe jaata hai.",
+      "lesson": "git-github/branching/branches-and-merging",
+      "requires": [
+        "branch-salary"
+      ],
+      "unless": [
+        "on-salary"
+      ],
+      "sets": [
+        "on-salary"
+      ],
+      "missing": {
+        "output": "fatal: invalid reference: feature/salary",
+        "explanation": "Ye branch exist nahi karti (ya aap pehle se uspe ho). `git branch` se list dekho; nayi banani ho to `git switch -c`."
+      }
+    },
+    {
+      "id": "git-switch-unknown",
+      "match": "git (switch|checkout) ([\\w./-]+)",
+      "example": "git switch develop",
+      "output": "fatal: invalid reference: $2",
+      "explanation": "Is naam ki branch nahi hai. Typo check karo ya `git branch -a` se remote branches bhi dekho.",
+      "lesson": "git-github/branching/branches-and-merging"
+    },
+    {
+      "id": "git-merge",
+      "match": "git merge feature/salary",
+      "example": "git merge feature/salary",
+      "output": "Updating bf6224c..14390bf\nFast-forward\n Program.cs | 1 +\n 1 file changed, 1 insertion(+)",
+      "explanation": "Main pe koi naya commit nahi tha, isliye Git ne bas main ka pointer aage khiska diya — ise fast-forward kehte hain (merge commit nahi bana). Team mein ye kaam aksar Pull Request merge se hota hai.",
+      "lesson": "git-github/branching/branches-and-merging",
+      "requires": [
+        "salary-committed"
+      ],
+      "unless": [
+        "on-salary",
+        "merged"
+      ],
+      "sets": [
+        "merged"
+      ]
+    },
+    {
+      "id": "git-merge-done",
+      "match": "git merge feature/salary",
+      "example": "git merge feature/salary",
+      "output": "Already up to date.",
+      "explanation": "Branch ke saare commits pehle se yahan hain.",
+      "lesson": "git-github/branching/branches-and-merging",
+      "requires": [
+        "repo",
+        "branch-salary"
+      ],
+      "missing": {
+        "output": "merge: feature/salary - not something we can merge",
+        "explanation": "Ye branch exist nahi karti. Pehle `git switch -c feature/salary` aur commit."
+      }
+    },
+    {
+      "id": "git-remote-add",
+      "match": "git remote add origin (https://github\\.com/[\\w.-]+/[\\w.-]+\\.git|git@github\\.com:[\\w.-]+/[\\w.-]+\\.git)",
+      "example": "git remote add origin https://github.com/kritik/ems-api.git",
+      "output": "",
+      "explanation": "GitHub repo ka address `origin` naam se save karta hai. Network call abhi nahi hoti — sirf config.",
+      "lesson": "git-github/github-basics/github-remote-push-pull-clone",
+      "requires": [
+        "repo"
+      ],
+      "unless": [
+        "remote"
+      ],
+      "sets": [
+        "remote"
+      ],
+      "missing": {
+        "output": "fatal: not a git repository (or any of the parent directories): .git",
+        "explanation": "Ye folder abhi Git repository nahi hai. Pehle `git init` chalao (ya sahi folder mein `cd` karo)."
+      }
+    },
+    {
+      "id": "git-remote-add-exists",
+      "match": "git remote add origin (https://github\\.com/[\\w.-]+/[\\w.-]+\\.git|git@github\\.com:[\\w.-]+/[\\w.-]+\\.git)",
+      "example": "git remote add origin https://github.com/kritik/ems-api.git",
+      "output": "error: remote origin already exists.",
+      "explanation": "`origin` pehle se set hai. URL badalna ho to `git remote set-url origin <url>`.",
+      "lesson": "git-github/github-basics/github-remote-push-pull-clone",
+      "requires": [
+        "remote"
+      ]
+    },
+    {
+      "id": "git-remote-v",
+      "match": "git remote -v",
+      "example": "git remote -v",
+      "output": "origin\thttps://github.com/kritik/ems-api.git (fetch)\norigin\thttps://github.com/kritik/ems-api.git (push)",
+      "explanation": "Remotes aur unke URL. (Simulator hamesha example URL dikhata hai.)",
+      "lesson": "git-github/github-basics/github-remote-push-pull-clone",
+      "requires": [
+        "remote"
+      ],
+      "missing": {
+        "output": "",
+        "explanation": "Koi remote set nahi hai, isliye output khaali. `git remote add origin <url>` pehle."
+      }
+    },
+    {
+      "id": "git-push-u",
+      "match": "git push (-u|--set-upstream) origin main",
+      "example": "git push -u origin main",
+      "output": "Enumerating objects: 7, done.\nCounting objects: 100% (7/7), done.\nDelta compression using up to 8 threads\nCompressing objects: 100% (4/4), done.\nWriting objects: 100% (7/7), 612 bytes | 612.00 KiB/s, done.\nTotal 7 (delta 0), reused 0 (delta 0), pack-reused 0\nTo https://github.com/kritik/ems-api.git\n * [new branch]      main -> main\nbranch 'main' set up to track 'origin/main'.",
+      "explanation": "Local main ke commits GitHub pe bhejta hai; `-u` upstream set karta hai taaki aage sirf `git push` kaafi ho. Asli push pe browser/Git Credential Manager se login maang sakta hai.",
+      "lesson": "git-github/github-basics/github-remote-push-pull-clone",
+      "requires": [
+        "remote",
+        "committed"
+      ],
+      "sets": [
+        "pushed"
+      ],
+      "missing": {
+        "output": "fatal: 'origin' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.",
+        "explanation": "`origin` remote set nahi hai (ya commit nahi hai). Pehle `git remote add origin <url>`."
+      },
+      "errors": [
+        {
+          "problem": "! [rejected] main -> main (fetch first)",
+          "fix": "Remote pe aise commits hain jo local mein nahi — `git pull --rebase` karke dobara push."
+        }
+      ]
+    },
+    {
+      "id": "git-push-uptodate",
+      "match": "git push",
+      "example": "git push",
+      "output": "Everything up-to-date",
+      "explanation": "Upstream set hai aur naya commit nahi — kuch bhejna nahi.",
+      "lesson": "git-github/github-basics/github-remote-push-pull-clone",
+      "requires": [
+        "pushed"
+      ]
+    },
+    {
+      "id": "git-push-no-upstream",
+      "match": "git push",
+      "example": "git push",
+      "output": "fatal: The current branch main has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin main\n\nTo have this happen automatically for branches without a tracking\nupstream, see 'push.autoSetupRemote' in 'git help config'.\n",
+      "explanation": "Branch ka upstream set nahi. Pehli baar `git push -u origin main`.",
+      "lesson": "git-github/github-basics/github-remote-push-pull-clone",
+      "requires": [
+        "remote"
+      ],
+      "missing": {
+        "output": "fatal: No configured push destination.\nEither specify the URL from the command-line or configure a remote repository using\n\n    git remote add <name> <url>\n\nand then push using the remote name\n\n    git push <name>\n",
+        "explanation": "Remote hi configure nahi hai. `git remote add origin <url>` pehle."
+      }
+    },
+    {
+      "id": "git-restore",
+      "match": "git restore Program\\.cs",
+      "example": "git restore Program.cs",
+      "output": "",
+      "explanation": "Unstaged change hata ke file ko last commit jaisa bana deta hai. Dhyan: ye change wapas nahi aata.",
+      "lesson": "git-github/history-and-releases/undo-and-history",
+      "requires": [
+        "modified"
+      ],
+      "clears": [
+        "modified"
+      ]
+    },
+    {
+      "id": "git-restore-none",
+      "match": "git restore Program\\.cs",
+      "example": "git restore Program.cs",
+      "output": "",
+      "explanation": "Program.cs mein koi unstaged change nahi tha, isliye kuch nahi badla.",
+      "lesson": "git-github/history-and-releases/undo-and-history",
+      "requires": [
+        "repo"
+      ],
+      "missing": {
+        "output": "fatal: not a git repository (or any of the parent directories): .git",
+        "explanation": "Ye folder abhi Git repository nahi hai. Pehle `git init` chalao (ya sahi folder mein `cd` karo)."
+      }
+    },
+    {
+      "id": "git-restore-staged",
+      "match": "git restore --staged Program\\.cs",
+      "example": "git restore --staged Program.cs",
+      "output": "",
+      "explanation": "Stage se hatata hai lekin file ka change rehta hai (modified ban jaata hai).",
+      "lesson": "git-github/history-and-releases/undo-and-history",
+      "requires": [
+        "staged",
+        "committed"
+      ],
+      "sets": [
+        "modified"
+      ],
+      "clears": [
+        "staged"
+      ],
+      "missing": {
+        "output": "error: pathspec 'Program.cs' did not match any file(s) known to git",
+        "explanation": "Kuch staged nahi hai (ya pehla commit nahi hua)."
+      }
+    }
+  ],
+  "challenges": [
+    {
+      "id": "first-commit",
+      "title": "Pehla commit",
+      "goal": "EMS API folder ko Git repository banao aur pehla commit karo.",
+      "steps": [
+        {
+          "task": "Repository banao (branch main)",
+          "expect": "git-init",
+          "hint": "git init -b main"
+        },
+        {
+          "task": "Dekho Git ko kya dikh raha hai",
+          "expect": "git-status-untracked",
+          "hint": "git status"
+        },
+        {
+          "task": "Saari files stage karo",
+          "expect": "git-add-untracked",
+          "hint": "git add ."
+        },
+        {
+          "task": "Commit karo message ke saath",
+          "expect": "git-commit-first",
+          "hint": "git commit -m \"Initial EMS API\""
+        },
+        {
+          "task": "History check karo",
+          "expect": "git-log-one",
+          "hint": "git log --oneline"
+        }
+      ]
+    },
+    {
+      "id": "feature-branch",
+      "title": "Feature branch aur merge",
+      "goal": "Salary feature alag branch pe banao aur main mein merge karo. (Pehle challenge ke baad karo.)",
+      "steps": [
+        {
+          "task": "feature/salary branch banao aur uspe jao",
+          "expect": "git-switch-create",
+          "hint": "git switch -c feature/salary"
+        },
+        {
+          "task": "Program.cs mein line jodo",
+          "expect": "git-edit-file",
+          "hint": "echo \"// salary endpoint\" >> Program.cs"
+        },
+        {
+          "task": "Change dekho",
+          "expect": "git-diff-modified",
+          "hint": "git diff"
+        },
+        {
+          "task": "Stage karo",
+          "expect": "git-add-modified",
+          "hint": "git add Program.cs"
+        },
+        {
+          "task": "Feature commit karo",
+          "expect": "git-commit-feature",
+          "hint": "git commit -m \"Add salary endpoint\""
+        },
+        {
+          "task": "Main pe wapas jao",
+          "expect": "git-switch-main",
+          "hint": "git switch main"
+        },
+        {
+          "task": "Feature merge karo",
+          "expect": "git-merge",
+          "hint": "git merge feature/salary"
+        },
+        {
+          "task": "Main ki history dekho",
+          "expect": "git-log-two-main",
+          "hint": "git log --oneline"
+        }
+      ]
+    },
+    {
+      "id": "push-to-github",
+      "title": "GitHub pe push",
+      "goal": "Local repo ko GitHub remote se jodo aur main push karo. (Pehle commit ke baad.)",
+      "steps": [
+        {
+          "task": "origin remote add karo",
+          "expect": "git-remote-add",
+          "hint": "git remote add origin https://github.com/kritik/ems-api.git"
+        },
+        {
+          "task": "Remote check karo",
+          "expect": "git-remote-v",
+          "hint": "git remote -v"
+        },
+        {
+          "task": "Main push karo aur upstream set karo",
+          "expect": "git-push-u",
+          "hint": "git push -u origin main"
+        }
+      ]
+    }
+  ]
+}

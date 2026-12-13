@@ -1,0 +1,10 @@
+table inet filter {
+  chain input {
+    type filter hook input priority filter; policy drop;
+    ct state established,related accept
+    iif "lo" accept
+    ip saddr 10.0.1.10 tcp dport 1433 counter accept comment "EMS API -> SQL"
+    icmp type echo-request accept
+    counter comment "dropped"
+  }
+}

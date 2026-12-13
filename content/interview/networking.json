@@ -1,0 +1,68 @@
+{
+  "module": "networking",
+  "questions": [
+    {
+      "id": "networking-1",
+      "level": "basic",
+      "question": "TCP aur UDP mein farak? Example do.",
+      "answer": "TCP connection-oriented, reliable aur ordered — HTTP/HTTPS, SQL Server. UDP bina connection, fast, delivery guarantee nahi — DNS queries, video streaming. App reliability chahiye to TCP.",
+      "lesson": "networking/network-basics/ports-tcp-udp"
+    },
+    {
+      "id": "networking-2",
+      "level": "basic",
+      "question": "Browser mein URL daalne se page aane tak kya hota hai (short)?",
+      "answer": "DNS se IP milta hai, TCP connection (443), TLS handshake (certificate verify), HTTP request, server/load balancer → app → response, browser render. Har step pe latency ya failure ho sakti hai.",
+      "lesson": "networking/dns-and-http/http-and-https"
+    },
+    {
+      "id": "networking-3",
+      "level": "basic",
+      "question": "10.0.1.0/24 mein kitne addresses hain?",
+      "answer": "/24 = 32−24 = 8 host bits = 256 addresses. Azure har subnet mein 5 addresses reserve karta hai, to 251 usable.",
+      "lesson": "networking/network-basics/ip-addresses-subnets-cidr"
+    },
+    {
+      "id": "networking-4",
+      "level": "intermediate",
+      "question": "Layer 4 aur Layer 7 load balancer mein farak?",
+      "answer": "L4 (Azure Load Balancer) IP/port pe traffic baantta hai, HTTP nahi samajhta — fast. L7 (Application Gateway, Front Door, Nginx) HTTP padhta hai: path-based routing, TLS termination, WAF, headers.",
+      "lesson": "networking/tls-and-load-balancing/load-balancers-and-reverse-proxies"
+    },
+    {
+      "id": "networking-5",
+      "level": "intermediate",
+      "question": "Private endpoint kya hai aur kyun use karte hain?",
+      "answer": "Azure PaaS (SQL, Key Vault, Storage) ko aapke VNet mein ek private IP milta hai; public access band kar sakte ho. Traffic Microsoft backbone pe, internet pe exposed nahi. DNS (privatelink zone) sahi setup zaroori hai.",
+      "lesson": "networking/cloud-and-troubleshooting/azure-virtual-network-basics"
+    },
+    {
+      "id": "networking-6",
+      "level": "intermediate",
+      "question": "TLS certificate chain kya hai aur 'certificate not trusted' error kyun aata hai?",
+      "answer": "Server certificate intermediate CA se signed hota hai, wo root CA se. Server ko intermediate bhi bhejna chahiye; missing intermediate, expired cert, ya hostname mismatch (SAN) pe trust error aata hai. `openssl s_client -connect host:443 -showcerts` se dekho.",
+      "lesson": "networking/tls-and-load-balancing/tls-and-certificates"
+    },
+    {
+      "id": "networking-7",
+      "level": "scenario",
+      "question": "App kahin se SQL Server se connect nahi ho pa rahi — timeout. Kaise debug karoge?",
+      "answer": "Layer by layer: DNS resolve (`nslookup`), port reachable (`nc -vz host 1433` / Test-NetConnection), NSG/firewall rules (Azure SQL server firewall ya private endpoint), phir auth. Timeout = network block; 'login failed' = network theek, credentials galat.",
+      "lesson": "networking/cloud-and-troubleshooting/network-troubleshooting-toolkit"
+    },
+    {
+      "id": "networking-8",
+      "level": "scenario",
+      "question": "DNS change kiya lekin kuch users ko purana server dikh raha hai. Kyun?",
+      "answer": "Purane record ka TTL abhi khatam nahi hua — resolvers/browsers cache kar rahe hain. Migration se pehle TTL chhota karo (jaise 300s), dono servers kuch der chalao. `dig +trace` se authoritative answer confirm karo.",
+      "lesson": "networking/dns-and-http/dns"
+    },
+    {
+      "id": "networking-9",
+      "level": "scenario",
+      "question": "Kubernetes pod doosri service ko naam se nahi dhoondh pa raha. Kya check karoge?",
+      "answer": "Pod ke andar `nslookup ems-api.ems-stg.svc.cluster.local`, CoreDNS pods healthy, Service ke selector pods se match (endpoints khaali to nahi), aur NetworkPolicy DNS (port 53) ya target traffic block to nahi kar rahi.",
+      "lesson": "networking/container-and-kubernetes-networking/kubernetes-networking-basics"
+    }
+  ]
+}

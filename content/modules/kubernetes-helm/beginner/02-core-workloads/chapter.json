@@ -1,0 +1,1 @@
+{ "slug": "core-workloads", "title": "Core workloads", "order": 2, "summary": "Pods, Deployments, rolling updates, Services aur cluster DNS" }

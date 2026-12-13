@@ -1,0 +1,121 @@
+{
+  "questions": [
+    {
+      "id": "gha-b2-q1",
+      "difficulty": "beginner",
+      "question": "GitHub Actions mein EMS ke liye exact .NET SDK version kaise ensure karte ho?",
+      "options": [
+        "Runner pe jo latest SDK ho wahi theek hai",
+        "global.json + actions/setup-dotnet with global-json-file",
+        "dotnet --version step add karke",
+        "Sirf windows-latest runner use karke"
+      ],
+      "correctIndex": 1,
+      "explanation": "global.json version fix karta hai aur setup-dotnet usi ko install / select karta hai; runner image ka latest SDK badalta rehta hai."
+    },
+    {
+      "id": "gha-b2-q2",
+      "difficulty": "beginner",
+      "question": "Ek job ki publish output doosri job mein chahiye. Sahi tareeka?",
+      "options": [
+        "Doosri job same folder padh legi",
+        "Cache mein daal do",
+        "upload-artifact phir needs + download-artifact",
+        "git commit karke push"
+      ],
+      "correctIndex": 2,
+      "explanation": "Har job alag fresh runner pe chalti hai; files artifact se hi pass hoti hain."
+    },
+    {
+      "id": "gha-b2-q3",
+      "difficulty": "beginner",
+      "question": "`dotnet test --no-build` kyun?",
+      "options": [
+        "Tests fast skip karne ke liye",
+        "Pichle step ka build reuse — dobara build nahi",
+        "Build errors chhupane ke liye",
+        "Debug mode on karne ke liye"
+      ],
+      "correctIndex": 1,
+      "explanation": "Build ek baar Release mein ho chuka; --no-build se time bachta hai aur wahi binaries test hoti hain."
+    },
+    {
+      "id": "gha-b2-q4",
+      "difficulty": "intermediate",
+      "question": "`dotnet restore --locked-mode` CI mein NU1004 ke saath fail hua. Kya hua hoga?",
+      "options": [
+        "NuGet.org down hai",
+        "Kisi ne package badla lekin packages.lock.json update / commit nahi ki",
+        "SDK version galat hai",
+        "Tests fail hue"
+      ],
+      "correctIndex": 1,
+      "explanation": "Locked mode lock file se alag dependency resolve hone pe fail karta hai; local --force-evaluate karke lock files commit karo."
+    },
+    {
+      "id": "gha-b2-q5",
+      "difficulty": "intermediate",
+      "question": "Matrix jobs mein `name: test-results` se upload-artifact@v7 fail ho raha hai. Fix?",
+      "options": [
+        "upload-artifact@v3 pe wapas jao",
+        "Naam unique karo, jaise test-results-${{ matrix.os }}",
+        "retention-days 0 karo",
+        "Artifacts ki jagah cache use karo"
+      ],
+      "correctIndex": 1,
+      "explanation": "v4+ artifacts immutable hain; ek run mein same naam do baar upload nahi hota."
+    },
+    {
+      "id": "gha-b2-q6",
+      "difficulty": "intermediate",
+      "question": "NuGet cache ki key ke liye sabse achha choice?",
+      "options": [
+        "key: nuget",
+        "key: ${{ github.sha }}",
+        "OS + hashFiles('**/packages.lock.json')",
+        "key: ${{ github.run_number }}"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lock file hash se key tabhi badalti hai jab dependencies badlein; fixed key stale rehti hai, sha / run number se kabhi hit nahi hota."
+    },
+    {
+      "id": "gha-b2-q7",
+      "difficulty": "advanced",
+      "question": "Steps ka default shell Linux pe `bash -e {0}` hai. `dotnet test | tail -5` likha aur test fail hua — kya hoga?",
+      "options": [
+        "Step fail hoga kyunki -e set hai",
+        "Step pass ho sakta hai, kyunki pipefail nahi hai aur pipe ka exit code tail ka hota hai",
+        "Workflow syntax error dega",
+        "tail chalega hi nahi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pipefail sirf `shell: bash` explicitly likhne pe lagta hai (bash -eo pipefail). Is course mein bash pe ye behaviour asli chala ke dekha gaya."
+    },
+    {
+      "id": "gha-b2-q8",
+      "difficulty": "advanced",
+      "question": "Fork se aaye PR pe SQL Server integration job \"Login failed for user 'sa'\" se fail hoti hai, internal PRs pe pass. Wajah?",
+      "options": [
+        "SQL Server image fork pe alag hai",
+        "Fork PRs ko repo secrets nahi milte, password khali aaya",
+        "Fork PRs pe services allowed nahi",
+        "ubuntu-latest fork pe purana hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Security ke liye pull_request event pe forks ko secrets nahi diye jaate; job skip karo ya random throwaway password step mein generate karo."
+    },
+    {
+      "id": "gha-b2-q9",
+      "difficulty": "advanced",
+      "question": "\"Build once, deploy many\" ka sabse sahi matlab?",
+      "options": [
+        "Har environment ke liye alag build",
+        "Ek hi tested artifact / image digest ko staging aur production dono mein promote karna",
+        "Sirf ek environment rakhna",
+        "Build ko cache mein rakhna"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jo binary / image test hui wahi aage jaati hai — reproducibility aur traceability."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "azure",
+  "title": "Microsoft Azure",
+  "level": 4,
+  "order": 1,
+  "summary": "Cloud basics, App Service, Azure SQL, ACR, Container Apps, Key Vault, monitoring",
+  "prerequisites": [
+    "docker"
+  ]
+}

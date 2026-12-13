@@ -1,0 +1,147 @@
+# EMS end-to-end release pipeline (EMS project step 16).
+# build+test → quality → image (SBOM, scan, provenance) → GitOps stg → smoke → GitOps prod (approval)
+# Saare third-party actions commit SHA pe pinned (Trivy tag-hijack incident, March 2026, ke baad standard).
+name: ems-release
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "tests/**", "Dockerfile"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ems-release
+  cancel-in-progress: false
+
+env:
+  IMAGE: acremsprod.azurecr.io/ems-api
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+      - run: dotnet test EmsSolution.slnx -c Release --logger trx
+
+  image:
+    needs: build-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: build
+    permissions:
+      contents: read
+      id-token: write          # Azure OIDC + attestation signing
+      attestations: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - run: az acr login --name acremsprod
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - id: push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          push: true
+          tags: ${{ env.IMAGE }}:${{ github.sha }}
+          sbom: true
+          provenance: mode=max
+      - name: Vulnerability scan (fail on CRITICAL)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
+          severity: CRITICAL
+          exit-code: "1"
+          ignore-unfixed: true
+      - name: SBOM (CycloneDX)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
+          format: cyclonedx-json
+          output-file: sbom.cdx.json
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+
+  deploy-stg:
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: stg
+    steps:
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app-token
+        with:
+          app-id: ${{ vars.GITOPS_APP_ID }}
+          private-key: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
+          repositories: ems-gitops
+          permission-contents: write     # token sirf is repo ke contents likh sake
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: contoso/ems-gitops
+          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false     # token .git/config mein save nahi hoga
+      - name: Bump stg image (Argo CD auto-sync karega)
+        env:
+          DIGEST: ${{ needs.image.outputs.digest }}
+          SHA: ${{ github.sha }}
+          GITOPS_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          cd overlays/stg
+          kustomize edit set image "emsacr.azurecr.io/ems-api=${IMAGE}:${SHA}@${DIGEST}"
+          git config user.name "ems-release-bot"
+          git config user.email "ems-release-bot@users.noreply.github.com"
+          git commit -am "stg: ems-api ${SHA}"
+          git push "https://x-access-token:${GITOPS_TOKEN}@github.com/contoso/ems-gitops.git" HEAD:main
+      - name: Smoke test stg
+        run: |
+          for _ in $(seq 1 30); do
+            curl -fsS https://ems-stg.example.com/health/ready && exit 0
+            sleep 10
+          done
+          exit 1
+
+  promote-prod:
+    needs: [image, deploy-stg]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: prod            # required reviewers + wait timer GitHub environment settings mein
+    steps:
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app-token
+        with:
+          app-id: ${{ vars.GITOPS_APP_ID }}
+          private-key: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
+          repositories: ems-gitops
+          permission-contents: write     # token sirf is repo ke contents likh sake
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: contoso/ems-gitops
+          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false     # token .git/config mein save nahi hoga
+      - name: Promote stg → prod (Argo Rollouts canary prod mein chalega)
+        env:
+          GITOPS_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          python3 scripts/promote.py . --write
+          git config user.name "ems-release-bot"
+          git config user.email "ems-release-bot@users.noreply.github.com"
+          git commit -am "prod: promote ems-api ${GITHUB_SHA}"
+          git push "https://x-access-token:${GITOPS_TOKEN}@github.com/contoso/ems-gitops.git" HEAD:main

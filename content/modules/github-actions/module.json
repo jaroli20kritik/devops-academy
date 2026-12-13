@@ -1,0 +1,11 @@
+{
+  "slug": "github-actions",
+  "title": "GitHub Actions CI/CD",
+  "level": 3,
+  "order": 1,
+  "summary": "Workflows, jobs, runners, secrets, build-test-deploy pipelines",
+  "prerequisites": [
+    "git-github",
+    "docker"
+  ]
+}

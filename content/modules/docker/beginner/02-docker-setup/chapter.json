@@ -1,0 +1,6 @@
+{
+  "slug": "docker-setup",
+  "title": "Docker Setup aur Registries",
+  "order": 2,
+  "summary": "Windows pe Docker Desktop + WSL 2 install karna, aur Docker Hub / Azure Container Registry se images lena-dena"
+}

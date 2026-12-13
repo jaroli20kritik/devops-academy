@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: ems-success-rate
+  namespace: ems-prod
+spec:
+  metrics:
+    - name: success-rate
+      interval: 1m
+      count: 5
+      failureLimit: 1                  # 1 se zyada fail → rollout abort + automatic rollback
+      successCondition: result[0] >= 0.99
+      provider:
+        prometheus:
+          address: http://kps-kube-prometheus-stack-prometheus.monitoring:9090
+          query: |
+            sum(rate(http_server_request_duration_seconds_count{namespace="ems-prod", service="ems-api-canary", http_response_status_code!~"5.."}[2m]))
+            /
+            sum(rate(http_server_request_duration_seconds_count{namespace="ems-prod", service="ems-api-canary"}[2m]))

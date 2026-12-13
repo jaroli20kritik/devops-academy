@@ -1,0 +1,106 @@
+{
+  "questions": [
+    {
+      "id": "sq-a2-q1",
+      "difficulty": "beginner",
+      "question": "SonarQube self-hosted ka sabse zaroori backup?",
+      "options": ["Elasticsearch index", "Database", "Logs", "Browser cache"],
+      "correctIndex": 1,
+      "explanation": "Projects, issues, history, profiles DB mein; ES index DB se dobara banta hai."
+    },
+    {
+      "id": "sq-a2-q2",
+      "difficulty": "beginner",
+      "question": "Legacy project pe SonarQube adopt karte waqt pehla step?",
+      "options": [
+        "Saare issues 2 hafte mein fix",
+        "Baseline lo aur gate sirf new code pe enforce karo",
+        "SonarQube band rakho",
+        "Saare issues Accepted"
+      ],
+      "correctIndex": 1,
+      "explanation": "Stop the bleeding: naya debt rokna, purana plan ke saath."
+    },
+    {
+      "id": "sq-a2-q3",
+      "difficulty": "beginner",
+      "question": "SonarQube Community Build mein LTA hota hai?",
+      "options": ["Haan, har saal", "Nahi", "Sirf Docker mein", "Sirf Cloud pe"],
+      "correctIndex": 1,
+      "explanation": "Docs: Community Build has no LTA concept."
+    },
+    {
+      "id": "sq-a2-q4",
+      "difficulty": "intermediate",
+      "question": "2025.1 LTA se 2026.5 LTA pe upgrade ka sahi path?",
+      "options": [
+        "Seedha 2026.5",
+        "2025.1 → 2026.1 (latest patch) → 2026.5 (latest patch)",
+        "2025.1 → 2025.4 → 2026.5",
+        "Pehle Community Build"
+      ],
+      "correctIndex": 1,
+      "explanation": "LTA skip kiya to beech ke LTA pe rukna padta hai."
+    },
+    {
+      "id": "sq-a2-q5",
+      "difficulty": "intermediate",
+      "question": "Backup ka 'restore test' kyun zaroori?",
+      "options": [
+        "Backup fast banta hai",
+        "Untested backup pe bharosa nahi; restore sach mein kaam karta hai ye proof chahiye",
+        "License ke liye",
+        "Kuch zaroori nahi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Course mein pg_dump ke baad alag DB mein pg_restore karke data padha gaya (recorded)."
+    },
+    {
+      "id": "sq-a2-q6",
+      "difficulty": "intermediate",
+      "question": "Refactoring ke liye best target files kaise chunoge?",
+      "options": [
+        "Sabse purani files",
+        "High churn × high complexity / low coverage wali files",
+        "Alphabetical order",
+        "Sabse chhoti files"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jo code zyada badalta hai aur complex hai wahi bugs aur slowness ka source; ROI wahan."
+    },
+    {
+      "id": "sq-a2-q7",
+      "difficulty": "advanced",
+      "question": "Upgrade ke baad problem — sirf purana Docker image wapas chalane se rollback kyun nahi hoga?",
+      "options": [
+        "Image delete ho jaati hai",
+        "DB schema migrate ho chuka; purana version naye schema pe nahi chalta — pre-upgrade backup restore chahiye",
+        "License expire",
+        "Port badal jaata hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rollback = purana version + pre-upgrade DB backup."
+    },
+    {
+      "id": "sq-a2-q8",
+      "difficulty": "advanced",
+      "question": "2026.5 LTA se paid editions ko kitne mahine patches (bina Enterprise Support)?",
+      "options": ["6", "12", "24", "36"],
+      "correctIndex": 1,
+      "explanation": "Docs: 12 mahine; Enterprise / Data Center with Enterprise Support 18 mahine."
+    },
+    {
+      "id": "sq-a2-q9",
+      "difficulty": "advanced",
+      "question": "Legacy gate relax karna kab acceptable hai?",
+      "options": [
+        "Kabhi bhi, permanently",
+        "Specific condition (jaise coverage) time-bound plan ke saath; security / reliability 'no new issues' kabhi nahi",
+        "Security condition hata ke",
+        "Gate delete karke"
+      ],
+      "correctIndex": 1,
+      "explanation": "Relaxation ek temporary bridge hai, testability plan ke saath."
+    }
+  ]
+}

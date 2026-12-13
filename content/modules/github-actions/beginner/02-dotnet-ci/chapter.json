@@ -1,0 +1,1 @@
+{ "slug": "dotnet-ci", "title": "EMS ke liye .NET CI", "order": 2, "summary": "ASP.NET Core build + test pipeline, artifacts aur caching" }

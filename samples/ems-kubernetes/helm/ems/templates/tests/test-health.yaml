@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "ems.fullname" . }}-test-health
+  labels:
+    {{- include "ems.labels" . | nindent 4 }}
+    ems.academy/helm-test: "true"
+  annotations:
+    "helm.sh/hook": test
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: curl
+      image: curlimages/curl:8.19.0
+      args: ["-fsS", "http://{{ include "ems.fullname" . }}:{{ .Values.service.port }}{{ .Values.probes.readyPath }}"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]

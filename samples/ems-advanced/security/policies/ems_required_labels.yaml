@@ -1,0 +1,16 @@
+# Checkov custom policy (YAML) — EMS org rule: har Deployment pe team aur part-of labels.
+metadata:
+  id: "CKV2_EMS_1"
+  name: "Deployment must have app.kubernetes.io/part-of and team labels"
+  category: "GENERAL_SECURITY"
+  severity: "MEDIUM"
+definition:
+  and:
+    - cond_type: attribute
+      resource_types: [Deployment]
+      attribute: metadata.labels.app.kubernetes.io/part-of
+      operator: exists
+    - cond_type: attribute
+      resource_types: [Deployment]
+      attribute: metadata.labels.team
+      operator: exists

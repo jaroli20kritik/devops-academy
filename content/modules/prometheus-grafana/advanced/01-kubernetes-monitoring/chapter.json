@@ -1,0 +1,1 @@
+{ "slug": "kubernetes-monitoring", "title": "Kubernetes monitoring aur SLOs", "order": 1, "summary": "kube-prometheus-stack, ServiceMonitor, Azure managed options, SLOs aur burn-rate alerts" }

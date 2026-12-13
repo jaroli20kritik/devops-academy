@@ -1,0 +1,11 @@
+{
+  "slug": "kubernetes-helm",
+  "title": "Kubernetes aur Helm",
+  "level": 5,
+  "order": 1,
+  "summary": "Pods, Deployments, Services, Ingress, probes, Helm charts, AKS",
+  "prerequisites": [
+    "docker",
+    "azure"
+  ]
+}

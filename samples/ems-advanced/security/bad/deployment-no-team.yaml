@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payroll-worker
+  namespace: ems-stg
+  labels:
+    app.kubernetes.io/name: payroll-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app.kubernetes.io/name: payroll-worker }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: payroll-worker }
+    spec:
+      containers:
+        - name: worker
+          image: emsacr.azurecr.io/payroll-worker:2.0.1

@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "k8s-a1-q1",
+      "difficulty": "beginner",
+      "question": "Community ingress-nginx controller ke saath March 2026 mein kya hua?",
+      "options": ["Kubernetes core mein merge hua", "Retire hua — uske baad releases aur security patches band", "Version 2.0 release hua", "Sirf AKS ke liye available hua"],
+      "correctIndex": 1,
+      "explanation": "SIG Network aur Security Response Committee ne retirement announce kiya; Gateway API ya doosre maintained controllers pe migrate karna recommended hai."
+    },
+    {
+      "id": "k8s-a1-q2",
+      "difficulty": "beginner",
+      "question": "Gateway API mein routing rules (host, path → Service) kis object mein likhte hain?",
+      "options": ["GatewayClass", "Gateway", "HTTPRoute", "Service"],
+      "correctIndex": 2,
+      "explanation": "GatewayClass implementation choose karta hai, Gateway listeners define karta hai, HTTPRoute rules."
+    },
+    {
+      "id": "k8s-a1-q3",
+      "difficulty": "beginner",
+      "question": "NetworkPolicy ke bina pods ke beech network access kaisa hota hai?",
+      "options": ["Sab blocked", "Sirf same node pe allowed", "Har pod har pod tak pahunch sakta hai", "Sirf Services ke through"],
+      "correctIndex": 2,
+      "explanation": "Kubernetes ka default flat network hai; NetworkPolicy (enforcing CNI ke saath) allow-list banati hai."
+    },
+    {
+      "id": "k8s-a1-q4",
+      "difficulty": "intermediate",
+      "question": "Egress default-deny lagane ke baad app 'Name or service not known' de rahi hai. Kya bhool gaye?",
+      "options": ["Ingress rule", "kube-dns port 53 ke liye egress allow", "HPA", "PodDisruptionBudget"],
+      "correctIndex": 1,
+      "explanation": "DNS bhi egress traffic hai; har egress policy set mein UDP/TCP 53 to kube-dns allow karo."
+    },
+    {
+      "id": "k8s-a1-q5",
+      "difficulty": "intermediate",
+      "question": "Developer Role mein `pods/exec` permission dene ka risk?",
+      "options": ["Koi risk nahi", "Container ke andar se env vars (secrets) aur filesystem tak access", "Pod delete ho jaata hai", "Node reboot hota hai"],
+      "correctIndex": 1,
+      "explanation": "Exec effectively container ke andar shell deta hai; just-in-time elevation better hai."
+    },
+    {
+      "id": "k8s-a1-q6",
+      "difficulty": "intermediate",
+      "question": "AKS app routing Gateway API implementation ka GatewayClass naam?",
+      "options": ["nginx", "approuting-istio", "azure-gateway", "webapprouting.kubernetes.azure.com"],
+      "correctIndex": 1,
+      "explanation": "Microsoft Learn ke mutabik `approuting-istio`; `webapprouting.kubernetes.azure.com` purane NGINX mode ka IngressClass tha."
+    },
+    {
+      "id": "k8s-a1-q7",
+      "difficulty": "advanced",
+      "question": "Real run mein `kubernetes-validate` ne HTTPRoute file ke saath kya kiya?",
+      "options": ["Error, exit 1", "WARN 'Couldn't find schema' aur exit 0", "Pass with schema", "File convert kar di"],
+      "correctIndex": 1,
+      "explanation": "Gateway API CRDs ka schema bundled nahi; CRD objects ke liye kubeconform + CRD catalog ya server-side dry-run chahiye."
+    },
+    {
+      "id": "k8s-a1-q8",
+      "difficulty": "advanced",
+      "question": "EMS base manifests pe checkov ne 1 finding (CKV_K8S_35) di. CI mein usse kaise handle kiya gaya?",
+      "options": ["Check permanently delete kiya", "`--soft-fail-on CKV_K8S_35` comment ke saath — finding report mein dikhti hai par build fail nahi", "Checkov hata diya", "Finding ko ignore file mein bina reason daala"],
+      "correctIndex": 1,
+      "explanation": "Known gap transparent rehta hai aur Key Vault CSI lesson mein fix planned hai."
+    },
+    {
+      "id": "k8s-a1-q9",
+      "difficulty": "advanced",
+      "question": "NetworkPolicy objects bane hain lekin traffic block nahi ho raha. Sabse likely reason?",
+      "options": ["YAML indentation", "Cluster ka CNI NetworkPolicy enforce nahi karta", "Service type ClusterIP hai", "PSA restricted hai"],
+      "correctIndex": 1,
+      "explanation": "Enforcement network plugin karta hai (Cilium, Calico, Azure NPM); kindnet jaise plugins policies ignore karte hain."
+    }
+  ]
+}

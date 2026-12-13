@@ -1,0 +1,106 @@
+{
+  "questions": [
+    {
+      "id": "git-collab-pr",
+      "difficulty": "beginner",
+      "question": "Pull request ka main purpose?",
+      "options": [
+        "Remote se code download karna",
+        "Branch ke changes ko review + CI ke baad doosri branch (aksar main) mein merge karne ka proposal",
+        "Repo delete karna",
+        "Commit message badalna"
+      ],
+      "correctIndex": 1,
+      "explanation": "PR pe diff, review, discussion aur checks ek jagah hote hain."
+    },
+    {
+      "id": "git-collab-closes",
+      "difficulty": "beginner",
+      "question": "PR description mein `Closes #12` likhne se kya hota hai?",
+      "options": [
+        "PR turant close ho jaata hai",
+        "PR default branch mein merge hone pe issue #12 automatically close hota hai",
+        "Issue delete hota hai",
+        "Kuch nahi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Closing keywords (closes, fixes, resolves) issue ko PR se link karte hain."
+    },
+    {
+      "id": "git-collab-github-flow",
+      "difficulty": "beginner",
+      "question": "GitHub flow ka core idea?",
+      "options": [
+        "main + develop + release branches",
+        "Hamesha deployable main + short-lived feature branches + PR + merge + deploy",
+        "Sab log seedha main pe commit",
+        "Har developer ka alag repo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Simple model, continuously deployed web apps ke liye common."
+    },
+    {
+      "id": "git-collab-squash",
+      "difficulty": "intermediate",
+      "question": "PR mein 7 commits hain; main pe sirf ek saaf commit chahiye. Kaunsa merge method?",
+      "options": ["Create a merge commit", "Squash and merge", "Rebase and merge", "Force push"],
+      "correctIndex": 1,
+      "explanation": "Squash poore PR ko ek commit bana deta hai; revert bhi aasan."
+    },
+    {
+      "id": "git-collab-feature-flag",
+      "difficulty": "intermediate",
+      "question": "Trunk-based development mein adhoora feature main mein merge karna hai lekin users ko nahi dikhna chahiye. Kya use karoge?",
+      "options": ["Lambi feature branch", "Feature flag (default off)", "Stash", "Detached HEAD"],
+      "correctIndex": 1,
+      "explanation": "Feature flag code ko deploy hone deta hai lekin behaviour config se off rehta hai."
+    },
+    {
+      "id": "git-collab-pr-size",
+      "difficulty": "intermediate",
+      "question": "2,000 lines ka PR — sabse badi problem?",
+      "options": [
+        "GitHub reject karega",
+        "Review shallow hota hai, bugs chhoot jaate hain, conflicts aur risk zyada",
+        "CI nahi chalegi",
+        "Squash nahi hoga"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chhote PRs better review aur aasan rollback dete hain."
+    },
+    {
+      "id": "git-collab-gitflow-fit",
+      "difficulty": "advanced",
+      "question": "Desktop product ke 1.x aur 2.x dono versions customers ke paas support mein hain. Kaunsa approach fit hai?",
+      "options": [
+        "Sirf main, koi release branch nahi",
+        "Release branches (release/1.x, release/2.x); fixes main mein, phir cherry-pick",
+        "Har customer ka alag repo",
+        "Tags delete karke dobara banana"
+      ],
+      "correctIndex": 1,
+      "explanation": "Multiple supported versions ke liye release branches chahiye."
+    },
+    {
+      "id": "git-collab-merge-queue",
+      "difficulty": "advanced",
+      "question": "Do PRs alag-alag green hain, lekin dono merge hone ke baad main toot gaya. Kaunsa feature ise rokta hai?",
+      "options": ["Draft PR", "Merge queue", "Issue templates", "Stash"],
+      "correctIndex": 1,
+      "explanation": "Merge queue har PR ko latest main + queued PRs ke saath test karke merge karta hai."
+    },
+    {
+      "id": "git-collab-review-focus",
+      "difficulty": "advanced",
+      "question": "Code reviewer ko kis pe zyada focus karna chahiye?",
+      "options": [
+        "Tabs vs spaces",
+        "Business logic, edge cases, security/authorization, design aur test quality",
+        "Commit ka time",
+        "Author ka naam"
+      ],
+      "correctIndex": 1,
+      "explanation": "Formatting machines check karein; humans logic aur risk dekhein."
+    }
+  ]
+}

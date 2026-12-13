@@ -1,0 +1,648 @@
+{
+  "mode": "linux",
+  "title": "Linux (bash)",
+  "intro": "Aap EMS ke Ubuntu server (ems-vm) pe ho, home folder mein. `~/ems` mein app.log aur deploy.sh hain, aur ems-api systemd service fail padi hai. Logs dhoondho, script chalao, service theek karo.",
+  "prompt": "kritik@ems-vm:~$",
+  "initialState": [
+    "service-failed",
+    "port-busy"
+  ],
+  "vars": {},
+  "commands": [
+    {
+      "id": "pwd-ems",
+      "match": "pwd",
+      "example": "pwd",
+      "output": "/home/kritik/ems",
+      "explanation": "Print working directory — aap abhi kis folder mein ho.",
+      "lesson": "linux/linux-basics/filesystem-and-navigation",
+      "requires": [
+        "in-ems"
+      ]
+    },
+    {
+      "id": "pwd-home",
+      "match": "pwd",
+      "example": "pwd",
+      "output": "/home/kritik",
+      "explanation": "Home folder (`~`). Har user ka apna home hota hai.",
+      "lesson": "linux/linux-basics/filesystem-and-navigation"
+    },
+    {
+      "id": "whoami",
+      "match": "whoami",
+      "example": "whoami",
+      "output": "kritik",
+      "explanation": "Current user ka naam.",
+      "lesson": "linux/users-and-permissions/users-groups-and-sudo"
+    },
+    {
+      "id": "id",
+      "match": "id",
+      "example": "id",
+      "output": "uid=1000(kritik) gid=1000(kritik) groups=1000(kritik),27(sudo),999(docker)",
+      "explanation": "User ID, primary group aur saare groups. `sudo` group = admin commands chala sakte ho; `docker` group = bina sudo docker.",
+      "lesson": "linux/users-and-permissions/users-groups-and-sudo"
+    },
+    {
+      "id": "ls-ems",
+      "match": "ls",
+      "example": "ls",
+      "output": "app.log  appsettings.json  deploy.sh",
+      "explanation": "Folder ki files. `ls -l` se permissions, size, date bhi.",
+      "lesson": "linux/linux-basics/filesystem-and-navigation",
+      "requires": [
+        "in-ems"
+      ]
+    },
+    {
+      "id": "ls-home",
+      "match": "ls",
+      "example": "ls",
+      "output": "ems",
+      "explanation": "Home mein `ems` folder hai.",
+      "lesson": "linux/linux-basics/filesystem-and-navigation"
+    },
+    {
+      "id": "ls-l-exec",
+      "match": "ls -(l|la|al|lh)",
+      "example": "ls -l",
+      "output": "total 12\n-rw-r--r-- 1 kritik kritik 199 Dec 13 10:05 app.log\n-rw-r----- 1 kritik kritik 312 Dec 13 09:40 appsettings.json\n-rwxr-xr-x 1 kritik kritik  36 Dec 13 09:41 deploy.sh",
+      "explanation": "Ab deploy.sh mein `x` (execute) bit hai: owner rwx, group r-x, others r-x.",
+      "lesson": "linux/users-and-permissions/file-permissions-chmod-chown",
+      "requires": [
+        "in-ems",
+        "exec"
+      ]
+    },
+    {
+      "id": "ls-l",
+      "match": "ls -(l|la|al|lh)",
+      "example": "ls -l",
+      "output": "total 12\n-rw-r--r-- 1 kritik kritik 199 Dec 13 10:05 app.log\n-rw-r----- 1 kritik kritik 312 Dec 13 09:40 appsettings.json\n-rw-r--r-- 1 kritik kritik  36 Dec 13 09:41 deploy.sh",
+      "explanation": "Pehla column permissions: `-` file, phir owner/group/others ke rwx. deploy.sh mein `x` nahi — isliye chalegi nahi. appsettings.json others ke liye band (secret config).",
+      "lesson": "linux/users-and-permissions/file-permissions-chmod-chown",
+      "requires": [
+        "in-ems"
+      ],
+      "missing": {
+        "output": "total 4\ndrwxr-xr-x 2 kritik kritik 4096 Dec 13 09:40 ems",
+        "explanation": "Home mein sirf `ems` folder (`d` = directory). `cd ems` karke andar jao."
+      }
+    },
+    {
+      "id": "ls-l-deploy",
+      "match": "ls -l deploy\\.sh",
+      "example": "ls -l deploy.sh",
+      "output": "-rwxr-xr-x 1 kritik kritik 36 Dec 13 09:41 deploy.sh",
+      "explanation": "Execute permission lag gayi.",
+      "lesson": "linux/users-and-permissions/file-permissions-chmod-chown",
+      "requires": [
+        "in-ems",
+        "exec"
+      ]
+    },
+    {
+      "id": "ls-l-deploy-noexec",
+      "match": "ls -l deploy\\.sh",
+      "example": "ls -l deploy.sh",
+      "output": "-rw-r--r-- 1 kritik kritik 36 Dec 13 09:41 deploy.sh",
+      "explanation": "Execute (x) bit nahi hai.",
+      "lesson": "linux/users-and-permissions/file-permissions-chmod-chown",
+      "requires": [
+        "in-ems"
+      ],
+      "missing": {
+        "output": "ls: cannot access 'deploy.sh': No such file or directory",
+        "explanation": "Pehle `cd ems`."
+      }
+    },
+    {
+      "id": "cd-ems",
+      "match": "cd (ems|~/ems|/home/kritik/ems)/?",
+      "example": "cd ems",
+      "output": "",
+      "explanation": "Folder badla. Success pe koi output nahi — `pwd` se confirm karo.",
+      "lesson": "linux/linux-basics/filesystem-and-navigation",
+      "unless": [
+        "in-ems"
+      ],
+      "sets": [
+        "in-ems"
+      ]
+    },
+    {
+      "id": "cd-ems-again",
+      "match": "cd (ems|~/ems|/home/kritik/ems)/?",
+      "example": "cd ems",
+      "output": "bash: cd: ems: No such file or directory",
+      "explanation": "Aap pehle se ems ke andar ho; relative path `ems` yahan nahi hai. Absolute path `cd ~/ems` hamesha kaam karta hai.",
+      "lesson": "linux/linux-basics/filesystem-and-navigation",
+      "requires": [
+        "in-ems"
+      ]
+    },
+    {
+      "id": "cd-home",
+      "match": "cd( \\.\\.| ~| /home/kritik)?",
+      "example": "cd ..",
+      "output": "",
+      "explanation": "Ek level upar (`..`) ya home (`~`, ya sirf `cd`).",
+      "lesson": "linux/linux-basics/filesystem-and-navigation",
+      "clears": [
+        "in-ems"
+      ]
+    },
+    {
+      "id": "cat-log",
+      "match": "cat app\\.log",
+      "example": "cat app.log",
+      "output": "2026-12-13 10:01:12 INFO  Salary run started\n2026-12-13 10:01:15 ERROR Db timeout for employee 104\n2026-12-13 10:01:20 INFO  Salary run finished\n2026-12-13 10:05:02 ERROR Db timeout for employee 221",
+      "explanation": "Poori file print karta hai. Badi logs ke liye `less`, `tail` ya `grep` behtar.",
+      "lesson": "linux/linux-basics/working-with-files",
+      "requires": [
+        "in-ems"
+      ],
+      "missing": {
+        "output": "cat: app.log: No such file or directory",
+        "explanation": "File current folder mein nahi hai. `pwd` aur `ls` se check karo — shayad `cd ems` karna hai."
+      }
+    },
+    {
+      "id": "grep-error",
+      "match": "grep (-i )?(ERROR|error) app\\.log",
+      "example": "grep ERROR app.log",
+      "output": "2026-12-13 10:01:15 ERROR Db timeout for employee 104\n2026-12-13 10:05:02 ERROR Db timeout for employee 221",
+      "explanation": "Sirf matching lines. `-i` case ignore karta hai. Dono errors DB timeout ke hain — pattern dikh gaya.",
+      "lesson": "linux/text-and-pipes/pipes-redirection-and-grep",
+      "requires": [
+        "in-ems"
+      ],
+      "missing": {
+        "output": "grep: app.log: No such file or directory",
+        "explanation": "File current folder mein nahi hai. `pwd` aur `ls` se check karo — shayad `cd ems` karna hai."
+      }
+    },
+    {
+      "id": "grep-count",
+      "match": "grep -c ERROR app\\.log|grep ERROR app\\.log \\| wc -l",
+      "example": "grep -c ERROR app.log",
+      "output": "2",
+      "explanation": "Matching lines ki ginti. `grep ERROR app.log | wc -l` (pipe) bhi same result deta hai.",
+      "lesson": "linux/text-and-pipes/pipes-redirection-and-grep",
+      "requires": [
+        "in-ems"
+      ],
+      "missing": {
+        "output": "grep: app.log: No such file or directory",
+        "explanation": "File current folder mein nahi hai. `pwd` aur `ls` se check karo — shayad `cd ems` karna hai."
+      }
+    },
+    {
+      "id": "tail-log",
+      "match": "tail -n ?2 app\\.log|tail -2 app\\.log",
+      "example": "tail -n 2 app.log",
+      "output": "2026-12-13 10:01:20 INFO  Salary run finished\n2026-12-13 10:05:02 ERROR Db timeout for employee 221",
+      "explanation": "File ki aakhri N lines. Live logs ke liye `tail -f app.log` (Ctrl+C se band) — simulator mein follow mode nahi hai.",
+      "lesson": "linux/linux-basics/working-with-files",
+      "requires": [
+        "in-ems"
+      ],
+      "missing": {
+        "output": "tail: app.log: No such file or directory",
+        "explanation": "File current folder mein nahi hai. `pwd` aur `ls` se check karo — shayad `cd ems` karna hai."
+      }
+    },
+    {
+      "id": "wc-log",
+      "match": "wc -l app\\.log",
+      "example": "wc -l app.log",
+      "output": "4 app.log",
+      "explanation": "File mein lines ki ginti.",
+      "lesson": "linux/text-and-pipes/pipes-redirection-and-grep",
+      "requires": [
+        "in-ems"
+      ],
+      "missing": {
+        "output": "wc: app.log: No such file or directory",
+        "explanation": "File current folder mein nahi hai. `pwd` aur `ls` se check karo — shayad `cd ems` karna hai."
+      }
+    },
+    {
+      "id": "deploy-run",
+      "match": "\\./deploy\\.sh",
+      "example": "./deploy.sh",
+      "output": "Deploying EMS...",
+      "explanation": "Script chal gayi — `./` matlab current folder ki file, aur ab usme execute permission hai.",
+      "lesson": "linux/scripting-and-remote/bash-scripting-for-devops",
+      "requires": [
+        "in-ems",
+        "exec"
+      ]
+    },
+    {
+      "id": "deploy-bash",
+      "match": "bash deploy\\.sh",
+      "example": "bash deploy.sh",
+      "output": "Deploying EMS...",
+      "explanation": "bash interpreter file padh ke chalata hai — execute permission zaroori nahi.",
+      "lesson": "linux/scripting-and-remote/bash-scripting-for-devops",
+      "requires": [
+        "in-ems"
+      ],
+      "missing": {
+        "output": "bash: deploy.sh: No such file or directory",
+        "explanation": "Pehle `cd ems`."
+      }
+    },
+    {
+      "id": "deploy-denied",
+      "match": "\\./deploy\\.sh",
+      "example": "./deploy.sh",
+      "output": "bash: ./deploy.sh: Permission denied",
+      "explanation": "File mein execute (x) permission nahi. `chmod +x deploy.sh` se do — ye CI/CD aur Docker images mein bahut common error hai.",
+      "lesson": "linux/users-and-permissions/file-permissions-chmod-chown",
+      "requires": [
+        "in-ems"
+      ],
+      "missing": {
+        "output": "bash: ./deploy.sh: No such file or directory",
+        "explanation": "deploy.sh `~/ems` mein hai — pehle `cd ems`."
+      },
+      "errors": [
+        {
+          "problem": "Windows pe banayi script: /bin/bash^M: bad interpreter",
+          "fix": "CRLF line endings — `sed -i 's/\\r$//' deploy.sh` ya editor mein LF set karo; repo mein .gitattributes `*.sh text eol=lf`."
+        }
+      ]
+    },
+    {
+      "id": "chmod-x",
+      "match": "chmod (\\+x|u\\+x|755) deploy\\.sh",
+      "example": "chmod +x deploy.sh",
+      "output": "",
+      "explanation": "Execute permission di. `755` = owner rwx, group/others r-x. Success pe output nahi.",
+      "lesson": "linux/users-and-permissions/file-permissions-chmod-chown",
+      "requires": [
+        "in-ems"
+      ],
+      "sets": [
+        "exec"
+      ],
+      "missing": {
+        "output": "chmod: cannot access 'deploy.sh': No such file or directory",
+        "explanation": "Pehle `cd ems`."
+      }
+    },
+    {
+      "id": "mkdir-logs",
+      "match": "mkdir logs",
+      "example": "mkdir logs",
+      "output": "",
+      "explanation": "Naya folder bana. Success pe output nahi.",
+      "lesson": "linux/linux-basics/working-with-files",
+      "unless": [
+        "logs-dir"
+      ],
+      "sets": [
+        "logs-dir"
+      ]
+    },
+    {
+      "id": "mkdir-p",
+      "match": "mkdir -p logs",
+      "example": "mkdir -p logs",
+      "output": "",
+      "explanation": "`-p` parent folders bhi banata hai aur folder pehle se ho to error nahi deta — scripts mein isiliye `-p` use karte hain.",
+      "lesson": "linux/linux-basics/working-with-files",
+      "sets": [
+        "logs-dir"
+      ]
+    },
+    {
+      "id": "mkdir-exists",
+      "match": "mkdir logs",
+      "example": "mkdir logs",
+      "output": "mkdir: cannot create directory ‘logs’: File exists",
+      "explanation": "Folder pehle se hai. `mkdir -p logs` safe option hai.",
+      "lesson": "linux/linux-basics/working-with-files",
+      "requires": [
+        "logs-dir"
+      ]
+    },
+    {
+      "id": "echo-home",
+      "match": "echo \\$HOME",
+      "example": "echo $HOME",
+      "output": "/home/kritik",
+      "explanation": "Environment variable ki value. `$` se variable padhte hain.",
+      "lesson": "linux/processes-packages-environment/environment-variables-and-shell-config"
+    },
+    {
+      "id": "export-env",
+      "match": "export ASPNETCORE_ENVIRONMENT=(Development|Staging|Production)",
+      "example": "export ASPNETCORE_ENVIRONMENT=Staging",
+      "output": "",
+      "explanation": "Is shell (aur isse chalne wale programs) ke liye variable set kiya. ASP.NET Core isi se `appsettings.Staging.json` choose karta hai. Terminal band → variable gaya; permanent ke liye ~/.bashrc ya systemd unit `Environment=`.",
+      "lesson": "linux/processes-packages-environment/environment-variables-and-shell-config",
+      "sets": [
+        "env-set"
+      ]
+    },
+    {
+      "id": "echo-env-set",
+      "match": "echo \\$ASPNETCORE_ENVIRONMENT",
+      "example": "echo $ASPNETCORE_ENVIRONMENT",
+      "output": "Staging",
+      "explanation": "Variable set hai. (Simulator Staging hi dikhata hai.)",
+      "lesson": "linux/processes-packages-environment/environment-variables-and-shell-config",
+      "requires": [
+        "env-set"
+      ]
+    },
+    {
+      "id": "echo-env-empty",
+      "match": "echo \\$ASPNETCORE_ENVIRONMENT",
+      "example": "echo $ASPNETCORE_ENVIRONMENT",
+      "output": "",
+      "explanation": "Variable set nahi hai — khaali line. ASP.NET Core tab default `Production` maanta hai.",
+      "lesson": "linux/processes-packages-environment/environment-variables-and-shell-config"
+    },
+    {
+      "id": "df",
+      "match": "df -h( /)?",
+      "example": "df -h /",
+      "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        29G   21G  7.6G  74% /",
+      "explanation": "Disk usage human-readable (`-h`). 74% theek hai; 90%+ pe logs/docker images saaf karo — full disk se DB aur app crash hote hain.",
+      "lesson": "linux/services-and-troubleshooting/disk-memory-network-troubleshooting"
+    },
+    {
+      "id": "free",
+      "match": "free -h",
+      "example": "free -h",
+      "output": "               total        used        free      shared  buff/cache   available\nMem:           3.8Gi       1.9Gi       312Mi        12Mi       1.6Gi       1.7Gi\nSwap:             0B          0B          0B",
+      "explanation": "Memory. `available` column dekho, `free` nahi — Linux khaali RAM ko cache ke liye use karta hai.",
+      "lesson": "linux/services-and-troubleshooting/disk-memory-network-troubleshooting"
+    },
+    {
+      "id": "svc-status-failed",
+      "match": "(sudo )?systemctl status ems-api(\\.service)?( --no-pager)?",
+      "example": "systemctl status ems-api",
+      "output": "× ems-api.service - EMS API (ASP.NET Core)\n     Loaded: loaded (/etc/systemd/system/ems-api.service; enabled; preset: enabled)\n     Active: failed (Result: exit-code) since Sun 2026-12-13 15:58:41 IST; 4min ago\n    Process: 1402 ExecStart=/usr/bin/dotnet /opt/ems-api/EmsApi.dll (code=exited, status=1/FAILURE)\n   Main PID: 1402 (code=exited, status=1/FAILURE)\n        CPU: 1.204s",
+      "explanation": "Service fail hai (exit code 1). Status sirf 'kya' batata hai — 'kyun' ke liye journal logs dekho.",
+      "lesson": "linux/services-and-troubleshooting/systemd-services-and-logs",
+      "requires": [
+        "service-failed"
+      ]
+    },
+    {
+      "id": "svc-status-ok",
+      "match": "(sudo )?systemctl status ems-api(\\.service)?( --no-pager)?",
+      "example": "systemctl status ems-api",
+      "output": "● ems-api.service - EMS API (ASP.NET Core)\n     Loaded: loaded (/etc/systemd/system/ems-api.service; enabled; preset: enabled)\n     Active: active (running) since Sun 2026-12-13 16:03:10 IST; 5s ago\n   Main PID: 1530 (dotnet)\n      Tasks: 18 (limit: 4613)\n     Memory: 88.6M (peak: 91.0M)\n        CPU: 1.311s\n     CGroup: /system.slice/ems-api.service\n             └─1530 /usr/bin/dotnet /opt/ems-api/EmsApi.dll",
+      "explanation": "Service chal rahi hai (`active (running)`), naya PID 1530.",
+      "lesson": "linux/services-and-troubleshooting/systemd-services-and-logs"
+    },
+    {
+      "id": "journal",
+      "match": "(sudo )?journalctl -u ems-api(\\.service)?( -n ?\\d+| --since \\\"[^\\\"]+\\\")?( --no-pager)?",
+      "example": "journalctl -u ems-api -n 5",
+      "output": "Dec 13 15:58:41 ems-vm ems-api[1402]: crit: Microsoft.AspNetCore.Server.Kestrel[0]\nDec 13 15:58:41 ems-vm ems-api[1402]:       Unable to start Kestrel.\nDec 13 15:58:41 ems-vm ems-api[1402]:       System.IO.IOException: Failed to bind to address http://127.0.0.1:5000: address already in use.\nDec 13 15:58:41 ems-vm systemd[1]: ems-api.service: Main process exited, code=exited, status=1/FAILURE\nDec 13 15:58:41 ems-vm systemd[1]: ems-api.service: Failed with result 'exit-code'.",
+      "explanation": "Asli wajah: port 5000 pe koi aur process baitha hai (address already in use). Ab dekho kaun — `sudo ss -ltnp | grep 5000`.",
+      "lesson": "linux/services-and-troubleshooting/systemd-services-and-logs"
+    },
+    {
+      "id": "ss-busy",
+      "match": "(sudo )?ss -(ltnp|tlnp|lntp)( \\| grep :?5000)?",
+      "example": "sudo ss -ltnp | grep 5000",
+      "output": "LISTEN 0      512        127.0.0.1:5000       0.0.0.0:*    users:((\"dotnet\",pid=987,fd=210))",
+      "explanation": "Purana dotnet process (PID 987) — shayad pichle manual run ka — port 5000 pakde hue hai. `-l` listening, `-t` TCP, `-n` numbers, `-p` process (dusre users ke process ke liye sudo).",
+      "lesson": "linux/services-and-troubleshooting/disk-memory-network-troubleshooting",
+      "requires": [
+        "port-busy"
+      ]
+    },
+    {
+      "id": "ss-free",
+      "match": "(sudo )?ss -(ltnp|tlnp|lntp)( \\| grep :?5000)?",
+      "example": "sudo ss -ltnp | grep 5000",
+      "output": "LISTEN 0      512        127.0.0.1:5000       0.0.0.0:*    users:((\"dotnet\",pid=1530,fd=211))",
+      "explanation": "Ab port 5000 nayi service (PID 1530) ke paas hai.",
+      "lesson": "linux/services-and-troubleshooting/disk-memory-network-troubleshooting",
+      "requires": [
+        "svc-restarted"
+      ]
+    },
+    {
+      "id": "ss-none",
+      "match": "(sudo )?ss -(ltnp|tlnp|lntp)( \\| grep :?5000)?",
+      "example": "sudo ss -ltnp | grep 5000",
+      "output": "",
+      "explanation": "Port 5000 pe koi nahi sun raha (grep ko match nahi mila).",
+      "lesson": "linux/services-and-troubleshooting/disk-memory-network-troubleshooting"
+    },
+    {
+      "id": "ps-dotnet",
+      "match": "ps aux \\| grep (dotnet|\\[d\\]otnet)",
+      "example": "ps aux | grep dotnet",
+      "output": "kritik       987  0.4  3.1 274312 124880 ?      Sl   09:12   1:02 dotnet run --project EmsApi\nkritik      1611  0.0  0.0   6612  2204 pts/0    S+   16:02   0:00 grep --color=auto dotnet",
+      "explanation": "PID 987 subah ka `dotnet run` hai — wahi port pakde hai. Aakhri line `grep` khud hai (`grep [d]otnet` likhne se wo nahi dikhti).",
+      "lesson": "linux/processes-packages-environment/processes-and-signals",
+      "requires": [
+        "port-busy"
+      ]
+    },
+    {
+      "id": "ps-dotnet-after",
+      "match": "ps aux \\| grep (dotnet|\\[d\\]otnet)",
+      "example": "ps aux | grep dotnet",
+      "output": "kritik      1612  0.0  0.0   6612  2204 pts/0    S+   16:02   0:00 grep --color=auto dotnet",
+      "explanation": "Sirf grep khud dikha — koi dotnet process nahi.",
+      "lesson": "linux/processes-packages-environment/processes-and-signals"
+    },
+    {
+      "id": "kill-987",
+      "match": "kill (-15 |-TERM |-SIGTERM )?987",
+      "example": "kill 987",
+      "output": "",
+      "explanation": "SIGTERM bheja — process ko saaf band hone ka mauka. Atke to `kill -9 987` (SIGKILL) aakhri upay.",
+      "lesson": "linux/processes-packages-environment/processes-and-signals",
+      "requires": [
+        "port-busy"
+      ],
+      "clears": [
+        "port-busy"
+      ],
+      "missing": {
+        "output": "bash: kill: (987) - No such process",
+        "explanation": "Process pehle hi band ho chuka hai."
+      }
+    },
+    {
+      "id": "svc-restart-busy",
+      "match": "sudo systemctl restart ems-api(\\.service)?",
+      "example": "sudo systemctl restart ems-api",
+      "output": "Job for ems-api.service failed because the control process exited with error code.\nSee \"systemctl status ems-api.service\" and \"journalctl -xeu ems-api.service\" for details.",
+      "explanation": "Port abhi bhi busy hai, isliye service phir fail. Pehle port khaali karo.",
+      "lesson": "linux/services-and-troubleshooting/systemd-services-and-logs",
+      "requires": [
+        "port-busy"
+      ]
+    },
+    {
+      "id": "svc-restart",
+      "match": "sudo systemctl restart ems-api(\\.service)?",
+      "example": "sudo systemctl restart ems-api",
+      "output": "",
+      "explanation": "Service restart hui. Output khaali = success; `systemctl status` se confirm karo.",
+      "lesson": "linux/services-and-troubleshooting/systemd-services-and-logs",
+      "sets": [
+        "svc-restarted"
+      ],
+      "clears": [
+        "service-failed"
+      ]
+    },
+    {
+      "id": "svc-restart-nosudo",
+      "match": "systemctl restart ems-api(\\.service)?",
+      "example": "systemctl restart ems-api",
+      "output": "Failed to restart ems-api.service: Interactive authentication required.\nSee system logs and 'systemctl status ems-api.service' for details.",
+      "explanation": "Services start/stop karna admin kaam hai — `sudo` lagao.",
+      "lesson": "linux/users-and-permissions/users-groups-and-sudo"
+    },
+    {
+      "id": "curl-ok",
+      "match": "curl( -s| -i| -fsS)? (http://)?(localhost|127\\.0\\.0\\.1):5000/health/live",
+      "example": "curl http://localhost:5000/health/live",
+      "output": "Healthy",
+      "explanation": "API zinda hai. (Ye liveness hai — readiness alag endpoint pe DB bhi check karta hai.)",
+      "lesson": "linux/services-and-troubleshooting/disk-memory-network-troubleshooting",
+      "requires": [
+        "svc-restarted"
+      ]
+    },
+    {
+      "id": "curl-hung",
+      "match": "curl( -s| -i| -fsS)? (http://)?(localhost|127\\.0\\.0\\.1):5000/health/live",
+      "example": "curl http://localhost:5000/health/live",
+      "output": "curl: (52) Empty reply from server",
+      "explanation": "Port pe purana atka hua process jawab nahi de raha. Service ka asli process to chala hi nahi.",
+      "lesson": "linux/services-and-troubleshooting/disk-memory-network-troubleshooting",
+      "requires": [
+        "port-busy"
+      ]
+    },
+    {
+      "id": "curl-refused",
+      "match": "curl( -s| -i| -fsS)? (http://)?(localhost|127\\.0\\.0\\.1):5000/health/live",
+      "example": "curl http://localhost:5000/health/live",
+      "output": "curl: (7) Failed to connect to localhost port 5000 after 0 ms: Couldn't connect to server",
+      "explanation": "Port pe koi sun hi nahi raha — service band hai. Ab `sudo systemctl restart ems-api`.",
+      "lesson": "linux/services-and-troubleshooting/disk-memory-network-troubleshooting"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "find-errors",
+      "title": "Logs mein errors",
+      "goal": "app.log se errors nikaalo aur gino.",
+      "steps": [
+        {
+          "task": "ems folder mein jao",
+          "expect": "cd-ems",
+          "hint": "cd ems"
+        },
+        {
+          "task": "Files aur permissions dekho",
+          "expect": "ls-l",
+          "hint": "ls -l"
+        },
+        {
+          "task": "ERROR wali lines dhoondho",
+          "expect": "grep-error",
+          "hint": "grep ERROR app.log"
+        },
+        {
+          "task": "Errors gino",
+          "expect": "grep-count",
+          "hint": "grep -c ERROR app.log"
+        },
+        {
+          "task": "Aakhri 2 lines dekho",
+          "expect": "tail-log",
+          "hint": "tail -n 2 app.log"
+        }
+      ]
+    },
+    {
+      "id": "run-script",
+      "title": "Deploy script chalao",
+      "goal": "Permission denied error samjho aur theek karo. (ems folder mein.)",
+      "steps": [
+        {
+          "task": "Script chalane ki koshish karo",
+          "expect": "deploy-denied",
+          "hint": "./deploy.sh"
+        },
+        {
+          "task": "Execute permission do",
+          "expect": "chmod-x",
+          "hint": "chmod +x deploy.sh"
+        },
+        {
+          "task": "Permission check karo",
+          "expect": "ls-l-deploy",
+          "hint": "ls -l deploy.sh"
+        },
+        {
+          "task": "Script dobara chalao",
+          "expect": "deploy-run",
+          "hint": "./deploy.sh"
+        }
+      ]
+    },
+    {
+      "id": "fix-service",
+      "title": "Fail service theek karo",
+      "goal": "ems-api kyun fail hai pata karo aur theek karo.",
+      "steps": [
+        {
+          "task": "Service ka status dekho",
+          "expect": "svc-status-failed",
+          "hint": "systemctl status ems-api"
+        },
+        {
+          "task": "Service ke logs padho",
+          "expect": "journal",
+          "hint": "journalctl -u ems-api -n 5"
+        },
+        {
+          "task": "Port 5000 kaun pakde hai?",
+          "expect": "ss-busy",
+          "hint": "sudo ss -ltnp | grep 5000"
+        },
+        {
+          "task": "Purana process band karo",
+          "expect": "kill-987",
+          "hint": "kill 987"
+        },
+        {
+          "task": "Service restart karo",
+          "expect": "svc-restart",
+          "hint": "sudo systemctl restart ems-api"
+        },
+        {
+          "task": "Status confirm karo",
+          "expect": "svc-status-ok",
+          "hint": "systemctl status ems-api"
+        },
+        {
+          "task": "Health endpoint check karo",
+          "expect": "curl-ok",
+          "hint": "curl http://localhost:5000/health/live"
+        }
+      ]
+    }
+  ]
+}

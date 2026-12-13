@@ -1,0 +1,96 @@
+{
+  "questions": [
+    {
+      "id": "net-basics-gateway",
+      "difficulty": "beginner",
+      "question": "Machine packet default gateway ko kab bhejti hai?",
+      "options": [
+        "Hamesha",
+        "Jab destination uske local subnet mein nahi hota",
+        "Sirf DNS ke liye",
+        "Kabhi nahi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Local subnet ke hosts ko direct (ARP se MAC), baaki default gateway ko."
+    },
+    {
+      "id": "net-basics-cidr24",
+      "difficulty": "beginner",
+      "question": "10.0.1.0/24 mein kitne total addresses?",
+      "options": ["24", "254", "256", "65,536"],
+      "correctIndex": 2,
+      "explanation": "2^(32−24) = 256; traditional networks mein 254 usable, Azure mein 251."
+    },
+    {
+      "id": "net-basics-https-port",
+      "difficulty": "beginner",
+      "question": "HTTPS ka default port?",
+      "options": ["80", "443", "8080", "1433"],
+      "correctIndex": 1,
+      "explanation": "80 HTTP, 443 HTTPS, 1433 SQL Server."
+    },
+    {
+      "id": "net-basics-private",
+      "difficulty": "intermediate",
+      "question": "Inme se kaunsa private (RFC 1918) IP hai?",
+      "options": ["8.8.8.8", "172.20.5.10", "172.32.0.1", "11.0.0.1"],
+      "correctIndex": 1,
+      "explanation": "172.16.0.0/12 = 172.16.x – 172.31.x; 172.32.x private nahi."
+    },
+    {
+      "id": "net-basics-unreachable",
+      "difficulty": "intermediate",
+      "question": "Host 10.0.2.30/24 (koi gateway nahi) se 10.0.1.10 ping: 'Network is unreachable'. Kyun?",
+      "options": [
+        "10.0.1.10 down hai",
+        "10.0.1.10 host ke local subnet mein nahi aur koi route/gateway nahi",
+        "Firewall",
+        "DNS fail"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kernel ko packet bhejne ka koi route nahi mila — cable same ho tab bhi."
+    },
+    {
+      "id": "net-basics-handshake",
+      "difficulty": "intermediate",
+      "question": "TCP 3-way handshake ka sahi order?",
+      "options": ["ACK, SYN, SYN-ACK", "SYN, SYN-ACK, ACK", "SYN, ACK, FIN", "FIN, ACK, SYN"],
+      "correctIndex": 1,
+      "explanation": "tcpdump mein [S], [S.], [.] dikhte hain."
+    },
+    {
+      "id": "net-basics-refused-timeout",
+      "difficulty": "advanced",
+      "question": "nc se 'Connection refused' turant aata hai. Sabse likely?",
+      "options": [
+        "Firewall packets drop kar raha",
+        "Host up hai lekin us port pe koi service listen nahi kar rahi (RST)",
+        "DNS galat",
+        "Subnet galat"
+      ],
+      "correctIndex": 1,
+      "explanation": "Drop hota to timeout aata; refused = host ne RST se mana kiya."
+    },
+    {
+      "id": "net-basics-azure-reserved",
+      "difficulty": "advanced",
+      "question": "Azure subnet 10.10.1.0/24 mein resources ko kitne IPs mil sakte hain?",
+      "options": ["256", "254", "251", "250"],
+      "correctIndex": 2,
+      "explanation": "Azure har subnet mein 5 address reserve karta hai (pehle 4 + aakhri)."
+    },
+    {
+      "id": "net-basics-overlap",
+      "difficulty": "advanced",
+      "question": "Office VPN 172.17.0.0/16 use karta hai aur Docker default bridge bhi. Kya problem ho sakti hai?",
+      "options": [
+        "Koi problem nahi",
+        "Containers/host se VPN wale servers ka traffic Docker bridge pe chala jaayega (routing conflict)",
+        "Docker band ho jayega",
+        "VPN tez ho jayega"
+      ],
+      "correctIndex": 1,
+      "explanation": "Overlapping ranges = ambiguous routing; Docker address pools badlo."
+    }
+  ]
+}

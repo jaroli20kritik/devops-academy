@@ -1,0 +1,650 @@
+{
+  "mode": "docker",
+  "title": "Docker",
+  "intro": "Aap EMS solution ke root folder mein ho (src/Ems.Api/Dockerfile aur docker-compose.yml maujood). Docker Desktop chal raha hai. Image banao, container chalao, debug karo, Compose stack aur ACR push try karo.",
+  "prompt": "PS C:\\source\\ems>",
+  "initialState": [],
+  "vars": {},
+  "commands": [
+    {
+      "id": "docker-version",
+      "match": "docker (--version|-v)",
+      "example": "docker --version",
+      "output": "Docker version 28.0.1, build 068a01e",
+      "explanation": "Docker CLI ka version (sample — aapka number alag hoga). Daemon chal raha hai ya nahi, ye `docker version` (Server section) batata hai.",
+      "lesson": "docker/docker-setup/install-docker-desktop-wsl2"
+    },
+    {
+      "id": "docker-build",
+      "match": "docker build (-f src/Ems\\.Api/Dockerfile )?-t ems-api:1\\.0( -f src/Ems\\.Api/Dockerfile)? \\.",
+      "example": "docker build -f src/Ems.Api/Dockerfile -t ems-api:1.0 .",
+      "output": "[+] Building 52.4s (17/17) FINISHED                                    docker:desktop-linux\n => [internal] load build definition from Dockerfile                    0.0s\n => [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0   1.2s\n => [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0      1.2s\n => [build 1/6] FROM mcr.microsoft.com/dotnet/sdk:10.0                 18.6s\n => [build 3/6] COPY src/Ems.Api/Ems.Api.csproj src/Ems.Api/            0.1s\n => [build 4/6] RUN dotnet restore src/Ems.Api/Ems.Api.csproj          14.9s\n => [build 6/6] RUN dotnet publish src/Ems.Api -c Release -o /app      12.3s\n => [final 2/3] WORKDIR /app                                           0.0s\n => [final 3/3] COPY --from=build /app .                               0.2s\n => exporting to image                                                 0.6s\n => => naming to docker.io/library/ems-api:1.0                         0.0s",
+      "explanation": "Multi-stage build: SDK image mein restore + publish, phir sirf output chhoti aspnet runtime image mein. `-f` Dockerfile ka path, `-t` naam:tag, aakhri `.` build context. Doosri baar cache se seconds mein banega.",
+      "lesson": "docker/dockerfile/build-tag-and-run-images",
+      "sets": [
+        "image-built"
+      ],
+      "errors": [
+        {
+          "problem": "ERROR: failed to solve: failed to read dockerfile: open Dockerfile: no such file or directory",
+          "fix": "Galat folder se chalaya — solution root se chalao aur `-f src/Ems.Api/Dockerfile` do."
+        },
+        {
+          "problem": "COPY failed: file not found in build context",
+          "fix": "COPY ke paths build context (`.`) ke relative hote hain; .dockerignore mein file exclude to nahi?"
+        }
+      ]
+    },
+    {
+      "id": "docker-images-built",
+      "match": "docker (images|image ls)( ems-api)?",
+      "example": "docker images",
+      "output": "REPOSITORY   TAG       IMAGE ID       CREATED          SIZE\nems-api      1.0       8b2f4c1e9a77   12 seconds ago   236MB",
+      "explanation": "Local images. aspnet runtime base ki wajah se ~230MB; SDK image (~900MB) final image mein nahi hai — multi-stage ka fayda.",
+      "lesson": "docker/dockerfile/build-tag-and-run-images",
+      "requires": [
+        "image-built"
+      ]
+    },
+    {
+      "id": "docker-images-empty",
+      "match": "docker (images|image ls)( ems-api)?",
+      "example": "docker images",
+      "output": "REPOSITORY   TAG       IMAGE ID   CREATED   SIZE",
+      "explanation": "Abhi koi image nahi — pehle `docker build`.",
+      "lesson": "docker/dockerfile/build-tag-and-run-images"
+    },
+    {
+      "id": "docker-run",
+      "match": "docker run -d --name ems-api -p 5000:8080 ems-api:1\\.0",
+      "example": "docker run -d --name ems-api -p 5000:8080 ems-api:1.0",
+      "output": "3f9c2b1d8e7a4c6f9b0d2e1a7c5f3b9d8e6a4c2f0b1d3e5a7c9f2b4d6e8a0c1f",
+      "explanation": "Container background (`-d`) mein chala; jo lamba ID mila wahi container ID hai. `-p 5000:8080` = host ka 5000 → container ka 8080 (.NET 8+ images default 8080 pe sunti hain).",
+      "lesson": "docker/docker-commands/port-mapping-and-environment-variables",
+      "requires": [
+        "image-built"
+      ],
+      "unless": [
+        "running",
+        "stopped",
+        "compose-up"
+      ],
+      "sets": [
+        "running"
+      ],
+      "missing": {
+        "output": "Unable to find image 'ems-api:1.0' locally\ndocker: Error response from daemon: pull access denied for ems-api, repository does not exist or may require 'docker login'",
+        "explanation": "Image local mein nahi, to Docker ne Docker Hub se pull try kiya. Pehle `docker build ... -t ems-api:1.0 .`"
+      }
+    },
+    {
+      "id": "docker-run-port-busy",
+      "match": "docker run -d --name ems-api -p 5000:8080 ems-api:1\\.0",
+      "example": "docker run -d --name ems-api -p 5000:8080 ems-api:1.0",
+      "output": "docker: Error response from daemon: driver failed programming external connectivity on endpoint ems-api: Bind for 0.0.0.0:5000 failed: port is already allocated.",
+      "explanation": "Compose stack ka ems-api pehle se host port 5000 use kar raha hai. `docker compose down` ya doosra port (`-p 5001:8080`).",
+      "lesson": "docker/docker-commands/port-mapping-and-environment-variables",
+      "requires": [
+        "compose-up"
+      ],
+      "unless": [
+        "running",
+        "stopped"
+      ]
+    },
+    {
+      "id": "docker-run-conflict",
+      "match": "docker run -d --name ems-api -p 5000:8080 ems-api:1\\.0",
+      "example": "docker run -d --name ems-api -p 5000:8080 ems-api:1.0",
+      "output": "docker: Error response from daemon: Conflict. The container name \"/ems-api\" is already in use by container \"3f9c2b1d8e7a4c6f9b0d2e1a7c5f3b9d8e6a4c2f0b1d3e5a7c9f2b4d6e8a0c1f\". You have to remove (or rename) that container to be able to reuse that name.",
+      "explanation": "Naam unique hona chahiye — purana container (chal raha ho ya ruka ho) abhi bhi hai. `docker rm -f ems-api` ya naya naam.",
+      "lesson": "docker/docker-commands/essential-docker-commands",
+      "requires": [
+        "image-built"
+      ]
+    },
+    {
+      "id": "docker-ps-running",
+      "match": "docker (ps|container ls)",
+      "example": "docker ps",
+      "output": "CONTAINER ID   IMAGE         COMMAND                  CREATED          STATUS          PORTS                    NAMES\n3f9c2b1d8e7a   ems-api:1.0   \"dotnet Ems.Api.dll\"     25 seconds ago   Up 24 seconds   0.0.0.0:5000->8080/tcp   ems-api",
+      "explanation": "Running containers. PORTS column mein mapping dikhti hai — port galat ho to browser mein app nahi khulegi.",
+      "lesson": "docker/docker-commands/essential-docker-commands",
+      "requires": [
+        "running"
+      ]
+    },
+    {
+      "id": "docker-ps-compose",
+      "match": "docker (ps|container ls)",
+      "example": "docker ps",
+      "output": "CONTAINER ID   IMAGE                                        COMMAND                  CREATED          STATUS                    PORTS                    NAMES\n9a1d4e7f2c33   ems-api:1.0                                  \"dotnet Ems.Api.dll\"     40 seconds ago   Up 18 seconds             0.0.0.0:5000->8080/tcp   ems-api-1\n5c8b2e0d6f14   mcr.microsoft.com/mssql/server:2022-latest   \"/opt/mssql/bin/perm…\"   41 seconds ago   Up 40 seconds (healthy)   1433/tcp                 ems-sqlserver-1",
+      "explanation": "Compose ke dono containers. SQL Server ka port host pe publish nahi kiya — sirf compose network ke andar (zyada secure).",
+      "lesson": "docker/docker-compose/docker-compose-multi-container",
+      "requires": [
+        "compose-up"
+      ]
+    },
+    {
+      "id": "docker-ps-none",
+      "match": "docker (ps|container ls)",
+      "example": "docker ps",
+      "output": "CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES",
+      "explanation": "Koi container chal nahi raha. Ruke hue dekhne ke liye `docker ps -a`.",
+      "lesson": "docker/docker-commands/essential-docker-commands"
+    },
+    {
+      "id": "docker-ps-a-stopped",
+      "match": "docker (ps -a|ps --all|container ls -a)",
+      "example": "docker ps -a",
+      "output": "CONTAINER ID   IMAGE         COMMAND                 CREATED         STATUS                      PORTS     NAMES\n3f9c2b1d8e7a   ems-api:1.0   \"dotnet Ems.Api.dll\"    3 minutes ago   Exited (0) 10 seconds ago             ems-api",
+      "explanation": "Ruka hua container bhi list mein — data/logs abhi bhi hain, `docker start` se wapas chala sakte ho. Exit code 0 = saaf band hua (`docker stop`).",
+      "lesson": "docker/docker-commands/essential-docker-commands",
+      "requires": [
+        "stopped"
+      ]
+    },
+    {
+      "id": "docker-ps-a-running",
+      "match": "docker (ps -a|ps --all|container ls -a)",
+      "example": "docker ps -a",
+      "output": "CONTAINER ID   IMAGE         COMMAND                 CREATED          STATUS          PORTS                    NAMES\n3f9c2b1d8e7a   ems-api:1.0   \"dotnet Ems.Api.dll\"    2 minutes ago    Up 2 minutes    0.0.0.0:5000->8080/tcp   ems-api",
+      "explanation": "Sab containers (running + stopped).",
+      "lesson": "docker/docker-commands/essential-docker-commands",
+      "requires": [
+        "running"
+      ]
+    },
+    {
+      "id": "docker-ps-a-none",
+      "match": "docker (ps -a|ps --all|container ls -a)",
+      "example": "docker ps -a",
+      "output": "CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES",
+      "explanation": "Koi container nahi (na chalta, na ruka).",
+      "lesson": "docker/docker-commands/essential-docker-commands"
+    },
+    {
+      "id": "docker-logs",
+      "match": "docker logs( -f| --tail \\d+| -n \\d+)? ems-api",
+      "example": "docker logs ems-api",
+      "output": "info: Microsoft.Hosting.Lifetime[14]\n      Now listening on: http://[::]:8080\ninfo: Microsoft.Hosting.Lifetime[0]\n      Application started. Press Ctrl+C to shut down.\ninfo: Microsoft.Hosting.Lifetime[0]\n      Hosting environment: Production\ninfo: Microsoft.Hosting.Lifetime[0]\n      Content root path: /app",
+      "explanation": "Container ka stdout/stderr. App 8080 pe sun rahi hai aur environment Production hai (ASPNETCORE_ENVIRONMENT set nahi kiya). `-f` follow karta hai (simulator mein nahi).",
+      "lesson": "docker/troubleshooting/container-logs-and-troubleshooting",
+      "requires": [
+        "running"
+      ]
+    },
+    {
+      "id": "docker-logs-stopped",
+      "match": "docker logs( -f| --tail \\d+| -n \\d+)? ems-api",
+      "example": "docker logs ems-api",
+      "output": "info: Microsoft.Hosting.Lifetime[14]\n      Now listening on: http://[::]:8080\ninfo: Microsoft.Hosting.Lifetime[0]\n      Application started. Press Ctrl+C to shut down.\ninfo: Microsoft.Hosting.Lifetime[0]\n      Hosting environment: Production\ninfo: Microsoft.Hosting.Lifetime[0]\n      Content root path: /app\ninfo: Microsoft.Hosting.Lifetime[0]\n      Application is shutting down...",
+      "explanation": "Ruke container ke logs bhi milte hain — crash debug karne ke liye bahut kaam ka.",
+      "lesson": "docker/troubleshooting/container-logs-and-troubleshooting",
+      "requires": [
+        "stopped"
+      ],
+      "missing": {
+        "output": "Error response from daemon: No such container: ems-api",
+        "explanation": "`ems-api` naam ka container nahi hai (ya hata diya). `docker ps -a` se list dekho."
+      }
+    },
+    {
+      "id": "docker-curl",
+      "match": "curl( -s| -i| -fsS)? (http://)?localhost:5000/health/live",
+      "example": "curl http://localhost:5000/health/live",
+      "output": "Healthy",
+      "explanation": "Host port 5000 → container 8080 → API ne jawab diya.",
+      "lesson": "docker/docker-commands/port-mapping-and-environment-variables",
+      "requires": [
+        "running"
+      ]
+    },
+    {
+      "id": "docker-curl-compose",
+      "match": "curl( -s| -i| -fsS)? (http://)?localhost:5000/health/live",
+      "example": "curl http://localhost:5000/health/live",
+      "output": "Healthy",
+      "explanation": "Compose wala ems-api-1 jawab de raha hai.",
+      "lesson": "docker/docker-compose/docker-compose-multi-container",
+      "requires": [
+        "compose-up"
+      ]
+    },
+    {
+      "id": "docker-curl-down",
+      "match": "curl( -s| -i| -fsS)? (http://)?localhost:5000/health/live",
+      "example": "curl http://localhost:5000/health/live",
+      "output": "curl: (7) Failed to connect to localhost port 5000 after 0 ms: Couldn't connect to server",
+      "explanation": "Port 5000 pe koi container nahi sun raha.",
+      "lesson": "docker/docker-commands/port-mapping-and-environment-variables"
+    },
+    {
+      "id": "docker-exec-whoami",
+      "match": "docker exec ems-api whoami",
+      "example": "docker exec ems-api whoami",
+      "output": "app",
+      "explanation": "Container ke andar command chalayi. .NET 8+ official images mein non-root `app` user hai (Dockerfile mein `USER $APP_UID`) — root nahi, ye security best practice hai.",
+      "lesson": "docker/production-images/docker-security",
+      "requires": [
+        "running"
+      ]
+    },
+    {
+      "id": "docker-exec-stopped",
+      "match": "docker exec ems-api whoami",
+      "example": "docker exec ems-api whoami",
+      "output": "Error response from daemon: container 3f9c2b1d8e7a4c6f9b0d2e1a7c5f3b9d8e6a4c2f0b1d3e5a7c9f2b4d6e8a0c1f is not running",
+      "explanation": "exec sirf chalte container mein hota hai. `docker start ems-api` pehle.",
+      "lesson": "docker/docker-commands/essential-docker-commands",
+      "requires": [
+        "stopped"
+      ],
+      "missing": {
+        "output": "Error response from daemon: No such container: ems-api",
+        "explanation": "`ems-api` naam ka container nahi hai (ya hata diya). `docker ps -a` se list dekho."
+      }
+    },
+    {
+      "id": "docker-stop",
+      "match": "docker stop ems-api",
+      "example": "docker stop ems-api",
+      "output": "ems-api",
+      "explanation": "SIGTERM bheja; app ko 10 second tak saaf band hone ka time, phir SIGKILL. Container delete nahi hota.",
+      "lesson": "docker/docker-commands/essential-docker-commands",
+      "requires": [
+        "running"
+      ],
+      "sets": [
+        "stopped"
+      ],
+      "clears": [
+        "running"
+      ]
+    },
+    {
+      "id": "docker-stop-again",
+      "match": "docker stop ems-api",
+      "example": "docker stop ems-api",
+      "output": "ems-api",
+      "explanation": "Pehle se ruka tha — Docker phir bhi naam print karta hai.",
+      "lesson": "docker/docker-commands/essential-docker-commands",
+      "requires": [
+        "stopped"
+      ],
+      "missing": {
+        "output": "Error response from daemon: No such container: ems-api",
+        "explanation": "`ems-api` naam ka container nahi hai (ya hata diya). `docker ps -a` se list dekho."
+      }
+    },
+    {
+      "id": "docker-start",
+      "match": "docker start ems-api",
+      "example": "docker start ems-api",
+      "output": "ems-api",
+      "explanation": "Ruka container wapas chala (same config, same writable layer).",
+      "lesson": "docker/docker-commands/essential-docker-commands",
+      "requires": [
+        "stopped"
+      ],
+      "sets": [
+        "running"
+      ],
+      "clears": [
+        "stopped"
+      ],
+      "missing": {
+        "output": "Error response from daemon: No such container: ems-api",
+        "explanation": "Container nahi hai (ya pehle se chal raha hai — tab Docker bas naam print karta)."
+      }
+    },
+    {
+      "id": "docker-rm",
+      "match": "docker rm ems-api",
+      "example": "docker rm ems-api",
+      "output": "ems-api",
+      "explanation": "Ruka container delete. Image safe rehti hai; container ka writable data gaya (isliye DB data volume mein rakhte hain).",
+      "lesson": "docker/docker-commands/essential-docker-commands",
+      "requires": [
+        "stopped"
+      ],
+      "clears": [
+        "stopped"
+      ]
+    },
+    {
+      "id": "docker-rm-running",
+      "match": "docker rm ems-api",
+      "example": "docker rm ems-api",
+      "output": "Error response from daemon: cannot remove container \"ems-api\": container is running: stop the container before removing or force remove",
+      "explanation": "Chalte container ko delete nahi karta. Pehle `docker stop`, ya `docker rm -f` (force).",
+      "lesson": "docker/docker-commands/essential-docker-commands",
+      "requires": [
+        "running"
+      ],
+      "missing": {
+        "output": "Error response from daemon: No such container: ems-api",
+        "explanation": "`ems-api` naam ka container nahi hai (ya hata diya). `docker ps -a` se list dekho."
+      }
+    },
+    {
+      "id": "docker-rm-f",
+      "match": "docker rm -f ems-api",
+      "example": "docker rm -f ems-api",
+      "output": "ems-api",
+      "explanation": "Force: chal raha ho to bhi kill karke delete.",
+      "lesson": "docker/docker-commands/essential-docker-commands",
+      "clears": [
+        "running",
+        "stopped"
+      ],
+      "missing": {
+        "output": "Error response from daemon: No such container: ems-api",
+        "explanation": "`ems-api` naam ka container nahi hai (ya hata diya). `docker ps -a` se list dekho."
+      }
+    },
+    {
+      "id": "docker-network",
+      "match": "docker network create ems-net",
+      "example": "docker network create ems-net",
+      "output": "b7e41c9d2a5f8e3c6b1d0a9f7e2c4b8d6a3f1e5c9b7d2a4f6e8c0b3d5a7f9e1c",
+      "explanation": "User-defined bridge network. Is network ke containers ek-doosre ko naam se dhoondh lete hain (Docker ka built-in DNS).",
+      "lesson": "docker/data-and-networking/docker-networks",
+      "unless": [
+        "net"
+      ],
+      "sets": [
+        "net"
+      ]
+    },
+    {
+      "id": "docker-network-exists",
+      "match": "docker network create ems-net",
+      "example": "docker network create ems-net",
+      "output": "Error response from daemon: network with name ems-net already exists",
+      "explanation": "Network pehle se hai.",
+      "lesson": "docker/data-and-networking/docker-networks"
+    },
+    {
+      "id": "docker-volume",
+      "match": "docker volume create ems-sql-data",
+      "example": "docker volume create ems-sql-data",
+      "output": "ems-sql-data",
+      "explanation": "Named volume: container hatne ke baad bhi data rehta hai. SQL Server ka `/var/opt/mssql` isme mount karte hain.",
+      "lesson": "docker/data-and-networking/docker-volumes"
+    },
+    {
+      "id": "compose-up",
+      "match": "docker compose up -d( --build)?",
+      "example": "docker compose up -d",
+      "output": "[+] Running 4/4\n ✔ Network ems_default          Created\n ✔ Volume \"ems_sql-data\"        Created\n ✔ Container ems-sqlserver-1    Healthy\n ✔ Container ems-api-1          Started",
+      "explanation": "docker-compose.yml se poora stack: network, volume, SQL Server (healthcheck pass hone tak ruka — `depends_on: condition: service_healthy`), phir API.",
+      "lesson": "docker/docker-compose/docker-compose-multi-container",
+      "requires": [
+        "image-built"
+      ],
+      "unless": [
+        "running",
+        "compose-up"
+      ],
+      "sets": [
+        "compose-up"
+      ],
+      "missing": {
+        "output": "[+] Running 0/1\n ⠿ ems-api Pulling\nError response from daemon: pull access denied for ems-api, repository does not exist or may require 'docker login'",
+        "explanation": "Compose ko ems-api:1.0 image chahiye. Pehle `docker build`, ya compose file mein `build:` section aur `docker compose up -d --build`."
+      }
+    },
+    {
+      "id": "compose-up-conflict",
+      "match": "docker compose up -d( --build)?",
+      "example": "docker compose up -d",
+      "output": "[+] Running 3/4\n ✔ Network ems_default          Created\n ✔ Volume \"ems_sql-data\"        Created\n ✔ Container ems-sqlserver-1    Healthy\n ⠿ Container ems-api-1          Starting\nError response from daemon: driver failed programming external connectivity on endpoint ems-api-1: Bind for 0.0.0.0:5000 failed: port is already allocated",
+      "explanation": "Akela `docker run` wala ems-api container port 5000 pakde hai. Use `docker rm -f ems-api` karo, phir dobara.",
+      "lesson": "docker/docker-commands/port-mapping-and-environment-variables",
+      "requires": [
+        "running"
+      ]
+    },
+    {
+      "id": "compose-up-again",
+      "match": "docker compose up -d( --build)?",
+      "example": "docker compose up -d",
+      "output": "[+] Running 2/2\n ✔ Container ems-sqlserver-1    Running\n ✔ Container ems-api-1          Running",
+      "explanation": "Stack pehle se chal raha hai — compose sirf badlaav apply karta hai (idempotent).",
+      "lesson": "docker/docker-compose/docker-compose-multi-container",
+      "requires": [
+        "compose-up"
+      ]
+    },
+    {
+      "id": "compose-ps",
+      "match": "docker compose ps",
+      "example": "docker compose ps",
+      "output": "NAME              IMAGE                                        COMMAND                  SERVICE     CREATED          STATUS                    PORTS\nems-api-1         ems-api:1.0                                  \"dotnet Ems.Api.dll\"     api         45 seconds ago   Up 22 seconds             0.0.0.0:5000->8080/tcp\nems-sqlserver-1   mcr.microsoft.com/mssql/server:2022-latest   \"/opt/mssql/bin/perm…\"   sqlserver   46 seconds ago   Up 45 seconds (healthy)",
+      "explanation": "Sirf is compose project ke containers, service naam ke saath.",
+      "lesson": "docker/docker-compose/docker-compose-multi-container",
+      "requires": [
+        "compose-up"
+      ],
+      "missing": {
+        "output": "NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS",
+        "explanation": "Compose stack chal nahi raha."
+      }
+    },
+    {
+      "id": "compose-logs",
+      "match": "docker compose logs( -f)? api",
+      "example": "docker compose logs api",
+      "output": "ems-api-1  | info: Microsoft.Hosting.Lifetime[14]\nems-api-1  |       Now listening on: http://[::]:8080\nems-api-1  | info: Microsoft.Hosting.Lifetime[0]\nems-api-1  |       Application started. Press Ctrl+C to shut down.",
+      "explanation": "Ek service ke logs, container naam prefix ke saath.",
+      "lesson": "docker/docker-compose/docker-compose-multi-container",
+      "requires": [
+        "compose-up"
+      ],
+      "missing": {
+        "output": "",
+        "explanation": "Stack nahi chal raha, isliye koi logs nahi."
+      }
+    },
+    {
+      "id": "compose-down",
+      "match": "docker compose down( -v)?",
+      "example": "docker compose down",
+      "output": "[+] Running 3/3\n ✔ Container ems-api-1          Removed\n ✔ Container ems-sqlserver-1    Removed\n ✔ Network ems_default          Removed",
+      "explanation": "Containers aur network hatate hain; volume (DB data) bachta hai. `-v` dene pe volume bhi delete — data gaya!",
+      "lesson": "docker/docker-compose/docker-compose-multi-container",
+      "requires": [
+        "compose-up"
+      ],
+      "clears": [
+        "compose-up"
+      ],
+      "missing": {
+        "output": "",
+        "explanation": "Kuch chal hi nahi raha tha."
+      }
+    },
+    {
+      "id": "docker-tag",
+      "match": "docker tag ems-api:1\\.0 emsacr\\.azurecr\\.io/ems-api:1\\.0",
+      "example": "docker tag ems-api:1.0 emsacr.azurecr.io/ems-api:1.0",
+      "output": "",
+      "explanation": "Same image ka doosra naam — registry address ke saath. Koi copy nahi banti (same IMAGE ID).",
+      "lesson": "docker/docker-setup/docker-hub-and-registries",
+      "requires": [
+        "image-built"
+      ],
+      "sets": [
+        "tagged"
+      ],
+      "missing": {
+        "output": "Error response from daemon: No such image: ems-api:1.0",
+        "explanation": "Pehle image build karo."
+      }
+    },
+    {
+      "id": "docker-push",
+      "match": "docker push emsacr\\.azurecr\\.io/ems-api:1\\.0",
+      "example": "docker push emsacr.azurecr.io/ems-api:1.0",
+      "output": "The push refers to repository [emsacr.azurecr.io/ems-api]\n5f70bf18a086: Pushed\nc1a8e3d6f9b2: Pushed\n7d2e4b1a9c3f: Pushed\na483da8ab3e9: Pushed\n1.0: digest: sha256:4e1c7b9a2d6f3e8c0b5a1d7f9e2c4b6a8d0f3e5c7a9b1d3f5e7c9a2b4d6f8e0a size: 1784",
+      "explanation": "Layers ACR pe upload. Digest (`sha256:…`) image ki immutable pehchaan hai — deployments mein tag ke bajaye digest use karna safer hai.",
+      "lesson": "docker/docker-setup/docker-hub-and-registries",
+      "requires": [
+        "tagged",
+        "acr-login"
+      ]
+    },
+    {
+      "id": "docker-push-unauth",
+      "match": "docker push emsacr\\.azurecr\\.io/ems-api:1\\.0",
+      "example": "docker push emsacr.azurecr.io/ems-api:1.0",
+      "output": "The push refers to repository [emsacr.azurecr.io/ems-api]\nunauthorized: authentication required, visit https://aka.ms/acr/authorization for more information.",
+      "explanation": "Registry login nahi hai. `az acr login --name emsacr` (Entra ID token se) — admin user/password mat use karo.",
+      "lesson": "docker/docker-setup/docker-hub-and-registries",
+      "requires": [
+        "tagged"
+      ],
+      "missing": {
+        "output": "The push refers to repository [emsacr.azurecr.io/ems-api]\nAn image does not exist locally with the tag: emsacr.azurecr.io/ems-api",
+        "explanation": "Pehle `docker tag` se registry wala naam do."
+      }
+    },
+    {
+      "id": "acr-login",
+      "match": "az acr login (--name|-n) emsacr",
+      "example": "az acr login --name emsacr",
+      "output": "Login Succeeded",
+      "explanation": "Azure CLI ne aapke Entra ID login se ACR ka short-lived token lekar Docker mein daala. (Asli mein pehle `az login` chahiye.)",
+      "lesson": "docker/docker-setup/docker-hub-and-registries",
+      "sets": [
+        "acr-login"
+      ]
+    }
+  ],
+  "challenges": [
+    {
+      "id": "build-and-run",
+      "title": "Build aur run",
+      "goal": "EMS API ki image banao aur container chala ke health check karo.",
+      "steps": [
+        {
+          "task": "Image build karo",
+          "expect": "docker-build",
+          "hint": "docker build -f src/Ems.Api/Dockerfile -t ems-api:1.0 ."
+        },
+        {
+          "task": "Image list dekho",
+          "expect": "docker-images-built",
+          "hint": "docker images"
+        },
+        {
+          "task": "Container chalao (5000 → 8080)",
+          "expect": "docker-run",
+          "hint": "docker run -d --name ems-api -p 5000:8080 ems-api:1.0"
+        },
+        {
+          "task": "Running containers dekho",
+          "expect": "docker-ps-running",
+          "hint": "docker ps"
+        },
+        {
+          "task": "Health endpoint call karo",
+          "expect": "docker-curl",
+          "hint": "curl http://localhost:5000/health/live"
+        },
+        {
+          "task": "Container logs padho",
+          "expect": "docker-logs",
+          "hint": "docker logs ems-api"
+        }
+      ]
+    },
+    {
+      "id": "debug-and-cleanup",
+      "title": "Debug aur cleanup",
+      "goal": "Container ke andar jhaanko, phir use rok ke hatao.",
+      "steps": [
+        {
+          "task": "Container kis user se chal raha hai?",
+          "expect": "docker-exec-whoami",
+          "hint": "docker exec ems-api whoami"
+        },
+        {
+          "task": "Delete try karo (chalte hue)",
+          "expect": "docker-rm-running",
+          "hint": "docker rm ems-api"
+        },
+        {
+          "task": "Container roko",
+          "expect": "docker-stop",
+          "hint": "docker stop ems-api"
+        },
+        {
+          "task": "Ruka container dekho",
+          "expect": "docker-ps-a-stopped",
+          "hint": "docker ps -a"
+        },
+        {
+          "task": "Ab delete karo",
+          "expect": "docker-rm",
+          "hint": "docker rm ems-api"
+        }
+      ]
+    },
+    {
+      "id": "compose-stack",
+      "title": "Compose stack",
+      "goal": "API + SQL Server ek command se chalao aur band karo.",
+      "steps": [
+        {
+          "task": "Stack start karo",
+          "expect": "compose-up",
+          "hint": "docker compose up -d"
+        },
+        {
+          "task": "Services ka status",
+          "expect": "compose-ps",
+          "hint": "docker compose ps"
+        },
+        {
+          "task": "API check karo",
+          "expect": "docker-curl-compose",
+          "hint": "curl http://localhost:5000/health/live"
+        },
+        {
+          "task": "Stack band karo (data bachao)",
+          "expect": "compose-down",
+          "hint": "docker compose down"
+        }
+      ]
+    },
+    {
+      "id": "push-to-acr",
+      "title": "ACR pe push",
+      "goal": "Image ko Azure Container Registry pe bhejo.",
+      "steps": [
+        {
+          "task": "Registry naam se tag karo",
+          "expect": "docker-tag",
+          "hint": "docker tag ems-api:1.0 emsacr.azurecr.io/ems-api:1.0"
+        },
+        {
+          "task": "Push try karo",
+          "expect": "docker-push-unauth",
+          "hint": "docker push emsacr.azurecr.io/ems-api:1.0"
+        },
+        {
+          "task": "ACR login karo",
+          "expect": "acr-login",
+          "hint": "az acr login --name emsacr"
+        },
+        {
+          "task": "Dobara push karo",
+          "expect": "docker-push",
+          "hint": "docker push emsacr.azurecr.io/ems-api:1.0"
+        }
+      ]
+    }
+  ]
+}

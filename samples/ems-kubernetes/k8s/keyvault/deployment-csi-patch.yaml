@@ -1,0 +1,26 @@
+# Kustomize strategic-merge patch: secret ko env var ke bajaye CSI volume (files) se do.
+# .NET: builder.Configuration.AddKeyPerFile("/mnt/secrets", optional: false)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ems-api
+  namespace: ems-stg
+spec:
+  template:
+    spec:
+      containers:
+        - name: api
+          env:
+            - name: ConnectionStrings__EmsDb
+              $patch: delete
+          volumeMounts:
+            - name: kv-secrets
+              mountPath: /mnt/secrets
+              readOnly: true
+      volumes:
+        - name: kv-secrets
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: ems-api-kv

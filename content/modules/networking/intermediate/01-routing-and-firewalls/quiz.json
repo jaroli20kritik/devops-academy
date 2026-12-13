@@ -1,0 +1,101 @@
+{
+  "questions": [
+    {
+      "id": "net-route-default",
+      "difficulty": "beginner",
+      "question": "Routing table mein `default via 10.0.1.1` ka matlab?",
+      "options": [
+        "Sirf 10.0.1.1 tak traffic",
+        "Jis destination ka specific route nahi, wo 10.0.1.1 (gateway) ko bhejo",
+        "DNS server 10.0.1.1",
+        "Firewall 10.0.1.1"
+      ],
+      "correctIndex": 1,
+      "explanation": "Default route = 0.0.0.0/0 → gateway."
+    },
+    {
+      "id": "net-fw-drop",
+      "difficulty": "beginner",
+      "question": "Firewall packet 'drop' kare to client ko kya dikhta hai?",
+      "options": ["Connection refused turant", "Timeout (koi jawab nahi)", "HTTP 403", "DNS error"],
+      "correctIndex": 1,
+      "explanation": "Reject turant refused deta hai; drop chupchaap — client wait karta rehta hai."
+    },
+    {
+      "id": "net-nat-purpose",
+      "difficulty": "beginner",
+      "question": "Private VMs internet tak kaise jaati hain?",
+      "options": ["Har VM ko public IP chahiye hi", "NAT (SNAT) — router/NAT Gateway apna public IP source bana deta hai", "DNS se", "VPN zaroori"],
+      "correctIndex": 1,
+      "explanation": "Private IPs internet pe route nahi hote; SNAT reply ka raasta banata hai."
+    },
+    {
+      "id": "net-route-forward",
+      "difficulty": "intermediate",
+      "question": "Linux machine ko router banane ke liye kya on karna padta hai?",
+      "options": ["ufw", "net.ipv4.ip_forward=1", "dnsmasq", "ssh"],
+      "correctIndex": 1,
+      "explanation": "Default mein Linux doosron ke packets forward nahi karta."
+    },
+    {
+      "id": "net-fw-ping",
+      "difficulty": "intermediate",
+      "question": "DB server ping ho raha hai lekin 1433 pe timeout. Sabse likely?",
+      "options": [
+        "Network down",
+        "Firewall/NSG ICMP allow karta hai lekin TCP 1433 drop",
+        "DNS galat",
+        "SQL ka password galat"
+      ],
+      "correctIndex": 1,
+      "explanation": "ICMP aur TCP ports ke rules alag hote hain."
+    },
+    {
+      "id": "net-nsg-default",
+      "difficulty": "intermediate",
+      "question": "Azure NSG ke default inbound rules mein VNet ke andar ka traffic?",
+      "options": ["By default blocked", "AllowVnetInBound se allowed — isolation ke liye explicit deny chahiye", "Sirf ICMP allowed", "Sirf 443 allowed"],
+      "correctIndex": 1,
+      "explanation": "Default rules VNet traffic allow karte hain; subnet isolation custom rules se."
+    },
+    {
+      "id": "net-nat-whitelist",
+      "difficulty": "advanced",
+      "question": "Partner API ne kaha aapka IP whitelisted nahi; aapne VM ka private IP diya tha. Kya dena chahiye?",
+      "options": [
+        "VM ka private IP hi sahi hai",
+        "Outbound traffic jis public IP se jaata hai (jaise NAT Gateway ka public IP) wo",
+        "DNS server ka IP",
+        "Load balancer ka private IP"
+      ],
+      "correctIndex": 1,
+      "explanation": "SNAT ke baad partner ko NAT ka public IP dikhta hai."
+    },
+    {
+      "id": "net-snat-exhaustion",
+      "difficulty": "advanced",
+      "question": "High load pe outbound HTTP calls intermittent fail. Code har call pe naya HttpClient banata hai. Likely cause aur fix?",
+      "options": [
+        "DNS TTL; TTL badhao",
+        "SNAT/ephemeral port exhaustion; HttpClientFactory se connection reuse + NAT Gateway",
+        "Firewall drop; NSG hatao",
+        "TLS expire"
+      ],
+      "correctIndex": 1,
+      "explanation": "Naye connections har baar ports khaate hain; pooling se reuse hota hai."
+    },
+    {
+      "id": "net-docker-ufw",
+      "difficulty": "advanced",
+      "question": "ufw ne port 8080 deny kiya lekin `docker run -p 8080:80` wala container bahar se reachable hai. Kyun?",
+      "options": [
+        "ufw bug",
+        "Docker apne iptables/nftables NAT/forward rules daalta hai jo ufw ke INPUT rules ko bypass karte hain",
+        "Container ka firewall off",
+        "DNS"
+      ],
+      "correctIndex": 1,
+      "explanation": "Published ports DNAT + FORWARD path se jaate hain; DOCKER-USER chain ya 127.0.0.1 bind se control karo."
+    }
+  ]
+}

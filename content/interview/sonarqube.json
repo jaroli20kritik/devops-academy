@@ -1,0 +1,68 @@
+{
+  "module": "sonarqube",
+  "questions": [
+    {
+      "id": "sonarqube-1",
+      "level": "basic",
+      "question": "Bug, vulnerability aur code smell mein farak?",
+      "answer": "Bug: galat behaviour ho sakta hai. Vulnerability: security weakness jo exploit ho sakti hai. Code smell: maintainability problem — code chalega lekin badalna mushkil. (Naye SonarQube versions issues ko software qualities — security, reliability, maintainability — se bhi dikhate hain.)",
+      "lesson": "sonarqube/reading-results/issues-rules-and-software-qualities"
+    },
+    {
+      "id": "sonarqube-2",
+      "level": "basic",
+      "question": "Quality gate kya hai?",
+      "answer": "Conditions ka set (jaise naye code pe 0 new bugs, coverage ≥ 80%, duplication < 3%) jo pass/fail deta hai. CI mein fail = PR merge nahi.",
+      "lesson": "sonarqube/quality-gates-and-profiles/quality-gates-and-clean-as-you-code"
+    },
+    {
+      "id": "sonarqube-3",
+      "level": "basic",
+      "question": "Security hotspot aur vulnerability mein farak?",
+      "answer": "Vulnerability = confirmed issue, fix karo. Hotspot = security-sensitive code jise insaan ko review karke 'safe' ya 'fix needed' tay karna hai.",
+      "lesson": "sonarqube/security-and-ide/security-hotspots-and-vulnerabilities"
+    },
+    {
+      "id": "sonarqube-4",
+      "level": "intermediate",
+      "question": ".NET project mein coverage SonarQube mein kaise aata hai?",
+      "answer": "Tests coverlet/`--collect \"XPlat Code Coverage\"` se OpenCover format report banate hain; scanner begin step mein `sonar.cs.opencover.reportsPaths` diya jaata hai. Order: begin → build → test (coverage) → end.",
+      "lesson": "sonarqube/coverage-and-ci/code-coverage-for-dotnet"
+    },
+    {
+      "id": "sonarqube-5",
+      "level": "intermediate",
+      "question": "Legacy code pe hazaron issues hain — team ko kaise motivate karoge?",
+      "answer": "Clean as You Code: gate sirf new code pe. Purane code ko jab chhuo tab sudharo. Critical security issues ki alag list, technical debt ka thoda budget har sprint. Poora backlog ek saath fix karne ki koshish mat karo.",
+      "lesson": "sonarqube/operations-and-strategy/legacy-code-and-technical-debt-strategy"
+    },
+    {
+      "id": "sonarqube-6",
+      "level": "intermediate",
+      "question": "Quality profile kya hai aur kab customize karte ho?",
+      "answer": "Language ke liye active rules ka set. Default 'Sonar way' se start karo; org conventions ke liye copy banake rules jodo/hatao — har rule ka reason document karo, sirf noise kam karne ke liye mat hatao.",
+      "lesson": "sonarqube/quality-gates-and-profiles/quality-profiles-and-rules-customization"
+    },
+    {
+      "id": "sonarqube-7",
+      "level": "scenario",
+      "question": "Quality gate coverage pe fail ho raha hai, lekin tests chal rahe hain. Kya check karoge?",
+      "answer": "Coverage report path scanner ko mila ya nahi (logs mein 'Coverage report not found'), report format OpenCover, test step begin/end ke beech chala, aur exclusions sahi. Aksar path ya glob galat hota hai.",
+      "lesson": "sonarqube/coverage-and-ci/sonarqube-in-github-actions"
+    },
+    {
+      "id": "sonarqube-8",
+      "level": "scenario",
+      "question": "Developer kehta hai Sonar ka issue false positive hai. Kaise handle karoge?",
+      "answer": "Rule ki description padh ke dono milke verify karo. Sach mein false positive to 'Accept'/'False positive' mark karo comment ke saath; baar-baar ho to rule/profile discuss karo. Issue chhupane ke liye code mein random suppress mat karo.",
+      "lesson": "sonarqube/reading-results/issues-rules-and-software-qualities"
+    },
+    {
+      "id": "sonarqube-9",
+      "level": "scenario",
+      "question": "Developers ko PR tak wait kiye bina issues kaise dikhayein?",
+      "answer": "SonarQube for IDE (pehle SonarLint) Visual Studio mein, connected mode ke saath taaki server ke rules/profile hi local pe lagein. Issues likhte waqt hi dikh jaate hain.",
+      "lesson": "sonarqube/security-and-ide/sonarqube-for-ide-connected-mode"
+    }
+  ]
+}

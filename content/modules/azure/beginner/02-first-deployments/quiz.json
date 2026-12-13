@@ -1,0 +1,96 @@
+{
+  "questions": [
+    {
+      "id": "az-b2-q1",
+      "difficulty": "beginner",
+      "question": "App Service plan kya define karta hai?",
+      "options": ["App ka code", "Compute, pricing tier aur OS", "Database", "DNS zone"],
+      "correctIndex": 1,
+      "explanation": "Plan compute + tier (F1 / B1 / Standard / Premium) + OS; web apps us pe chalti hain."
+    },
+    {
+      "id": "az-b2-q2",
+      "difficulty": "beginner",
+      "question": "ASP.NET Core ke `ConnectionStrings:Default` ko App Service app setting se override karne ka naam?",
+      "options": ["ConnectionStrings.Default", "ConnectionStrings__Default", "ConnectionStrings:Default only", "CS_DEFAULT"],
+      "correctIndex": 1,
+      "explanation": "Environment variables mein `__` nested keys (`:`) ke liye."
+    },
+    {
+      "id": "az-b2-q3",
+      "difficulty": "beginner",
+      "question": "Azure SQL serverless tier ka main fayda?",
+      "options": ["Free forever unlimited", "Auto-scale aur idle pe auto-pause", "DB2 support", "No backups"],
+      "correctIndex": 1,
+      "explanation": "Pause ke dauraan compute charge nahi; pehli query pe resume."
+    },
+    {
+      "id": "az-b2-q4",
+      "difficulty": "intermediate",
+      "question": "Site pe 'HTTP Error 500.30 - ASP.NET Core app failed to start'. Pehla step?",
+      "options": ["Plan delete", "az webapp log tail / Log stream se startup exception dekho", "DNS badlo", "Tier F1 karo"],
+      "correctIndex": 1,
+      "explanation": "500.30 startup failure hai — missing config, galat runtime, etc."
+    },
+    {
+      "id": "az-b2-q5",
+      "difficulty": "intermediate",
+      "question": "Managed identity se Azure SQL login 'Login failed for <token-identified principal>'. Fix?",
+      "options": [
+        "Password reset",
+        "DB mein CREATE USER [identity] FROM EXTERNAL PROVIDER aur roles",
+        "Firewall band",
+        "Tier upgrade"
+      ],
+      "correctIndex": 1,
+      "explanation": "Token valid hai lekin DB mein us identity ka user / permission nahi."
+    },
+    {
+      "id": "az-b2-q6",
+      "difficulty": "intermediate",
+      "question": "Course ke recorded bicep build mein App Service ka `alwaysOn` value ARM mein kya bana?",
+      "options": ["true", "false", "Ek ARM expression: not(equals(parameters('skuName'), 'F1'))", "Missing"],
+      "correctIndex": 2,
+      "explanation": "Bicep ka `skuName != 'F1'` deploy-time expression ban jaata hai."
+    },
+    {
+      "id": "az-b2-q7",
+      "difficulty": "advanced",
+      "question": "Azure SQL 'Allow Azure services' (0.0.0.0) firewall rule production mein kyun avoid karte hain?",
+      "options": [
+        "Ye kaam nahi karta",
+        "Saare Azure customers ke Azure-hosted sources ke liye network-level access khulta hai; private endpoint behtar",
+        "Isse DB delete ho jaata hai",
+        "Cost badhta hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Auth phir bhi lagta hai, lekin network surface broad hai."
+    },
+    {
+      "id": "az-b2-q8",
+      "difficulty": "advanced",
+      "question": "EMS ke 3 instances startup pe `Database.Migrate()` chalate hain. Problem aur fix?",
+      "options": [
+        "Koi problem nahi",
+        "Race conditions / partial migrations; pipeline mein ek baar migration bundle chalao",
+        "Sirf ek instance rakho hamesha",
+        "Migrations band karo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Migrations deploy step mein, backward-compatible (expand / contract)."
+    },
+    {
+      "id": "az-b2-q9",
+      "difficulty": "advanced",
+      "question": "EMS ka DB2 database Azure pe le jaana ho to PaaS option?",
+      "options": [
+        "Azure SQL Database mein DB2 mode",
+        "Azure pe DB2 ka PaaS nahi; on-prem rakho (hybrid) ya Azure VM pe IBM DB2 (IaaS) / data migration",
+        "Cosmos DB",
+        "Azure Container Registry"
+      ],
+      "correctIndex": 1,
+      "explanation": "DB2 IBM product hai; Azure pe VM pe chal sakta hai, managed PaaS nahi."
+    }
+  ]
+}

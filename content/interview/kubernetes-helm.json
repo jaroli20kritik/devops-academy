@@ -1,0 +1,68 @@
+{
+  "module": "kubernetes-helm",
+  "questions": [
+    {
+      "id": "kubernetes-helm-1",
+      "level": "basic",
+      "question": "Pod, Deployment aur Service ka rishta?",
+      "answer": "Pod containers chalata hai (temporary, IP badalta hai). Deployment pods ki replicas aur updates sambhalta hai. Service labels se pods select karke stable naam/IP aur load balancing deta hai.",
+      "lesson": "kubernetes-helm/core-workloads/services-and-dns"
+    },
+    {
+      "id": "kubernetes-helm-2",
+      "level": "basic",
+      "question": "Liveness aur readiness probe mein farak?",
+      "answer": "Liveness fail → container restart (app atak gayi). Readiness fail → pod Service se hat jaata hai, restart nahi (abhi traffic ke liye ready nahi, jaise DB connect ho raha). Liveness mein dependencies mat daalo.",
+      "lesson": "kubernetes-helm/configuration-and-health/probes-resources-and-autoscaling"
+    },
+    {
+      "id": "kubernetes-helm-3",
+      "level": "basic",
+      "question": "ConfigMap aur Secret mein farak?",
+      "answer": "Dono config dete hain; Secret sensitive data ke liye, lekin by default sirf base64 (encrypted nahi). Asli protection: etcd encryption, RBAC, aur Key Vault CSI/External Secrets.",
+      "lesson": "kubernetes-helm/configuration-and-health/configmaps-and-secrets"
+    },
+    {
+      "id": "kubernetes-helm-4",
+      "level": "intermediate",
+      "question": "Resource requests aur limits kaise set karte ho?",
+      "answer": "Requests scheduling ke liye guaranteed hissa, limits upper cap. Memory limit cross = OOMKilled; CPU limit = throttling. Metrics se actual usage dekh ke requests set karo; .NET mein container memory limit GC respect karta hai.",
+      "lesson": "kubernetes-helm/configuration-and-health/probes-resources-and-autoscaling"
+    },
+    {
+      "id": "kubernetes-helm-5",
+      "level": "intermediate",
+      "question": "Helm aur Kustomize mein kab kya?",
+      "answer": "Helm: packaging, templating, versioned releases, rollback, third-party charts. Kustomize: plain YAML + overlays, templating nahi. Apne app ke liye dono chal sakte hain; external software (ingress, prometheus) ke liye Helm charts aam hain.",
+      "lesson": "kubernetes-helm/helm/helm-fundamentals"
+    },
+    {
+      "id": "kubernetes-helm-6",
+      "level": "intermediate",
+      "question": "AKS pod ko Azure SQL/Key Vault access bina secrets ke kaise doge?",
+      "answer": "Workload Identity: Kubernetes ServiceAccount ko Entra managed identity se federate karo; pod ko token milta hai, Azure SDK (DefaultAzureCredential) use karta hai. Koi password cluster mein nahi.",
+      "lesson": "kubernetes-helm/production-aks/aks-cluster-and-workload-identity"
+    },
+    {
+      "id": "kubernetes-helm-7",
+      "level": "scenario",
+      "question": "Pods CrashLoopBackOff mein hain. Steps?",
+      "answer": "`kubectl describe pod` (events, exit code, OOMKilled), `kubectl logs <pod> --previous` (crash se pehle ka log), config/secret mounts check, probes bahut aggressive to nahi. Recent change hai to rollback pehle (`kubectl rollout undo`), diagnosis baad mein.",
+      "lesson": "kubernetes-helm/production-aks/statefulsets-upgrades-and-troubleshooting"
+    },
+    {
+      "id": "kubernetes-helm-8",
+      "level": "scenario",
+      "question": "Deployment update ke baad naye pods ImagePullBackOff mein. Kya check karoge?",
+      "answer": "Image naam/tag registry mein exist karta hai? AKS ko ACR se pull permission (AcrPull, `az aks check-acr`)? Private registry ke liye imagePullSecret? Rolling update purane pods chala raha hai, to users safe — fix ya rollback.",
+      "lesson": "kubernetes-helm/production-aks/statefulsets-upgrades-and-troubleshooting"
+    },
+    {
+      "id": "kubernetes-helm-9",
+      "level": "scenario",
+      "question": "Node maintenance (drain) pe app down ho gayi. Kaise rokoge?",
+      "answer": "Replicas ≥ 2, alag nodes/zones mein (topology spread), PodDisruptionBudget (minAvailable 1), readiness probes, aur graceful shutdown (preStop + terminationGracePeriod). Upgrade se pehle staging mein drain test.",
+      "lesson": "kubernetes-helm/configuration-and-health/ems-on-kubernetes-manifests"
+    }
+  ]
+}

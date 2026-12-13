@@ -1,0 +1,51 @@
+# Tag push (v1.4.0) → GitHub Release with notes + API zip.
+# Status: actionlint se validate kiya (11 Dec 2026). GitHub pe NAHI chalaya gaya.
+name: release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write          # release create karne ke liye
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0       # pura history: release notes ke liye pichla tag chahiye
+
+      - uses: ./.github/actions/setup-ems
+
+      - name: Test before release
+        run: dotnet test tests/Ems.UnitTests -c Release
+
+      - name: Publish + zip
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          dotnet publish src/Ems.Api/Ems.Api.csproj -c Release -o "out/ems-api-$TAG"
+          (cd out && zip -qr "ems-api-$TAG.zip" "ems-api-$TAG")
+
+      - name: Checksum
+        env:
+          TAG: ${{ github.ref_name }}
+        run: (cd out && sha256sum "ems-api-$TAG.zip" > "ems-api-$TAG.zip.sha256")
+
+      # Immutable releases on hon to publish ke baad assets nahi jud sakte —
+      # isliye pehle draft + assets, phir publish.
+      - name: Create GitHub Release (draft → publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" "out/ems-api-$TAG.zip" "out/ems-api-$TAG.zip.sha256" \
+            --draft \
+            --title "EMS $TAG" \
+            --generate-notes \
+            --verify-tag
+          gh release edit "$TAG" --draft=false

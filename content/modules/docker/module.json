@@ -1,0 +1,11 @@
+{
+  "slug": "docker",
+  "title": "Docker",
+  "level": 2,
+  "order": 1,
+  "summary": "Images, containers, Dockerfile, volumes, networks, Compose, ASP.NET Core containerization",
+  "prerequisites": [
+    "linux",
+    "networking"
+  ]
+}

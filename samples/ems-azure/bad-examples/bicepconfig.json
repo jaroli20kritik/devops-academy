@@ -1,0 +1,13 @@
+{
+  "analyzers": {
+    "core": {
+      "enabled": true,
+      "rules": {
+        "use-recent-api-versions": { "level": "warning", "maxAgeInDays": 730 },
+        "outputs-should-not-contain-secrets": { "level": "error" },
+        "no-hardcoded-location": { "level": "error" },
+        "use-secure-value-for-secure-inputs": { "level": "error" }
+      }
+    }
+  }
+}

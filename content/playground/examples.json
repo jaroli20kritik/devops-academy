@@ -1,0 +1,468 @@
+{
+  "examples": [
+    {
+      "id": "minimal-api-health",
+      "title": "Minimal API + health checks",
+      "module": "visual-studio",
+      "language": "csharp",
+      "fileName": "Program.cs",
+      "summary": "EMS API ka chhota Program.cs: EF Core DbContext, ek GET endpoint, aur Kubernetes ke liye alag liveness/readiness endpoints.",
+      "code": "using Microsoft.EntityFrameworkCore;\nusing Microsoft.AspNetCore.Diagnostics.HealthChecks;\n\nvar builder = WebApplication.CreateBuilder(args);\n\nbuilder.Services.AddDbContext<EmsDbContext>(options =>\n    options.UseSqlServer(builder.Configuration.GetConnectionString(\"EmsDb\")));\n\nbuilder.Services.AddHealthChecks()\n    .AddDbContextCheck<EmsDbContext>(\"database\", tags: [\"ready\"]);\n\nvar app = builder.Build();\n\napp.MapGet(\"/api/employees/{id:int}\", async (int id, EmsDbContext db, CancellationToken ct) =>\n    await db.Employees.FindAsync([id], ct) is { } employee\n        ? Results.Ok(employee)\n        : Results.NotFound());\n\n// Liveness: sirf process zinda hai? (koi dependency check nahi)\napp.MapHealthChecks(\"/health/live\", new HealthCheckOptions { Predicate = _ => false });\n// Readiness: database bhi pahunch mein hai?\napp.MapHealthChecks(\"/health/ready\", new HealthCheckOptions { Predicate = c => c.Tags.Contains(\"ready\") });\n\napp.Run();",
+      "explanations": [
+        {
+          "lines": "4",
+          "text": "`WebApplication.CreateBuilder` configuration (appsettings, env vars), logging aur DI container taiyar karta hai."
+        },
+        {
+          "lines": "6-7",
+          "text": "EF Core DbContext register; connection string `ConnectionStrings:EmsDb` se — container/Kubernetes mein env var `ConnectionStrings__EmsDb` se override hota hai."
+        },
+        {
+          "lines": "9-10",
+          "text": "Health checks; database check ko `ready` tag diya (package: Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore). `EmsDbContext` project mein alag file mein defined maana hai."
+        },
+        {
+          "lines": "14-17",
+          "text": "GET endpoint: `{id:int}` route constraint, `CancellationToken` client ke disconnect pe query rokta hai; mila to 200, nahi to 404."
+        },
+        {
+          "lines": "19-20",
+          "text": "Liveness: `Predicate = _ => false` matlab koi check nahi chalta — sirf process jawab de raha hai. DB slow ho to bhi pod restart nahi hoga."
+        },
+        {
+          "lines": "21-22",
+          "text": "Readiness: sirf `ready` tag wale checks (database). Fail hone pe Kubernetes pod ko traffic dena band karta hai, restart nahi karta."
+        }
+      ],
+      "checkedWith": "Not compiled — is workspace mein .NET SDK nahi tha. Visual Studio mein build karke verify karo.",
+      "exercises": [
+        {
+          "task": "Ek `/api/employees` endpoint jodo jo saare employees naam ke order mein lautaye.",
+          "hint": "`db.Employees.OrderBy(...).ToListAsync(ct)` aur `Results.Ok(...)`.",
+          "solution": "app.MapGet(\"/api/employees\", async (EmsDbContext db, CancellationToken ct) =>\n    Results.Ok(await db.Employees.OrderBy(e => e.FullName).ToListAsync(ct)));"
+        },
+        {
+          "task": "Readiness mein database ke saath ek external dependency check (jaise Key Vault) bhi `ready` tag ke saath jodne ka tareeka socho.",
+          "hint": "`AddCheck<T>(name, tags: [\"ready\"])` ya community HealthChecks packages.",
+          "solution": "builder.Services.AddHealthChecks()\n    .AddDbContextCheck<EmsDbContext>(\"database\", tags: [\"ready\"])\n    .AddCheck<KeyVaultHealthCheck>(\"keyvault\", tags: [\"ready\"]);\n// KeyVaultHealthCheck : IHealthCheck — apni class"
+        }
+      ],
+      "lesson": "visual-studio/data-and-apis/create-web-api"
+    },
+    {
+      "id": "xunit-salary",
+      "title": "xUnit: salary calculation test",
+      "module": "visual-studio",
+      "language": "csharp",
+      "fileName": "SalaryCalculatorTests.cs",
+      "summary": "EMS ka business rule (PF 12% of basic) aur uske unit tests — Fact aur Theory dono.",
+      "code": "using Xunit;\n\npublic class SalaryCalculatorTests\n{\n    private readonly SalaryCalculator _sut = new();\n\n    [Fact]\n    public void NetSalary_DeductsPfAtTwelvePercentOfBasic()\n    {\n        var net = _sut.NetSalary(basic: 50_000m, allowances: 10_000m);\n\n        Assert.Equal(54_000m, net); // 60,000 - 12% of 50,000\n    }\n\n    [Theory]\n    [InlineData(-1)]\n    [InlineData(0)]\n    public void NetSalary_RejectsNonPositiveBasic(int basic)\n    {\n        Assert.Throws<ArgumentOutOfRangeException>(() => _sut.NetSalary(basic, 0m));\n    }\n}\n\npublic class SalaryCalculator\n{\n    private const decimal PfRate = 0.12m;\n\n    public decimal NetSalary(decimal basic, decimal allowances)\n    {\n        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(basic);\n        return basic + allowances - basic * PfRate;\n    }\n}",
+      "explanations": [
+        {
+          "lines": "5",
+          "text": "`_sut` = system under test. Har test ke liye xUnit nayi class instance banata hai, isliye shared state ka dar nahi."
+        },
+        {
+          "lines": "7-13",
+          "text": "`[Fact]` ek fixed case: 50,000 basic + 10,000 allowance − 6,000 PF = 54,000. `m` suffix = decimal (paise ke calculation ke liye double nahi)."
+        },
+        {
+          "lines": "15-21",
+          "text": "`[Theory]` + `[InlineData]` same test kai inputs pe. Galat basic pe exception expected."
+        },
+        {
+          "lines": "28-32",
+          "text": "`ThrowIfNegativeOrZero` (.NET 8+) guard clause — invalid input jaldi aur saaf fail."
+        }
+      ],
+      "checkedWith": "Not compiled — is workspace mein .NET SDK nahi tha. Visual Studio mein build karke verify karo.",
+      "exercises": [
+        {
+          "task": "Ek test likho jo check kare ki allowances 0 hon to net = basic − 12% PF.",
+          "hint": "Ek aur `[Fact]` with basic 30,000.",
+          "solution": "[Fact]\npublic void NetSalary_WithoutAllowances()\n{\n    Assert.Equal(26_400m, _sut.NetSalary(30_000m, 0m));\n}"
+        },
+        {
+          "task": "PF rate hard-coded hai. Use configuration (`Salary:PfRate`) se lene ke liye class kaise badloge?",
+          "hint": "Constructor mein rate lo (ya IOptions<SalaryOptions>).",
+          "solution": "public class SalaryCalculator(decimal pfRate)\n{\n    public decimal NetSalary(decimal basic, decimal allowances)\n    {\n        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(basic);\n        return basic + allowances - basic * pfRate;\n    }\n}"
+        }
+      ],
+      "lesson": "visual-studio/quality/unit-testing",
+      "output": {
+        "kind": "expected",
+        "text": "Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3",
+        "note": "Ye `dotnet test` ka expected summary hai — browser mein ya is workspace mein run nahi hua."
+      }
+    },
+    {
+      "id": "appsettings",
+      "title": "appsettings.json aur environment overrides",
+      "module": "visual-studio",
+      "language": "json",
+      "fileName": "appsettings.json",
+      "summary": "Base configuration file. Secrets yahan nahi — wo user-secrets, env vars ya Key Vault se aate hain.",
+      "code": "{\n  \"Logging\": {\n    \"LogLevel\": {\n      \"Default\": \"Information\",\n      \"Microsoft.AspNetCore\": \"Warning\"\n    }\n  },\n  \"ConnectionStrings\": {\n    \"EmsDb\": \"\"\n  },\n  \"Salary\": {\n    \"PfRate\": 0.12,\n    \"PayDay\": 28\n  },\n  \"AllowedHosts\": \"*\"\n}",
+      "explanations": [
+        {
+          "lines": "2-7",
+          "text": "Log levels: default Information, framework ka shor (Microsoft.AspNetCore) Warning tak."
+        },
+        {
+          "lines": "8-10",
+          "text": "Connection string jaan-boojh ke khaali — asli value env var `ConnectionStrings__EmsDb` (double underscore = `:`) ya Key Vault se."
+        },
+        {
+          "lines": "11-14",
+          "text": "App ki apni settings; code mein `builder.Configuration.GetSection(\"Salary\")` ya Options pattern se padho."
+        },
+        {
+          "lines": "15",
+          "text": "`AllowedHosts` host filtering; reverse proxy ke peeche aksar specific domain rakhte hain."
+        }
+      ],
+      "checkedWith": "JSON syntax Python json parser se check hua (academy workspace).",
+      "exercises": [
+        {
+          "task": "Production mein `Default` log level Warning karna hai bina is file ko badle. Kaise?",
+          "hint": "appsettings.Production.json ya env var.",
+          "solution": "Env var: Logging__LogLevel__Default=Warning\n(ya appsettings.Production.json mein sirf wahi key)"
+        }
+      ],
+      "lesson": "visual-studio/data-and-apis/connect-sql-server-and-db2"
+    },
+    {
+      "id": "dockerfile-multistage",
+      "title": "Multi-stage Dockerfile (.NET 10)",
+      "module": "docker",
+      "language": "dockerfile",
+      "fileName": "src/Ems.Api/Dockerfile",
+      "summary": "SDK stage mein build, chhote aspnet runtime stage mein sirf output — non-root user ke saath.",
+      "code": "# syntax=docker/dockerfile:1\nFROM mcr.microsoft.com/dotnet/sdk:10.0 AS build\nWORKDIR /src\nCOPY src/Ems.Api/Ems.Api.csproj src/Ems.Api/\nRUN dotnet restore src/Ems.Api/Ems.Api.csproj\nCOPY . .\nRUN dotnet publish src/Ems.Api/Ems.Api.csproj -c Release -o /app --no-restore\n\nFROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final\nWORKDIR /app\nCOPY --from=build /app .\nUSER $APP_UID\nEXPOSE 8080\nENTRYPOINT [\"dotnet\", \"Ems.Api.dll\"]",
+      "explanations": [
+        {
+          "lines": "2-3",
+          "text": "Build stage: poora .NET SDK (bada image), naam `build`."
+        },
+        {
+          "lines": "4-5",
+          "text": "Pehle sirf .csproj copy + restore. Code badalne pe ye layer cache se aati hai — build fast."
+        },
+        {
+          "lines": "6-7",
+          "text": "Baaki source copy aur publish; `--no-restore` kyunki restore ho chuka."
+        },
+        {
+          "lines": "9-11",
+          "text": "Final stage sirf ASP.NET runtime image; build stage se sirf `/app` output copy — SDK production image mein nahi jaata."
+        },
+        {
+          "lines": "12",
+          "text": "Official .NET images ka non-root user (`APP_UID`). Root container ek security risk hai."
+        },
+        {
+          "lines": "13-14",
+          "text": "Container 8080 pe sunta hai (.NET 8+ default); `ENTRYPOINT` app start karta hai."
+        }
+      ],
+      "checkedWith": "Not built — is workspace mein Docker daemon nahi tha. `docker build` apni machine pe chalao.",
+      "exercises": [
+        {
+          "task": "`.dockerignore` mein kya-kya daaloge taaki build context chhota rahe?",
+          "hint": "bin, obj, .git, secrets…",
+          "solution": "bin/\nobj/\n.git/\n.vs/\n**/appsettings.*.local.json\n*.user"
+        }
+      ],
+      "lesson": "docker/production-images/multi-stage-builds-and-image-optimization"
+    },
+    {
+      "id": "compose-api-sql",
+      "title": "docker-compose: API + SQL Server",
+      "module": "docker",
+      "language": "yaml",
+      "fileName": "docker-compose.yml",
+      "summary": "Local development stack: SQL Server healthcheck ke baad hi API start, data named volume mein.",
+      "code": "services:\n  sqlserver:\n    image: mcr.microsoft.com/mssql/server:2022-latest\n    environment:\n      ACCEPT_EULA: \"Y\"\n      MSSQL_SA_PASSWORD: ${SA_PASSWORD:?SA_PASSWORD set karo}\n    volumes:\n      - sql-data:/var/opt/mssql\n    healthcheck:\n      test: [\"CMD-SHELL\", \"/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \\\"$$MSSQL_SA_PASSWORD\\\" -C -Q 'SELECT 1' || exit 1\"]\n      interval: 10s\n      retries: 10\n\n  api:\n    build:\n      context: .\n      dockerfile: src/Ems.Api/Dockerfile\n    image: ems-api:1.0\n    ports:\n      - \"5000:8080\"\n    environment:\n      ASPNETCORE_ENVIRONMENT: Development\n      ConnectionStrings__EmsDb: \"Server=sqlserver;Database=Ems;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True\"\n    depends_on:\n      sqlserver:\n        condition: service_healthy\n\nvolumes:\n  sql-data:",
+      "explanations": [
+        {
+          "lines": "6",
+          "text": "`${SA_PASSWORD:?…}`: env var na ho to compose error de deta hai — password file mein hard-code nahi."
+        },
+        {
+          "lines": "7-8",
+          "text": "Named volume: container hatne pe bhi database data bacha rehta hai."
+        },
+        {
+          "lines": "9-12",
+          "text": "Healthcheck: sqlcmd se `SELECT 1`. `$$` compose mein literal `$` hai (container ke andar env var expand ho)."
+        },
+        {
+          "lines": "19-20",
+          "text": "Host 5000 → container 8080."
+        },
+        {
+          "lines": "23",
+          "text": "Connection string mein server ka naam `sqlserver` — compose network ka DNS service naam se resolve karta hai, `localhost` nahi."
+        },
+        {
+          "lines": "24-26",
+          "text": "`service_healthy`: sirf start nahi, SQL ready hone tak API ruki rehti hai."
+        }
+      ],
+      "checkedWith": "YAML syntax yamllint se check (sirf line-length warnings). `docker compose config/up` nahi chala — Docker daemon nahi tha.",
+      "exercises": [
+        {
+          "task": "SQL Server ko host pe port 1433 pe expose karo taaki SSMS se connect kar sako (sirf local dev ke liye).",
+          "hint": "sqlserver service mein `ports:`.",
+          "solution": "  sqlserver:\n    ports:\n      - \"1433:1433\""
+        }
+      ],
+      "lesson": "docker/docker-compose/docker-compose-multi-container"
+    },
+    {
+      "id": "actions-ci",
+      "title": "GitHub Actions: .NET CI",
+      "module": "github-actions",
+      "language": "yaml",
+      "fileName": ".github/workflows/ci.yml",
+      "summary": "PR aur main pe restore → build → test, minimum permissions aur SHA-pinned actions ke saath.",
+      "code": "name: ems-ci\n\non:\n  pull_request:\n    branches: [main]\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  build-test:\n    runs-on: ubuntu-latest\n    timeout-minutes: 15\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0\n        with:\n          dotnet-version: \"10.0.x\"\n      - run: dotnet restore\n      - run: dotnet build --no-restore -c Release\n      - run: dotnet test --no-build -c Release --logger trx --collect \"XPlat Code Coverage\"",
+      "explanations": [
+        {
+          "lines": "3-7",
+          "text": "Triggers: main pe PR aur main pe push."
+        },
+        {
+          "lines": "9-10",
+          "text": "`GITHUB_TOKEN` ko sirf read permission — least privilege."
+        },
+        {
+          "lines": "15",
+          "text": "`timeout-minutes`: atka hua job 6 ghante tak minutes na khaaye."
+        },
+        {
+          "lines": "17-19",
+          "text": "Actions full commit SHA pe pinned (tag mutable hota hai); `persist-credentials: false` token ko .git/config mein nahi chhodta."
+        },
+        {
+          "lines": "23-25",
+          "text": "Restore ek baar, phir `--no-restore`/`--no-build` se duplicate kaam nahi; test results (trx) aur coverage collect."
+        }
+      ],
+      "checkedWith": "actionlint 1.7.12 se check: exit 0 (academy workspace). GitHub pe run nahi hua.",
+      "exercises": [
+        {
+          "task": "NuGet packages cache karke workflow fast karo.",
+          "hint": "setup-dotnet ka `cache: true` (packages.lock.json chahiye) ya actions/cache.",
+          "solution": "      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0\n        with:\n          dotnet-version: \"10.0.x\"\n          cache: true\n          cache-dependency-path: \"**/packages.lock.json\""
+        }
+      ],
+      "lesson": "github-actions/dotnet-ci/build-and-test-dotnet"
+    },
+    {
+      "id": "k8s-deployment",
+      "title": "Kubernetes Deployment with probes",
+      "module": "kubernetes-helm",
+      "language": "yaml",
+      "fileName": "k8s/base/deployment.yaml",
+      "summary": "EMS API ka Deployment: 2 replicas, resource requests/limits, alag readiness/liveness probes aur secure container settings.",
+      "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: ems-api\n  namespace: ems-stg\n  labels:\n    app.kubernetes.io/name: ems-api\nspec:\n  replicas: 2\n  selector:\n    matchLabels:\n      app.kubernetes.io/name: ems-api\n  template:\n    metadata:\n      labels:\n        app.kubernetes.io/name: ems-api\n    spec:\n      containers:\n        - name: api\n          image: emsacr.azurecr.io/ems-api:1.4.0\n          ports:\n            - name: http\n              containerPort: 8080\n          resources:\n            requests:\n              cpu: 100m\n              memory: 256Mi\n            limits:\n              memory: 512Mi\n          readinessProbe:\n            httpGet:\n              path: /health/ready\n              port: http\n            periodSeconds: 10\n          livenessProbe:\n            httpGet:\n              path: /health/live\n              port: http\n            periodSeconds: 20\n          securityContext:\n            runAsNonRoot: true\n            allowPrivilegeEscalation: false\n            readOnlyRootFilesystem: true",
+      "explanations": [
+        {
+          "lines": "9-12",
+          "text": "2 replicas; `selector` ke labels template ke labels se match hone chahiye — warna apply fail."
+        },
+        {
+          "lines": "19-23",
+          "text": "Container `api`, named port `http` (8080) — probes aur Service isi naam se refer karte hain."
+        },
+        {
+          "lines": "24-29",
+          "text": "Requests scheduling ke liye; memory limit cross hone pe OOMKilled. CPU limit jaan-boojh ke nahi (throttling se bachne ke liye)."
+        },
+        {
+          "lines": "30-39",
+          "text": "Readiness `/health/ready` (DB bhi), liveness `/health/live` (sirf process) — Program.cs example jaisa."
+        },
+        {
+          "lines": "40-43",
+          "text": "Non-root, privilege escalation band, read-only filesystem (likhna ho to emptyDir volume, jaise /tmp)."
+        }
+      ],
+      "checkedWith": "kubernetes-validate 1.37.0: passed (schema). yamllint OK. Cluster pe apply nahi hua.",
+      "exercises": [
+        {
+          "task": "Rolling update mein kabhi bhi 2 se kam ready pods na hon — strategy likho.",
+          "hint": "`strategy.rollingUpdate.maxUnavailable: 0`.",
+          "solution": "  strategy:\n    type: RollingUpdate\n    rollingUpdate:\n      maxUnavailable: 0\n      maxSurge: 1"
+        }
+      ],
+      "lesson": "kubernetes-helm/configuration-and-health/ems-on-kubernetes-manifests"
+    },
+    {
+      "id": "prometheus-alert",
+      "title": "Prometheus alert rule: error rate",
+      "module": "prometheus-grafana",
+      "language": "yaml",
+      "fileName": "prometheus/rules/ems-alerts.yml",
+      "summary": "5 minute tak 5xx error rate 5% se zyada ho to critical alert — runbook link ke saath.",
+      "code": "groups:\n  - name: ems-api\n    rules:\n      - alert: EmsHighErrorRate\n        expr: |\n          sum(rate(http_server_request_duration_seconds_count{job=\"ems-api\", http_response_status_code=~\"5..\"}[5m]))\n            /\n          sum(rate(http_server_request_duration_seconds_count{job=\"ems-api\"}[5m])) > 0.05\n        for: 5m\n        labels:\n          severity: critical\n        annotations:\n          summary: \"EMS API 5xx error rate 5% se upar\"\n          runbook_url: \"https://wiki.example.com/runbooks/ems-high-error-rate\"",
+      "explanations": [
+        {
+          "lines": "4",
+          "text": "Alert ka naam — Alertmanager routing aur silences isi se."
+        },
+        {
+          "lines": "5-8",
+          "text": "PromQL: 5xx requests ka rate ÷ saari requests ka rate. Ratio user impact dikhata hai, raw count nahi."
+        },
+        {
+          "lines": "9",
+          "text": "`for: 5m`: condition 5 minute lagatar sach ho tab fire — chhote spikes pe raat ko page nahi."
+        },
+        {
+          "lines": "10-14",
+          "text": "Severity label routing ke liye; runbook link on-call ko seedha steps tak le jaata hai."
+        }
+      ],
+      "checkedWith": "promtool 2.45.3 `check rules`: SUCCESS, 1 rule (academy workspace).",
+      "exercises": [
+        {
+          "task": "p95 latency 1 second se upar 10 minute tak ho to warning alert likho.",
+          "hint": "histogram_quantile(0.95, …_bucket) aur `for: 10m`.",
+          "solution": "      - alert: EmsHighLatency\n        expr: histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_seconds_bucket{job=\"ems-api\"}[5m]))) > 1\n        for: 10m\n        labels:\n          severity: warning"
+        }
+      ],
+      "lesson": "prometheus-grafana/alerting/alerting-rules-and-alertmanager"
+    },
+    {
+      "id": "bicep-app-service",
+      "title": "Bicep: App Service with managed identity",
+      "module": "azure",
+      "language": "bicep",
+      "fileName": "infra/main.bicep",
+      "summary": "Environment ke hisaab se SKU, HTTPS-only, TLS 1.2, FTP band aur system-assigned managed identity.",
+      "code": "@description('Environment ka naam: dev, stg ya prod')\n@allowed(['dev', 'stg', 'prod'])\nparam environment string\n\nparam location string = resourceGroup().location\n\nvar suffix = uniqueString(resourceGroup().id)\n\nresource plan 'Microsoft.Web/serverfarms@2025-03-01' = {\n  name: 'asp-ems-${environment}'\n  location: location\n  sku: {\n    name: environment == 'prod' ? 'P1v3' : 'B1'\n  }\n  kind: 'linux'\n  properties: {\n    reserved: true\n  }\n}\n\nresource app 'Microsoft.Web/sites@2025-03-01' = {\n  name: 'app-ems-${environment}-${suffix}'\n  location: location\n  identity: {\n    type: 'SystemAssigned'\n  }\n  properties: {\n    serverFarmId: plan.id\n    httpsOnly: true\n    siteConfig: {\n      linuxFxVersion: 'DOTNETCORE|10.0'\n      minTlsVersion: '1.2'\n      ftpsState: 'Disabled'\n      appSettings: [\n        {\n          name: 'ASPNETCORE_ENVIRONMENT'\n          value: environment == 'prod' ? 'Production' : 'Staging'\n        }\n      ]\n    }\n  }\n}\n\noutput appUrl string = 'https://${app.properties.defaultHostName}'\noutput principalId string = app.identity.principalId",
+      "explanations": [
+        {
+          "lines": "1-3",
+          "text": "Parameter validation: sirf dev/stg/prod allowed — galat value deploy se pehle hi reject."
+        },
+        {
+          "lines": "7",
+          "text": "`uniqueString` se globally unique app naam (App Service naam poori duniya mein unique chahiye)."
+        },
+        {
+          "lines": "9-19",
+          "text": "Linux plan; prod pe P1v3, baaki pe B1 — cost control. `reserved: true` Linux ke liye zaroori."
+        },
+        {
+          "lines": "24-26",
+          "text": "System-assigned managed identity — app bina password ke Key Vault/SQL access karegi (role assignment alag)."
+        },
+        {
+          "lines": "28-33",
+          "text": "Security defaults: HTTPS only, minimum TLS 1.2, FTP band."
+        },
+        {
+          "lines": "44-45",
+          "text": "Outputs: URL aur identity ka principalId (aage RBAC role assignment ke liye)."
+        }
+      ],
+      "checkedWith": "Bicep 0.49.2 `bicep build`: 0 warnings (academy workspace). Azure pe deploy/what-if nahi hua.",
+      "exercises": [
+        {
+          "task": "Staging slot (sirf prod ke liye) jodne ka resource likho.",
+          "hint": "`Microsoft.Web/sites/slots` with `parent: app` aur condition `if (environment == 'prod')`.",
+          "solution": "resource staging 'Microsoft.Web/sites/slots@2025-03-01' = if (environment == 'prod') {\n  parent: app\n  name: 'staging'\n  location: location\n  properties: {\n    serverFarmId: plan.id\n  }\n}"
+        }
+      ],
+      "lesson": "azure/infrastructure-as-code/bicep-fundamentals"
+    },
+    {
+      "id": "terraform-rg",
+      "title": "Terraform: resource group",
+      "module": "advanced-devops",
+      "language": "hcl",
+      "fileName": "main.tf",
+      "summary": "Sabse chhota Terraform config: provider version constraint, validated variable, tags aur output.",
+      "code": "terraform {\n  required_providers {\n    azurerm = {\n      source  = \"hashicorp/azurerm\"\n      version = \"~> 5.16\"\n    }\n  }\n}\n\nprovider \"azurerm\" {\n  features {}\n}\n\nvariable \"environment\" {\n  type = string\n  validation {\n    condition     = contains([\"dev\", \"stg\", \"prod\"], var.environment)\n    error_message = \"environment dev, stg ya prod hona chahiye.\"\n  }\n}\n\nresource \"azurerm_resource_group\" \"ems\" {\n  name     = \"rg-ems-${var.environment}\"\n  location = \"centralindia\"\n  tags = {\n    app = \"ems\"\n    env = var.environment\n  }\n}\n\noutput \"resource_group_name\" {\n  value = azurerm_resource_group.ems.name\n}",
+      "explanations": [
+        {
+          "lines": "1-8",
+          "text": "Provider source aur version constraint (`~> 5.16` = 5.16 ya upar, 6.0 se neeche)."
+        },
+        {
+          "lines": "10-12",
+          "text": "azurerm provider; `features {}` block zaroori hai."
+        },
+        {
+          "lines": "14-20",
+          "text": "Variable validation — galat environment pe `plan` hi fail."
+        },
+        {
+          "lines": "22-29",
+          "text": "Resource group; tags cost reports aur ownership ke liye."
+        },
+        {
+          "lines": "31-33",
+          "text": "Output — doosre modules/pipelines ke liye value."
+        }
+      ],
+      "checkedWith": "HCL parse (bc-python-hcl2) OK, academy workspace. `terraform init/plan` nahi chala — releases.hashicorp.com yahan se blocked tha.",
+      "exercises": [
+        {
+          "task": "Remote state (Azure Storage) ke liye backend block likho.",
+          "hint": "`backend \"azurerm\"` terraform block ke andar; values backend config file se.",
+          "solution": "terraform {\n  backend \"azurerm\" {\n    use_azuread_auth = true\n  }\n}\n# terraform init -backend-config=env/stg.backend.hcl"
+        }
+      ],
+      "lesson": "advanced-devops/terraform/terraform-fundamentals"
+    },
+    {
+      "id": "bash-health-check",
+      "title": "Bash: health check script",
+      "module": "linux",
+      "language": "shell",
+      "fileName": "scripts/check-ems.sh",
+      "summary": "CI/deploy ke baad health endpoints check karne wali script — koi check fail ho to non-zero exit.",
+      "code": "#!/usr/bin/env bash\n# EMS health checker: har URL ko call karo, fail pe non-zero exit (CI ke liye)\nset -euo pipefail\n\nurls=(\"http://127.0.0.1:8099/health/live\" \"http://127.0.0.1:8099/health/ready\")\nfailed=0\n\nfor url in \"${urls[@]}\"; do\n  code=$(curl -s -o /dev/null -w \"%{http_code}\" --max-time 5 \"$url\" || true)\n  if [[ \"$code\" == \"200\" ]]; then\n    echo \"OK    $url\"\n  else\n    echo \"FAIL  $url (HTTP ${code:-000})\"\n    failed=$((failed + 1))\n  fi\ndone\n\necho \"Failed checks: $failed\"\nexit \"$failed\"",
+      "explanations": [
+        {
+          "lines": "3",
+          "text": "`set -euo pipefail`: error pe ruko, undefined variable error, pipe ki failure chhupe nahi."
+        },
+        {
+          "lines": "5",
+          "text": "Bash array of URLs. (Real run ke liye 8099 pe ek chhota test server chalaya tha jiska /health/ready 503 deta tha.)"
+        },
+        {
+          "lines": "9",
+          "text": "`-w \"%{http_code}\"` sirf status code; `--max-time 5` atakne se bachata hai; `|| true` taaki curl failure pe `set -e` script na rok de."
+        },
+        {
+          "lines": "10-15",
+          "text": "200 pe OK, warna FAIL aur counter badhao. `${code:-000}` khaali code pe default."
+        },
+        {
+          "lines": "18-19",
+          "text": "Failures ki ginti exit code ban jaati hai — 0 = sab theek, CI isi se pass/fail karta hai."
+        }
+      ],
+      "checkedWith": "shellcheck 0.9.0: koi warning nahi; script asli run hui (neeche RECORDED output).",
+      "exercises": [
+        {
+          "task": "URLs ko hard-code karne ke bajaye arguments se lo (`./check-ems.sh url1 url2`).",
+          "hint": "`urls=(\"$@\")` aur argument na ho to usage message.",
+          "solution": "if [[ $# -eq 0 ]]; then\n  echo \"Usage: $0 <url>...\" >&2\n  exit 2\nfi\nurls=(\"$@\")"
+        }
+      ],
+      "lesson": "linux/scripting-and-remote/bash-scripting-for-devops",
+      "output": {
+        "kind": "recorded",
+        "text": "OK    http://127.0.0.1:8099/health/live\nFAIL  http://127.0.0.1:8099/health/ready (HTTP 503)\nFailed checks: 1\nexit=1",
+        "note": "Asli run: academy workspace, 13 Dec 2026, bash + curl, ek local test server ke against (live → 200, ready → 503). Browser mein kuch run nahi hota."
+      }
+    }
+  ]
+}

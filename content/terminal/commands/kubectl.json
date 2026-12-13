@@ -1,0 +1,539 @@
+{
+  "mode": "kubectl",
+  "title": "kubectl + Helm",
+  "intro": "Aapke laptop pe `kind` cluster (naam ems) chal raha hai aur aap EMS repo ke root mein ho (k8s/base maujood). Deploy karo, missing Secret wali problem dhoondho, ek kharab release roll back karo.",
+  "prompt": "kritik@dev:~/source/ems$",
+  "initialState": [],
+  "vars": {},
+  "commands": [
+    {
+      "id": "k-version",
+      "match": "kubectl version --client",
+      "example": "kubectl version --client",
+      "output": "Client Version: v1.36.1\nKustomize Version: v5.7.1",
+      "explanation": "kubectl ka version (sample). Cluster version se ek minor version upar/neeche tak supported hai.",
+      "lesson": "kubernetes-helm/kubernetes-foundations/local-cluster-and-kubectl"
+    },
+    {
+      "id": "k-context",
+      "match": "kubectl config current-context",
+      "example": "kubectl config current-context",
+      "output": "kind-ems",
+      "explanation": "kubectl abhi kis cluster se baat kar raha hai. Production mein galat context = galat cluster pe command — har command se pehle ye dekhna achhi aadat hai.",
+      "lesson": "kubernetes-helm/kubernetes-foundations/local-cluster-and-kubectl"
+    },
+    {
+      "id": "k-nodes",
+      "match": "kubectl get nodes( -o wide)?",
+      "example": "kubectl get nodes",
+      "output": "NAME                STATUS   ROLES           AGE   VERSION\nems-control-plane   Ready    control-plane   12m   v1.36.1",
+      "explanation": "Local kind cluster mein ek hi node (control plane + worker dono). AKS pe yahan node pools ke VMs dikhte.",
+      "lesson": "kubernetes-helm/kubernetes-foundations/local-cluster-and-kubectl"
+    },
+    {
+      "id": "k-apply",
+      "match": "kubectl apply -k k8s/base/?",
+      "example": "kubectl apply -k k8s/base",
+      "output": "namespace/ems-stg created\nserviceaccount/ems-api created\nconfigmap/ems-api-config created\nservice/ems-api created\ndeployment.apps/ems-api created\npoddisruptionbudget.policy/ems-api created\nhorizontalpodautoscaler.autoscaling/ems-api created\nnetworkpolicy.networking.k8s.io/ems-api created",
+      "explanation": "Kustomize se saare manifests ek saath apply. Dhyan do: Secret list mein nahi hai — wo jaan-boojh ke Git mein nahi rakha.",
+      "lesson": "kubernetes-helm/configuration-and-health/ems-on-kubernetes-manifests",
+      "unless": [
+        "applied"
+      ],
+      "sets": [
+        "applied"
+      ]
+    },
+    {
+      "id": "k-apply-again",
+      "match": "kubectl apply -k k8s/base/?",
+      "example": "kubectl apply -k k8s/base",
+      "output": "namespace/ems-stg unchanged\nserviceaccount/ems-api unchanged\nconfigmap/ems-api-config unchanged\nservice/ems-api unchanged\ndeployment.apps/ems-api unchanged\npoddisruptionbudget.policy/ems-api unchanged\nhorizontalpodautoscaler.autoscaling/ems-api unchanged\nnetworkpolicy.networking.k8s.io/ems-api unchanged",
+      "explanation": "Declarative: cluster pehle se YAML jaisa hai, isliye `unchanged`. Yahi idempotency GitOps ki buniyad hai.",
+      "lesson": "kubernetes-helm/configuration-and-health/ems-on-kubernetes-manifests"
+    },
+    {
+      "id": "k-pods-badimage",
+      "match": "kubectl get (pods|po|pod)( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)?",
+      "example": "kubectl get pods -n ems-stg",
+      "output": "NAME                       READY   STATUS             RESTARTS   AGE\nems-api-5c7d9f8b6d-7kq2m   1/1     Running            0          6m\nems-api-5c7d9f8b6d-r4t8x   1/1     Running            0          6m\nems-api-6f8b4d7c9-zx2lp    0/1     ImagePullBackOff   0          48s",
+      "explanation": "Naya pod image pull nahi kar pa raha; purane 2 pods chal rahe hain — rolling update ne purane tab tak nahi hataye jab tak naya Ready na ho. Users ko outage nahi.",
+      "lesson": "kubernetes-helm/production-aks/statefulsets-upgrades-and-troubleshooting",
+      "requires": [
+        "bad-image"
+      ]
+    },
+    {
+      "id": "k-pods-running",
+      "match": "kubectl get (pods|po|pod)( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)?",
+      "example": "kubectl get pods -n ems-stg",
+      "output": "NAME                       READY   STATUS    RESTARTS   AGE\nems-api-5c7d9f8b6d-7kq2m   1/1     Running   0          40s\nems-api-5c7d9f8b6d-r4t8x   1/1     Running   0          40s",
+      "explanation": "Dono replicas Running aur READY 1/1 (readiness probe pass). Pod naam = deployment-replicaset hash-random.",
+      "lesson": "kubernetes-helm/core-workloads/pods-and-deployments",
+      "requires": [
+        "secret"
+      ]
+    },
+    {
+      "id": "k-pods-nosecret",
+      "match": "kubectl get (pods|po|pod)( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)?",
+      "example": "kubectl get pods -n ems-stg",
+      "output": "NAME                       READY   STATUS                       RESTARTS   AGE\nems-api-5c7d9f8b6d-7kq2m   0/1     CreateContainerConfigError   0          35s\nems-api-5c7d9f8b6d-r4t8x   0/1     CreateContainerConfigError   0          35s",
+      "explanation": "Container start hi nahi hua — config mein kuch missing hai. Wajah jaanne ke liye `kubectl describe pod`.",
+      "lesson": "kubernetes-helm/configuration-and-health/configmaps-and-secrets",
+      "requires": [
+        "applied"
+      ],
+      "missing": {
+        "output": "No resources found in ems-stg namespace.",
+        "explanation": "Abhi kuch deploy nahi hua. `kubectl apply -k k8s/base` pehle."
+      }
+    },
+    {
+      "id": "k-pods-all",
+      "match": "kubectl get (pods|po) (-A|--all-namespaces)",
+      "example": "kubectl get pods -A",
+      "output": "NAMESPACE            NAME                                        READY   STATUS    RESTARTS   AGE\nkube-system          coredns-7c65d6cfc9-4xk2p                    1/1     Running   0          12m\nkube-system          coredns-7c65d6cfc9-9rbvl                    1/1     Running   0          12m\nkube-system          etcd-ems-control-plane                      1/1     Running   0          12m\nkube-system          kube-apiserver-ems-control-plane            1/1     Running   0          12m\nlocal-path-storage   local-path-provisioner-57c5987fd4-k8wvn     1/1     Running   0          12m",
+      "explanation": "Saare namespaces ke pods — system components (CoreDNS, API server, etcd) bhi pods hi hain.",
+      "lesson": "kubernetes-helm/kubernetes-foundations/local-cluster-and-kubectl"
+    },
+    {
+      "id": "k-describe-nosecret",
+      "match": "kubectl describe (pod|pods|po) ems-api-5c7d9f8b6d-7kq2m( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)",
+      "example": "kubectl describe pod ems-api-5c7d9f8b6d-7kq2m -n ems-stg",
+      "output": "Name:             ems-api-5c7d9f8b6d-7kq2m\nNamespace:        ems-stg\nStatus:           Pending\n...\nEvents:\n  Type     Reason     Age                From               Message\n  ----     ------     ----               ----               -------\n  Normal   Scheduled  60s                default-scheduler  Successfully assigned ems-stg/ems-api-5c7d9f8b6d-7kq2m to ems-control-plane\n  Normal   Pulled     12s (x6 over 59s)  kubelet            Container image \"emsacr.azurecr.io/ems-api:1.4.0\" already present on machine\n  Warning  Failed     12s (x6 over 59s)  kubelet            Error: secret \"ems-api-secrets\" not found",
+      "explanation": "Events section asli kahani batata hai: `ems-api-secrets` Secret nahi hai, jisse ConnectionStrings__EmsDb env var aata hai. (`...` simulator ne beech ka output chhota kiya.)",
+      "lesson": "kubernetes-helm/configuration-and-health/configmaps-and-secrets",
+      "requires": [
+        "applied"
+      ],
+      "unless": [
+        "secret"
+      ]
+    },
+    {
+      "id": "k-describe-ok",
+      "match": "kubectl describe (pod|pods|po) ems-api-5c7d9f8b6d-7kq2m( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)",
+      "example": "kubectl describe pod ems-api-5c7d9f8b6d-7kq2m -n ems-stg",
+      "output": "Name:             ems-api-5c7d9f8b6d-7kq2m\nNamespace:        ems-stg\nStatus:           Running\n...\nEvents:\n  Type    Reason   Age   From     Message\n  ----    ------   ----  ----     -------\n  Normal  Pulled   20s   kubelet  Container image \"emsacr.azurecr.io/ems-api:1.4.0\" already present on machine\n  Normal  Created  20s   kubelet  Created container: api\n  Normal  Started  20s   kubelet  Started container api",
+      "explanation": "Secret milne ke baad container ban ke start ho gaya.",
+      "lesson": "kubernetes-helm/core-workloads/pods-and-deployments",
+      "requires": [
+        "secret"
+      ],
+      "missing": {
+        "output": "Error from server (NotFound): pods \"ems-api-5c7d9f8b6d-7kq2m\" not found",
+        "explanation": "Ye pod exist nahi karta — pehle deploy karo, phir `kubectl get pods` se sahi naam lo."
+      }
+    },
+    {
+      "id": "k-secret",
+      "match": "kubectl create secret generic ems-api-secrets --from-literal=ConnectionStrings__EmsDb=\\S+( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)",
+      "example": "kubectl create secret generic ems-api-secrets --from-literal=ConnectionStrings__EmsDb=Server=sql;Database=Ems -n ems-stg",
+      "output": "secret/ems-api-secrets created",
+      "explanation": "Secret cluster mein bana (Git mein nahi). kubelet thodi der mein container dobara try karega. Production mein ye kaam External Secrets / Key Vault CSI driver karta hai.",
+      "lesson": "kubernetes-helm/configuration-and-health/configmaps-and-secrets",
+      "requires": [
+        "applied"
+      ],
+      "unless": [
+        "secret"
+      ],
+      "sets": [
+        "secret"
+      ],
+      "missing": {
+        "output": "error: failed to create secret namespaces \"ems-stg\" not found",
+        "explanation": "Namespace abhi nahi bana — pehle `kubectl apply -k k8s/base`."
+      }
+    },
+    {
+      "id": "k-secret-exists",
+      "match": "kubectl create secret generic ems-api-secrets --from-literal=ConnectionStrings__EmsDb=\\S+( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)",
+      "example": "kubectl create secret generic ems-api-secrets --from-literal=ConnectionStrings__EmsDb=x -n ems-stg",
+      "output": "error: failed to create secret secrets \"ems-api-secrets\" already exists",
+      "explanation": "Secret pehle se hai. Update karne ke liye `kubectl create secret ... --dry-run=client -o yaml | kubectl apply -f -`.",
+      "lesson": "kubernetes-helm/configuration-and-health/configmaps-and-secrets",
+      "requires": [
+        "secret"
+      ]
+    },
+    {
+      "id": "k-deploy",
+      "match": "kubectl get (deployment|deployments|deploy)( ems-api)?( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)?",
+      "example": "kubectl get deploy -n ems-stg",
+      "output": "NAME      READY   UP-TO-DATE   AVAILABLE   AGE\nems-api   2/2     2            2           2m",
+      "explanation": "2 desired, 2 ready, 2 available — sab theek.",
+      "lesson": "kubernetes-helm/core-workloads/pods-and-deployments",
+      "requires": [
+        "secret"
+      ],
+      "missing": {
+        "output": "NAME      READY   UP-TO-DATE   AVAILABLE   AGE\nems-api   0/2     2            0           1m",
+        "explanation": "Pods ready nahi (ya deployment hi nahi — tab \"No resources found\")."
+      }
+    },
+    {
+      "id": "k-svc",
+      "match": "kubectl get (svc|service|services)( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)?",
+      "example": "kubectl get svc -n ems-stg",
+      "output": "NAME      TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE\nems-api   ClusterIP   10.96.142.31   <none>        80/TCP    2m",
+      "explanation": "ClusterIP service: cluster ke andar stable IP aur DNS naam `ems-api.ems-stg.svc.cluster.local`. Bahar se access ke liye Gateway/Ingress (ya local testing ke liye port-forward).",
+      "lesson": "kubernetes-helm/core-workloads/services-and-dns",
+      "requires": [
+        "applied"
+      ],
+      "missing": {
+        "output": "No resources found in ems-stg namespace.",
+        "explanation": "Abhi kuch deploy nahi hua. `kubectl apply -k k8s/base` pehle."
+      }
+    },
+    {
+      "id": "k-pf",
+      "match": "kubectl port-forward (svc|service)/ems-api 8080:80( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)",
+      "example": "kubectl port-forward svc/ems-api 8080:80 -n ems-stg",
+      "output": "Forwarding from 127.0.0.1:8080 -> 8080\nForwarding from [::1]:8080 -> 8080\n(SIMULATED: asli terminal yahan ruka rehta; Ctrl+C se band)",
+      "explanation": "Laptop ka 8080 → service port 80 → pod ka 8080. Sirf debugging ke liye; asli traffic Gateway API se.",
+      "lesson": "kubernetes-helm/core-workloads/services-and-dns",
+      "requires": [
+        "secret"
+      ],
+      "sets": [
+        "pf"
+      ],
+      "missing": {
+        "output": "error: unable to forward port because pod is not running. Current status=Pending",
+        "explanation": "Pods ready nahi hain — pehle unhe Running karo."
+      }
+    },
+    {
+      "id": "k-curl",
+      "match": "curl( -s)? (http://)?localhost:8080/health/ready",
+      "example": "curl http://localhost:8080/health/ready",
+      "output": "Healthy",
+      "explanation": "Port-forward ke through readiness endpoint — DB connection bhi check hota hai.",
+      "lesson": "kubernetes-helm/configuration-and-health/probes-resources-and-autoscaling",
+      "requires": [
+        "pf"
+      ],
+      "missing": {
+        "output": "curl: (7) Failed to connect to localhost port 8080 after 0 ms: Couldn't connect to server",
+        "explanation": "Pehle `kubectl port-forward svc/ems-api 8080:80 -n ems-stg`."
+      }
+    },
+    {
+      "id": "k-logs",
+      "match": "kubectl logs (deploy|deployment)/ems-api( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)( --tail=?\\d+)?",
+      "example": "kubectl logs deploy/ems-api -n ems-stg",
+      "output": "Found 2 pods, using pod/ems-api-5c7d9f8b6d-7kq2m\ninfo: Microsoft.Hosting.Lifetime[14]\n      Now listening on: http://[::]:8080\ninfo: Microsoft.Hosting.Lifetime[0]\n      Application started. Press Ctrl+C to shut down.\ninfo: Microsoft.Hosting.Lifetime[0]\n      Hosting environment: Staging",
+      "explanation": "`deploy/ems-api` deta hai to kubectl ek pod chun leta hai. Saare pods ke logs: `kubectl logs -l app.kubernetes.io/name=ems-api -n ems-stg`.",
+      "lesson": "kubernetes-helm/production-aks/statefulsets-upgrades-and-troubleshooting",
+      "requires": [
+        "secret"
+      ],
+      "missing": {
+        "output": "Error from server (BadRequest): container \"api\" in pod \"ems-api-5c7d9f8b6d-7kq2m\" is waiting to start: CreateContainerConfigError",
+        "explanation": "Container shuru hi nahi hua, isliye logs nahi. `describe pod` ke Events dekho."
+      }
+    },
+    {
+      "id": "k-set-image",
+      "match": "kubectl set image (deploy|deployment)/ems-api api=emsacr\\.azurecr\\.io/ems-api:1\\.5\\.0( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)",
+      "example": "kubectl set image deployment/ems-api api=emsacr.azurecr.io/ems-api:1.5.0 -n ems-stg",
+      "output": "deployment.apps/ems-api image updated",
+      "explanation": "Container `api` ki image badli → naya ReplicaSet → rolling update shuru. (Production mein ye change Git/GitOps se karo, imperative nahi.)",
+      "lesson": "kubernetes-helm/production-aks/statefulsets-upgrades-and-troubleshooting",
+      "requires": [
+        "secret"
+      ],
+      "unless": [
+        "bad-image"
+      ],
+      "sets": [
+        "bad-image"
+      ],
+      "missing": {
+        "output": "Error from server (NotFound): deployments.apps \"ems-api\" not found",
+        "explanation": "Pehle app deploy karo (aur pods Running hon)."
+      }
+    },
+    {
+      "id": "k-set-image-again",
+      "match": "kubectl set image (deploy|deployment)/ems-api api=emsacr\\.azurecr\\.io/ems-api:1\\.5\\.0( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)",
+      "example": "kubectl set image deployment/ems-api api=emsacr.azurecr.io/ems-api:1.5.0 -n ems-stg",
+      "output": "",
+      "explanation": "Image pehle se yahi hai — kuch nahi badla.",
+      "lesson": "kubernetes-helm/production-aks/statefulsets-upgrades-and-troubleshooting",
+      "requires": [
+        "bad-image"
+      ]
+    },
+    {
+      "id": "k-rollout-stuck",
+      "match": "kubectl rollout status (deploy|deployment)/ems-api( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)( --timeout=\\d+[sm])?",
+      "example": "kubectl rollout status deployment/ems-api -n ems-stg",
+      "output": "Waiting for deployment \"ems-api\" rollout to finish: 1 out of 2 new replicas have been updated...\nerror: deployment \"ems-api\" exceeded its progress deadline",
+      "explanation": "Naya pod kabhi Ready nahi hua; `progressDeadlineSeconds` (default 600s) ke baad Kubernetes rollout ko failed maanta hai. CI/CD mein yahi command fail hone pe pipeline rukti hai.",
+      "lesson": "kubernetes-helm/production-aks/statefulsets-upgrades-and-troubleshooting",
+      "requires": [
+        "bad-image"
+      ]
+    },
+    {
+      "id": "k-rollout-ok",
+      "match": "kubectl rollout status (deploy|deployment)/ems-api( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)( --timeout=\\d+[sm])?",
+      "example": "kubectl rollout status deployment/ems-api -n ems-stg",
+      "output": "deployment \"ems-api\" successfully rolled out",
+      "explanation": "Saare naye pods Ready — rollout poora.",
+      "lesson": "kubernetes-helm/core-workloads/pods-and-deployments",
+      "requires": [
+        "secret"
+      ],
+      "missing": {
+        "output": "Waiting for deployment \"ems-api\" rollout to finish: 0 of 2 updated replicas are available...",
+        "explanation": "Pods ready nahi ho rahe — `get pods` aur `describe pod` se wajah dhoondho."
+      }
+    },
+    {
+      "id": "k-describe-badimage",
+      "match": "kubectl describe (pod|po) ems-api-6f8b4d7c9-zx2lp( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)",
+      "example": "kubectl describe pod ems-api-6f8b4d7c9-zx2lp -n ems-stg",
+      "output": "Name:             ems-api-6f8b4d7c9-zx2lp\nNamespace:        ems-stg\nStatus:           Pending\n...\nEvents:\n  Type     Reason     Age                From     Message\n  ----     ------     ----               ----     -------\n  Normal   Pulling    30s (x3 over 75s)  kubelet  Pulling image \"emsacr.azurecr.io/ems-api:1.5.0\"\n  Warning  Failed     29s (x3 over 74s)  kubelet  Failed to pull image \"emsacr.azurecr.io/ems-api:1.5.0\": rpc error: code = NotFound desc = failed to pull and unpack image \"emsacr.azurecr.io/ems-api:1.5.0\": not found\n  Warning  Failed     29s (x3 over 74s)  kubelet  Error: ErrImagePull\n  Normal   BackOff    5s (x4 over 73s)   kubelet  Back-off pulling image \"emsacr.azurecr.io/ems-api:1.5.0\"",
+      "explanation": "Tag 1.5.0 registry mein hai hi nahi (pipeline ne push nahi kiya / typo). Dusri common wajah: AKS ko ACR pull permission nahi (401 unauthorized).",
+      "lesson": "kubernetes-helm/production-aks/statefulsets-upgrades-and-troubleshooting",
+      "requires": [
+        "bad-image"
+      ],
+      "missing": {
+        "output": "Error from server (NotFound): pods \"ems-api-6f8b4d7c9-zx2lp\" not found",
+        "explanation": "Ye pod sirf bad image update ke baad banta hai."
+      }
+    },
+    {
+      "id": "k-undo",
+      "match": "kubectl rollout undo (deploy|deployment)/ems-api( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)( --to-revision=\\d+)?",
+      "example": "kubectl rollout undo deployment/ems-api -n ems-stg",
+      "output": "deployment.apps/ems-api rolled back",
+      "explanation": "Pichle ReplicaSet (1.4.0) pe wapas. Fast mitigation — root cause (missing tag) baad mein theek karo. GitOps mein rollback = Git revert, warna Argo CD wapas 1.5.0 kar dega.",
+      "lesson": "kubernetes-helm/production-aks/statefulsets-upgrades-and-troubleshooting",
+      "requires": [
+        "bad-image"
+      ],
+      "clears": [
+        "bad-image"
+      ],
+      "sets": [
+        "rolled-back"
+      ]
+    },
+    {
+      "id": "k-undo-none",
+      "match": "kubectl rollout undo (deploy|deployment)/ems-api( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)( --to-revision=\\d+)?",
+      "example": "kubectl rollout undo deployment/ems-api -n ems-stg",
+      "output": "deployment.apps/ems-api skipped rollback (current template already matches revision 1)",
+      "explanation": "Rollback ke liye pichla alag revision nahi hai.",
+      "lesson": "kubernetes-helm/production-aks/statefulsets-upgrades-and-troubleshooting",
+      "requires": [
+        "applied"
+      ],
+      "missing": {
+        "output": "Error from server (NotFound): deployments.apps \"ems-api\" not found",
+        "explanation": "Deployment hi nahi hai."
+      }
+    },
+    {
+      "id": "k-history",
+      "match": "kubectl rollout history (deploy|deployment)/ems-api( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)",
+      "example": "kubectl rollout history deployment/ems-api -n ems-stg",
+      "output": "deployment.apps/ems-api \nREVISION  CHANGE-CAUSE\n2         <none>\n3         <none>",
+      "explanation": "Revision 1 (1.4.0) undo ke baad naya number 3 ban gaya; 2 = fail hua 1.5.0. CHANGE-CAUSE ke liye `kubernetes.io/change-cause` annotation lagao.",
+      "lesson": "kubernetes-helm/production-aks/statefulsets-upgrades-and-troubleshooting",
+      "requires": [
+        "rolled-back"
+      ],
+      "missing": {
+        "output": "deployment.apps/ems-api \nREVISION  CHANGE-CAUSE\n1         <none>",
+        "explanation": "Abhi ek hi revision. (Deployment na ho to NotFound error.)"
+      }
+    },
+    {
+      "id": "k-scale",
+      "match": "kubectl scale (deploy|deployment)/ems-api --replicas=(\\d+)( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)",
+      "example": "kubectl scale deployment/ems-api --replicas=3 -n ems-stg",
+      "output": "deployment.apps/ems-api scaled",
+      "explanation": "Replicas $2 kiye. Lekin HPA (min 2, max 6) laga hai — wo metrics ke hisaab se replicas phir badal dega. Permanent change HPA min/max ya Git mein karo.",
+      "lesson": "kubernetes-helm/configuration-and-health/probes-resources-and-autoscaling",
+      "requires": [
+        "applied"
+      ],
+      "missing": {
+        "output": "Error from server (NotFound): deployments.apps \"ems-api\" not found",
+        "explanation": "Pehle deploy karo."
+      }
+    },
+    {
+      "id": "k-top",
+      "match": "kubectl top (pods|pod|po)( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)?",
+      "example": "kubectl top pods -n ems-stg",
+      "output": "error: Metrics API not available",
+      "explanation": "kind cluster mein metrics-server default nahi hota — isliye HPA bhi CPU nahi padh paata. AKS mein metrics-server built-in hai.",
+      "lesson": "kubernetes-helm/configuration-and-health/probes-resources-and-autoscaling"
+    },
+    {
+      "id": "k-events",
+      "match": "kubectl get events( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)( --sort-by=\\.?lastTimestamp| --sort-by=\\.metadata\\.creationTimestamp)?",
+      "example": "kubectl get events -n ems-stg --sort-by=.lastTimestamp",
+      "output": "LAST SEEN   TYPE      REASON              OBJECT                          MESSAGE\n2m          Normal    ScalingReplicaSet   deployment/ems-api              Scaled up replica set ems-api-5c7d9f8b6d from 0 to 2\n2m          Normal    Scheduled           pod/ems-api-5c7d9f8b6d-7kq2m    Successfully assigned ems-stg/ems-api-5c7d9f8b6d-7kq2m to ems-control-plane\n90s         Warning   Failed              pod/ems-api-5c7d9f8b6d-7kq2m    Error: secret \"ems-api-secrets\" not found\n40s         Normal    Started             pod/ems-api-5c7d9f8b6d-7kq2m    Started container api",
+      "explanation": "Namespace ki timeline — troubleshooting ka pehla stop. Events ~1 ghante baad hat jaate hain.",
+      "lesson": "kubernetes-helm/production-aks/statefulsets-upgrades-and-troubleshooting",
+      "requires": [
+        "applied"
+      ],
+      "missing": {
+        "output": "No resources found in ems-stg namespace.",
+        "explanation": "Namespace mein abhi kuch nahi hua."
+      }
+    },
+    {
+      "id": "helm-version",
+      "match": "helm version( --short)?",
+      "example": "helm version --short",
+      "output": "v4.3.3+g…",
+      "explanation": "Helm CLI ka version (sample). Helm client-side tool hai — cluster mein Tiller jaisa kuch nahi (Helm 3+).",
+      "lesson": "kubernetes-helm/helm/helm-fundamentals"
+    },
+    {
+      "id": "helm-list",
+      "match": "helm (list|ls)( -n ems-stg| --namespace ems-stg| --namespace=ems-stg)?",
+      "example": "helm list -n ems-stg",
+      "output": "NAME\tNAMESPACE\tREVISION\tUPDATED\tSTATUS\tCHART\tAPP VERSION",
+      "explanation": "Is namespace mein koi Helm release nahi — EMS yahan kubectl/kustomize se deploy hua hai. Ek app ko do tools se manage mat karo.",
+      "lesson": "kubernetes-helm/helm/helm-fundamentals"
+    },
+    {
+      "id": "k-delete-ns",
+      "match": "kubectl delete (namespace|ns) ems-stg",
+      "example": "kubectl delete namespace ems-stg",
+      "output": "namespace \"ems-stg\" deleted",
+      "explanation": "Namespace ke andar ka sab kuch (pods, services, secrets) delete. Production namespace pe ye command bahut khatarnak hai — RBAC se rok ke rakho.",
+      "lesson": "kubernetes-helm/kubernetes-foundations/local-cluster-and-kubectl",
+      "requires": [
+        "applied"
+      ],
+      "clears": [
+        "applied",
+        "secret",
+        "bad-image",
+        "rolled-back",
+        "pf"
+      ],
+      "missing": {
+        "output": "Error from server (NotFound): namespaces \"ems-stg\" not found",
+        "explanation": "Namespace pehle se nahi hai."
+      }
+    }
+  ],
+  "challenges": [
+    {
+      "id": "deploy-ems",
+      "title": "EMS deploy karo",
+      "goal": "Manifests apply karo aur pods Running karo.",
+      "steps": [
+        {
+          "task": "Sahi cluster confirm karo",
+          "expect": "k-context",
+          "hint": "kubectl config current-context"
+        },
+        {
+          "task": "Manifests apply karo",
+          "expect": "k-apply",
+          "hint": "kubectl apply -k k8s/base"
+        },
+        {
+          "task": "Pods ka status dekho",
+          "expect": "k-pods-nosecret",
+          "hint": "kubectl get pods -n ems-stg"
+        },
+        {
+          "task": "Pod describe karke wajah dhoondho",
+          "expect": "k-describe-nosecret",
+          "hint": "kubectl describe pod ems-api-5c7d9f8b6d-7kq2m -n ems-stg"
+        },
+        {
+          "task": "Missing Secret banao",
+          "expect": "k-secret",
+          "hint": "kubectl create secret generic ems-api-secrets --from-literal=ConnectionStrings__EmsDb=Server=sql;Database=Ems -n ems-stg"
+        },
+        {
+          "task": "Pods dobara dekho",
+          "expect": "k-pods-running",
+          "hint": "kubectl get pods -n ems-stg"
+        }
+      ]
+    },
+    {
+      "id": "test-service",
+      "title": "Service test karo",
+      "goal": "Service ko laptop se access karke readiness check karo.",
+      "steps": [
+        {
+          "task": "Service dekho",
+          "expect": "k-svc",
+          "hint": "kubectl get svc -n ems-stg"
+        },
+        {
+          "task": "Port-forward karo",
+          "expect": "k-pf",
+          "hint": "kubectl port-forward svc/ems-api 8080:80 -n ems-stg"
+        },
+        {
+          "task": "Readiness endpoint call karo",
+          "expect": "k-curl",
+          "hint": "curl http://localhost:8080/health/ready"
+        },
+        {
+          "task": "App logs dekho",
+          "expect": "k-logs",
+          "hint": "kubectl logs deploy/ems-api -n ems-stg"
+        }
+      ]
+    },
+    {
+      "id": "bad-release",
+      "title": "Kharab release rollback",
+      "goal": "Galat image tag deploy hua — pehchaano aur rollback karo.",
+      "steps": [
+        {
+          "task": "Nayi image set karo",
+          "expect": "k-set-image",
+          "hint": "kubectl set image deployment/ems-api api=emsacr.azurecr.io/ems-api:1.5.0 -n ems-stg"
+        },
+        {
+          "task": "Rollout status dekho",
+          "expect": "k-rollout-stuck",
+          "hint": "kubectl rollout status deployment/ems-api -n ems-stg"
+        },
+        {
+          "task": "Pods dekho",
+          "expect": "k-pods-badimage",
+          "hint": "kubectl get pods -n ems-stg"
+        },
+        {
+          "task": "Naye pod ko describe karo",
+          "expect": "k-describe-badimage",
+          "hint": "kubectl describe pod ems-api-6f8b4d7c9-zx2lp -n ems-stg"
+        },
+        {
+          "task": "Rollback karo",
+          "expect": "k-undo",
+          "hint": "kubectl rollout undo deployment/ems-api -n ems-stg"
+        },
+        {
+          "task": "Rollout confirm karo",
+          "expect": "k-rollout-ok",
+          "hint": "kubectl rollout status deployment/ems-api -n ems-stg"
+        }
+      ]
+    }
+  ]
+}

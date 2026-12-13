@@ -1,0 +1,87 @@
+# EMS step 12 — Bicep infra: PR pe lint + what-if, main pe deploy (staging). OIDC login, koi secret nahi.
+# Status: actionlint se validate (12 Dec 2026). Azure pe NAHI chalaya.
+name: infra
+
+on:
+  pull_request:
+    paths: ["infra/**", ".github/workflows/infra.yml"]
+  push:
+    branches: [main]
+    paths: ["infra/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infra-stg
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Bicep lint + build
+        run: |
+          az bicep install
+          az bicep lint --file infra/main.bicep
+          az bicep build --file infra/main.bicep --stdout > /dev/null
+
+  what-if:
+    needs: validate
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == false
+    runs-on: ubuntu-latest
+    environment: staging-plan          # sirf read / what-if role wali identity
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: What-if (kya badlega)
+        env:
+          RG: ${{ vars.EMS_RG_STG }}
+        run: |
+          az deployment group what-if \
+            --resource-group "$RG" \
+            --template-file infra/main.bicep \
+            --parameters infra/stg.bicepparam \
+            --result-format ResourceIdOnly
+
+  deploy:
+    needs: validate
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: staging
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy Bicep
+        env:
+          RG: ${{ vars.EMS_RG_STG }}
+          RUN: ${{ github.run_number }}
+        run: |
+          az deployment group create \
+            --name "ems-stg-$RUN" \
+            --resource-group "$RG" \
+            --template-file infra/main.bicep \
+            --parameters infra/stg.bicepparam \
+            --query properties.outputs -o json

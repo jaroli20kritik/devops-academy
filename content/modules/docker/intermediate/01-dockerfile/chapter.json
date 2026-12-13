@@ -1,0 +1,6 @@
+{
+  "slug": "dockerfile",
+  "title": "Dockerfile aur Image Build",
+  "order": 1,
+  "summary": "ASP.NET Core app ke liye Dockerfile line by line, image build, tag aur registry push"
+}

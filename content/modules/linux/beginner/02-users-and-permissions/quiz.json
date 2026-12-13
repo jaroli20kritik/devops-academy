@@ -1,0 +1,96 @@
+{
+  "questions": [
+    {
+      "id": "linux-perm-root",
+      "difficulty": "beginner",
+      "question": "root user ka UID kya hota hai?",
+      "options": ["1000", "0", "1", "65534"],
+      "correctIndex": 1,
+      "explanation": "UID 0 superuser hai; normal Ubuntu pe pehla user aksar 1000."
+    },
+    {
+      "id": "linux-perm-chmod-x",
+      "difficulty": "beginner",
+      "question": "`./deploy.sh: Permission denied` — sabse likely fix?",
+      "options": ["chmod +x deploy.sh", "rm deploy.sh", "chmod 777 /", "sudo reboot"],
+      "correctIndex": 0,
+      "explanation": "Script ko execute permission chahiye."
+    },
+    {
+      "id": "linux-perm-600",
+      "difficulty": "beginner",
+      "question": ".env (secrets) file ke liye sahi permission?",
+      "options": ["777", "644", "600", "755"],
+      "correctIndex": 2,
+      "explanation": "600 = sirf owner read/write."
+    },
+    {
+      "id": "linux-perm-usermod-a",
+      "difficulty": "intermediate",
+      "question": "`sudo usermod -G docker ravi` (bina -a) chalane se kya hoga?",
+      "options": [
+        "ravi docker group mein add, baaki groups same",
+        "ravi ke supplementary groups replace ho jayenge — sirf docker bachega (sudo bhi hat sakta hai)",
+        "Error",
+        "docker group delete"
+      ],
+      "correctIndex": 1,
+      "explanation": "-a (append) ke bina -G list replace karta hai."
+    },
+    {
+      "id": "linux-perm-octal",
+      "difficulty": "intermediate",
+      "question": "`rwxr-x---` ka octal?",
+      "options": ["755", "750", "740", "770"],
+      "correctIndex": 1,
+      "explanation": "rwx=7, r-x=5, ---=0."
+    },
+    {
+      "id": "linux-perm-dir-x",
+      "difficulty": "intermediate",
+      "question": "Folder pe r hai lekin x nahi. Kya hoga?",
+      "options": [
+        "Sab normal",
+        "Files ke naam list ho sakte hain lekin andar jaake files access nahi kar sakte",
+        "Folder delete ho jayega",
+        "Sirf root dekh sakta hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Folder pe x traverse/access permission hai."
+    },
+    {
+      "id": "linux-perm-container-root",
+      "difficulty": "advanced",
+      "question": "Container app /app/logs mein likh nahi pa rahi (Permission denied). Best fix?",
+      "options": [
+        "Dockerfile se USER hata ke root se chalao",
+        "chmod -R 777 /app",
+        "Logs folder ka owner app user (APP_UID) karo ya Kubernetes fsGroup use karo; USER non-root rakho",
+        "Logs band kar do"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ownership theek karna least-privilege fix hai; root ya 777 security risk."
+    },
+    {
+      "id": "linux-perm-umask",
+      "difficulty": "advanced",
+      "question": "umask 027 ke saath nayi file ke default permissions?",
+      "options": ["644", "640", "750", "600"],
+      "correctIndex": 1,
+      "explanation": "Files 666 se group write aur others ke sab bits mask → 640; folders 750."
+    },
+    {
+      "id": "linux-perm-git-x",
+      "difficulty": "advanced",
+      "question": "Windows pe bani build.sh GitHub Actions (Linux) pe 'Permission denied' deti hai. Permanent fix?",
+      "options": [
+        "Runner pe chmod 777 /",
+        "git update-index --chmod=+x build.sh aur commit",
+        "Script ka naam badlo",
+        "Windows runner use karo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Git file mode (executable bit) track karta hai; ise commit karna padta hai."
+    }
+  ]
+}

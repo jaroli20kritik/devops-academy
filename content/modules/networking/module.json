@@ -1,0 +1,8 @@
+{
+  "slug": "networking",
+  "title": "Networking Fundamentals",
+  "level": 1,
+  "order": 4,
+  "summary": "IP, ports, DNS, HTTP, TLS, load balancers",
+  "prerequisites": []
+}

@@ -1,0 +1,44 @@
+# EMS Alertmanager — routing, grouping, inhibition. Receivers ke URLs/emails placeholders hain.
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: ems-default
+  group_by: ["alertname", "job"]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+    - matchers:
+        - severity="critical"
+      receiver: ems-oncall
+      repeat_interval: 1h
+    - matchers:
+        - severity="warning"
+        - team="ems"
+      receiver: ems-team-chat
+
+inhibit_rules:
+  # API hi down hai to uske error-rate/latency alerts mat bhejo (noise)
+  - source_matchers:
+      - alertname="EmsApiDown"
+    target_matchers:
+      - severity="warning"
+    equal: ["job"]
+
+receivers:
+  - name: ems-default
+    email_configs:
+      - to: "ems-devops@example.com"
+        from: "alertmanager@example.com"
+        smarthost: "smtp.example.com:587"
+        auth_username: "alertmanager@example.com"
+        auth_password_file: /etc/alertmanager/secrets/smtp-password
+  - name: ems-oncall
+    webhook_configs:
+      - url: "https://oncall.example.com/hooks/ems"    # PagerDuty/Opsgenie/Grafana OnCall ka webhook
+        send_resolved: true
+  - name: ems-team-chat
+    webhook_configs:
+      - url_file: /etc/alertmanager/secrets/teams-webhook-url
+        send_resolved: true

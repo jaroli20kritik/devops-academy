@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "k8s-b1-q1",
+      "difficulty": "beginner",
+      "question": "Kubernetes ka main kaam kya hai?",
+      "options": ["Docker images build karna", "Containers ko cluster pe schedule, scale aur heal karna", "SQL databases manage karna", "Source code version control"],
+      "correctIndex": 1,
+      "explanation": "Kubernetes container orchestrator hai; image build abhi bhi Dockerfile/buildx ka kaam hai."
+    },
+    {
+      "id": "k8s-b1-q2",
+      "difficulty": "beginner",
+      "question": "Cluster ki saari desired state kahan store hoti hai?",
+      "options": ["kubelet", "etcd", "kube-proxy", "containerd"],
+      "correctIndex": 1,
+      "explanation": "etcd key-value store hai; API server hi usse padhta-likhta hai."
+    },
+    {
+      "id": "k8s-b1-q3",
+      "difficulty": "beginner",
+      "question": "kubectl kaunse cluster pe command bhejega, ye kya decide karta hai?",
+      "options": ["Current context (kubeconfig)", "Dockerfile", "Namespace ka naam", "Image tag"],
+      "correctIndex": 0,
+      "explanation": "Context = cluster + user + namespace; `kubectl config current-context` se dekho."
+    },
+    {
+      "id": "k8s-b1-q4",
+      "difficulty": "intermediate",
+      "question": "Naye pod ko kaunsa node milega, ye kaun decide karta hai?",
+      "options": ["kubelet", "kube-scheduler", "etcd", "Deployment controller"],
+      "correctIndex": 1,
+      "explanation": "Scheduler requests, taints, affinity dekh ke node choose karta hai aur pod pe nodeName set karta hai."
+    },
+    {
+      "id": "k8s-b1-q5",
+      "difficulty": "intermediate",
+      "question": "`kubectl apply --dry-run=server` ka fayda kya hai?",
+      "options": ["Object turant save hota hai", "Sirf local YAML print hota hai", "API server validation aur admission chalte hain bina save kiye", "Cluster restart hota hai"],
+      "correctIndex": 2,
+      "explanation": "Server-side dry run real validation/defaulting/admission errors pakadta hai, persist nahi karta."
+    },
+    {
+      "id": "k8s-b1-q6",
+      "difficulty": "intermediate",
+      "question": "1.36 cluster ke saath kaunse kubectl versions supported hain (version skew policy)?",
+      "options": ["Sirf 1.36", "1.35 se 1.37", "1.30 se 1.36", "Koi bhi version"],
+      "correctIndex": 1,
+      "explanation": "kubectl API server se ek minor upar ya neeche tak supported hai."
+    },
+    {
+      "id": "k8s-b1-q7",
+      "difficulty": "advanced",
+      "question": "Kubernetes controllers ko 'level-triggered' kyun kaha jaata hai?",
+      "options": ["Wo sirf events pe react karte hain, miss hua to state galat rehti hai", "Wo har loop mein desired vs observed state compare karte hain, isliye missed event bhi agle loop mein theek ho jaata hai", "Wo sirf node level pe chalte hain", "Wo CPU level dekh ke trigger hote hain"],
+      "correctIndex": 1,
+      "explanation": "Reconciliation poori state dekhti hai, sirf events nahi — isliye system self-correcting hai."
+    },
+    {
+      "id": "k8s-b1-q8",
+      "difficulty": "advanced",
+      "question": "AKS mein `kubectl get pods -n kube-system` pe etcd aur kube-apiserver pods kyun nahi dikhte?",
+      "options": ["Wo crash ho gaye", "AKS mein etcd use nahi hota", "Control plane Azure-managed hai aur tumhare nodes pe nahi chalta", "RBAC ne chhupa diye"],
+      "correctIndex": 2,
+      "explanation": "Managed Kubernetes mein control plane provider ke infrastructure pe chalta hai; tum sirf worker nodes dekhte ho."
+    },
+    {
+      "id": "k8s-b1-q9",
+      "difficulty": "advanced",
+      "question": "Production cluster ko galti se badalne se bachane ka sabse strong tareeka?",
+      "options": ["Prompt colour badalna", "RBAC se developers ko read-only access aur changes sirf pipeline/GitOps se", "kubectl uninstall karna", "Har command pe --dry-run=client"],
+      "correctIndex": 1,
+      "explanation": "Prompt/kubeconfig habits madad karti hain, lekin enforcement RBAC aur controlled deployment path se aata hai."
+    }
+  ]
+}

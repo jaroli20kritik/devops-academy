@@ -1,0 +1,61 @@
+# DevOps Learning Academy (ye website khud) ka CI.
+# Web steps course workspace mein locally chala kar dekhe gaye (11 Dec 2026);
+# .NET job yahan nahi chal saka (workspace mein .NET SDK download blocked) — GitHub pe pehli run dekhna.
+name: academy-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: academy-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - run: npm ci
+      - name: Lesson format check (18 sections, quizzes)
+        run: npm run content:check
+      - name: Tests
+        run: npm test
+      - name: Build
+        run: npm run build
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web-dist
+          path: web/dist/
+          retention-days: 7
+
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: api/global.json
+      - run: dotnet build DevOpsAcademy.sln -c Release
+      - run: dotnet test DevOpsAcademy.sln -c Release --no-build

@@ -1,0 +1,28 @@
+# JAAN-BOOJH KAR GALAT workflow — actionlint ki training ke liye. Kabhi use mat karna.
+name: bad-ci
+
+on:
+  pull_request_target:
+  push:
+    branchs: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latst
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Greet
+        run: |
+          echo "Thanks for PR: ${{ github.event.pull_request.title }}"
+
+      - name: Build
+        run: dotnet build Ems.slnx
+
+  deploy:
+    needs: biuld
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ${{ secrets.AZURE_PASSWORD }}

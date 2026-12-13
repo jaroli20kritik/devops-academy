@@ -1,0 +1,106 @@
+{
+  "questions": [
+    {
+      "id": "linux-text-append",
+      "difficulty": "beginner",
+      "question": "File ke end mein line jodni hai bina purana content mitaye. Operator?",
+      "options": [">", ">>", "|", "2>"],
+      "correctIndex": 1,
+      "explanation": "> overwrite karta hai; >> append."
+    },
+    {
+      "id": "linux-text-pipe",
+      "difficulty": "beginner",
+      "question": "`grep ERROR app.log | wc -l` mein pipe kya kar raha hai?",
+      "options": [
+        "Dono commands ko file mein save",
+        "grep ka output wc ke input mein bhej raha hai",
+        "Errors chhupa raha hai",
+        "wc pehle chalata hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pipe stdout ko agle command ke stdin se jodta hai."
+    },
+    {
+      "id": "linux-text-grep-v",
+      "difficulty": "beginner",
+      "question": "Log se INFO lines hata ke baaki sab dekhna hai. Command?",
+      "options": ["grep INFO app.log", "grep -v INFO app.log", "grep -c INFO app.log", "grep -i INFO app.log"],
+      "correctIndex": 1,
+      "explanation": "-v invert match — jo pattern match na kare."
+    },
+    {
+      "id": "linux-text-redirect-order",
+      "difficulty": "intermediate",
+      "question": "stdout aur stderr dono build.log mein chahiye. Sahi?",
+      "options": ["./build.sh 2>&1 > build.log", "./build.sh > build.log 2>&1", "./build.sh | build.log", "./build.sh 2> build.log"],
+      "correctIndex": 1,
+      "explanation": "Redirections left-to-right: pehle stdout file pe, phir stderr usi jagah."
+    },
+    {
+      "id": "linux-text-uniq",
+      "difficulty": "intermediate",
+      "question": "Endpoint-wise count ke liye `awk '{print $5}' app.log | uniq -c` galat counts deta hai. Kyun?",
+      "options": [
+        "awk galat hai",
+        "uniq sirf lagataar duplicates jodta hai; pehle sort chahiye",
+        "uniq -c exist nahi karta",
+        "File badi hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "sort | uniq -c | sort -rn standard pattern hai."
+    },
+    {
+      "id": "linux-text-sed-dry",
+      "difficulty": "intermediate",
+      "question": "Config file mein replace karne se pehle safe tareeka?",
+      "options": [
+        "Seedha sed -i",
+        "Pehle sed bina -i chala ke output dekho, phir sed -i.bak (backup ke saath)",
+        "rm karke nayi file",
+        "chmod 777"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bina -i sed sirf screen pe dikhata hai; -i.bak backup rakhta hai."
+    },
+    {
+      "id": "linux-text-substring",
+      "difficulty": "advanced",
+      "question": "`grep 500 app.log` 500 status ke saath '1500ms' wali lines bhi de raha hai. Best fix?",
+      "options": [
+        "grep -i 500",
+        "Exact field compare: awk '$6 == 500' (ya \" 500 \" / -w)",
+        "grep -v 500",
+        "sort karke grep"
+      ],
+      "correctIndex": 1,
+      "explanation": "grep substring match karta hai; field-based ya word-boundary match exact hota hai."
+    },
+    {
+      "id": "linux-text-awk-numeric",
+      "difficulty": "advanced",
+      "question": "awk mein `gsub(\"ms\",\"\",$7)` ke baad `$7 > 1000` har line print kar raha hai. Kyun?",
+      "options": [
+        "awk bug",
+        "gsub ke baad field string ban gaya aur comparison string-wise hua; $7+0 > 1000 se numeric karo",
+        "1000 bahut chhota hai",
+        "File encoding"
+      ],
+      "correctIndex": 1,
+      "explanation": "awk mein field modify hone pe string comparison ho sakta hai; +0 numeric force karta hai."
+    },
+    {
+      "id": "linux-text-find-exec",
+      "difficulty": "advanced",
+      "question": "`find -exec gzip {} \\;` aur `find -exec gzip {} +` mein farak?",
+      "options": [
+        "Koi farak nahi",
+        "\\; har file pe alag gzip process; + kai files ek command mein (fast)",
+        "+ files delete karta hai",
+        "\\; sirf folders pe"
+      ],
+      "correctIndex": 1,
+      "explanation": "+ batching karta hai, xargs jaisa."
+    }
+  ]
+}

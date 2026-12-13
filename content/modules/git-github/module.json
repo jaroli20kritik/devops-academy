@@ -1,0 +1,8 @@
+{
+  "slug": "git-github",
+  "title": "Git aur GitHub",
+  "level": 1,
+  "order": 2,
+  "summary": "Version control, branching, pull requests, merge conflicts, team workflow",
+  "prerequisites": []
+}

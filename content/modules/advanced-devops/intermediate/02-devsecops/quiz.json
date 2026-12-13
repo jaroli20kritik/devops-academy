@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "ad-i2-q1",
+      "difficulty": "beginner",
+      "question": "SBOM ka full form aur kaam?",
+      "options": ["Software Build Output Manager — builds chalata hai", "Software Bill of Materials — artifact ke components/versions ki list", "Secure Backup Of Memory", "Service Bus Operations Monitor"],
+      "correctIndex": 1,
+      "explanation": "CycloneDX/SPDX formats; CVE response ke liye inventory."
+    },
+    {
+      "id": "ad-i2-q2",
+      "difficulty": "beginner",
+      "question": "Secret leak hone pe sabse pehla kadam?",
+      "options": ["Git history rewrite", "Secret rotate/revoke karna", "Repo private karna", "Developer ko block karna"],
+      "correctIndex": 1,
+      "explanation": "Copies pehle hi phail chuki ho sakti hain; rotation hi asli fix."
+    },
+    {
+      "id": "ad-i2-q3",
+      "difficulty": "beginner",
+      "question": "Kubernetes mein non-compliant resources ko create hone se rokne wala component?",
+      "options": ["kubelet", "Admission controller policies (Kyverno/Gatekeeper)", "CoreDNS", "kube-proxy"],
+      "correctIndex": 1,
+      "explanation": "Admission har API request pe validate/mutate karta hai."
+    },
+    {
+      "id": "ad-i2-q4",
+      "difficulty": "intermediate",
+      "question": "March 2026 Trivy incident mein kaun si pipelines safe rahi?",
+      "options": ["Jo latest tag use karti thi", "Jo trivy-action ko full commit SHA pe pin karti thi", "Jo self-hosted runners pe thi", "Jo private repos thi"],
+      "correctIndex": 1,
+      "explanation": "Tags force-push hue the; SHA immutable hai."
+    },
+    {
+      "id": "ad-i2-q5",
+      "difficulty": "intermediate",
+      "question": "Real detect-secrets run mein kya hua?",
+      "options": ["Dono secrets pakde", "Storage account key pakdi, SQL connection string ka password miss hua", "Kuch nahi pakda", "False positive aaya"],
+      "correctIndex": 1,
+      "explanation": "Scanner safety net hai, guarantee nahi — secrets ko design se hatao."
+    },
+    {
+      "id": "ad-i2-q6",
+      "difficulty": "intermediate",
+      "question": "Nayi admission policy roll out karne ka safe tareeka?",
+      "options": ["Seedha Enforce", "Pehle Audit/warn mode, violations fix, phir Enforce", "Sirf staging mein kabhi enforce nahi", "Policy ko disable rakho"],
+      "correctIndex": 1,
+      "explanation": "Seedha enforce existing workloads ke rollouts tod sakta hai."
+    },
+    {
+      "id": "ad-i2-q7",
+      "difficulty": "advanced",
+      "question": "Provenance attestation signature se zyada kya batata hai?",
+      "options": ["Kuch nahi", "Artifact kaise/kahan/kis source commit aur workflow se bana — policy decisions ke liye", "Image size", "CVE list"],
+      "correctIndex": 1,
+      "explanation": "Jaise: sirf main branch ke protected workflow se bani images deploy hon."
+    },
+    {
+      "id": "ad-i2-q8",
+      "difficulty": "advanced",
+      "question": "PR-time checks ke saath admission policies bhi kyun?",
+      "options": ["Duplicate hai, zaroori nahi", "PR checks bypass ho sakte hain (direct apply, emergency); admission har request enforce karta hai", "Admission fast hai", "PR checks paid hain"],
+      "correctIndex": 1,
+      "explanation": "Defence in depth — same rule kai layers pe, taaki ek bypass se kuch na toote."
+    },
+    {
+      "id": "ad-i2-q9",
+      "difficulty": "advanced",
+      "question": "SLSA v1.2 (Nov 2025) ka mukhya addition?",
+      "options": ["Build L4", "Source track", "SBOM format", "Container runtime track"],
+      "correctIndex": 1,
+      "explanation": "Build track ke saath source integrity (history, reviews, controls) ke levels."
+    }
+  ]
+}

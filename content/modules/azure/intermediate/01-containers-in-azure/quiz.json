@@ -1,0 +1,91 @@
+{
+  "questions": [
+    {
+      "id": "az-i1-q1",
+      "difficulty": "beginner",
+      "question": "Container App ko ACR se password ke bina image pull karne ke liye kya chahiye?",
+      "options": ["ACR admin user", "Managed identity + AcrPull role", "Public registry", "SAS token"],
+      "correctIndex": 1,
+      "explanation": "Identity ko registry scope pe AcrPull, app config mein registry + identity."
+    },
+    {
+      "id": "az-i1-q2",
+      "difficulty": "beginner",
+      "question": "Container Apps mein 'revision' kya hai?",
+      "options": ["Git commit", "App ka immutable snapshot (image + template)", "Log file", "Replica ka naam"],
+      "correctIndex": 1,
+      "explanation": "Template / image change → nayi revision."
+    },
+    {
+      "id": "az-i1-q3",
+      "difficulty": "beginner",
+      "question": "`az acr build` ko local Docker daemon chahiye?",
+      "options": ["Haan", "Nahi — source upload hota hai, ACR mein build", "Sirf Windows pe", "Sirf Premium SKU"],
+      "correctIndex": 1,
+      "explanation": "ACR Tasks cloud mein build karta hai; `az acr login` ko local Docker chahiye."
+    },
+    {
+      "id": "az-i1-q4",
+      "difficulty": "intermediate",
+      "question": "Revision unhealthy; app logs mein port 80, ingress targetPort 8080. Fix?",
+      "options": [
+        "minReplicas 0",
+        "App port aur targetPort match karo (.NET 8+ default 8080)",
+        "ACR SKU badlo",
+        "Region badlo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ingress aur container port mismatch common deploy failure hai."
+    },
+    {
+      "id": "az-i1-q5",
+      "difficulty": "intermediate",
+      "question": "AcrPull role assignment ka sahi scope (least privilege)?",
+      "options": ["Subscription", "Resource group", "Specific registry", "Tenant"],
+      "correctIndex": 2,
+      "explanation": "Registry scope sirf us registry pe access deta hai."
+    },
+    {
+      "id": "az-i1-q6",
+      "difficulty": "intermediate",
+      "question": "Course ke recorded ARM output mein Container App ke `registries` entry mein kya tha?",
+      "options": ["username + passwordSecretRef", "server + identity (resource ID)", "Sirf server", "Admin token"],
+      "correctIndex": 1,
+      "explanation": "Passwordless pull — sirf identity ka reference."
+    },
+    {
+      "id": "az-i1-q7",
+      "difficulty": "advanced",
+      "question": "Canary release Container Apps mein kaise karoge?",
+      "options": [
+        "Do alag environments",
+        "Multiple revision mode + traffic weights (90 / 10), monitor, phir shift ya rollback",
+        "minReplicas 0",
+        "Naya ACR"
+      ],
+      "correctIndex": 1,
+      "explanation": "Weights instant rollback bhi dete hain."
+    },
+    {
+      "id": "az-i1-q8",
+      "difficulty": "advanced",
+      "question": "Readiness probe DB check karta hai; DB 1 minute down → saari replicas traffic se bahar. Better design?",
+      "options": [
+        "Probes hata do",
+        "Liveness = process alive; readiness ko dependency outages pe graceful rakho (degraded mode / circuit breaker)",
+        "minReplicas 10",
+        "Probe interval 1 sec"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dependency failure ko poore app ka 'not ready' banane se cascading outage."
+    },
+    {
+      "id": "az-i1-q9",
+      "difficulty": "advanced",
+      "question": "EMS ke monthly payroll batch (2 ghante) ke liye Container Apps mein best fit?",
+      "options": ["HTTP app mein background thread", "Container Apps Job (scheduled)", "minReplicas 1 app", "ACR Task"],
+      "correctIndex": 1,
+      "explanation": "Jobs run-to-completion, retries / timeouts ke saath; HTTP app scale-to-zero / revision change pe kill ho sakti hai."
+    }
+  ]
+}

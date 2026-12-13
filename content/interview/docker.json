@@ -1,0 +1,68 @@
+{
+  "module": "docker",
+  "questions": [
+    {
+      "id": "docker-1",
+      "level": "basic",
+      "question": "Image aur container mein kya farak hai?",
+      "answer": "Image read-only template hai (layers: base OS, runtime, app). Container us image ka chalta hua instance hai, upar ek writable layer ke saath. Ek image se kai containers chal sakte hain.",
+      "lesson": "docker/docker-basics/images-and-containers"
+    },
+    {
+      "id": "docker-2",
+      "level": "basic",
+      "question": "Container VM se kaise alag hai?",
+      "answer": "Container host ka kernel share karta hai aur sirf process isolate karta hai (namespaces, cgroups) — seconds mein start, MBs mein size. VM poora guest OS chalata hai — zyada isolation, zyada overhead.",
+      "lesson": "docker/docker-basics/docker-vs-virtual-machine"
+    },
+    {
+      "id": "docker-3",
+      "level": "basic",
+      "question": "`-p 5000:8080` ka matlab?",
+      "answer": "Host ka port 5000 container ke port 8080 pe forward. .NET 8+ images default 8080 pe sunti hain, isliye right side 8080.",
+      "lesson": "docker/docker-commands/port-mapping-and-environment-variables"
+    },
+    {
+      "id": "docker-4",
+      "level": "intermediate",
+      "question": "Multi-stage Dockerfile ke fayde?",
+      "answer": "SDK stage mein restore/build/publish, final stage mein sirf aspnet runtime + publish output. Image chhoti (SDK ke ~900MB nahi), kam attack surface, build tools production mein nahi.",
+      "lesson": "docker/production-images/multi-stage-builds-and-image-optimization"
+    },
+    {
+      "id": "docker-5",
+      "level": "intermediate",
+      "question": "Docker layer caching ka fayda kaise uthate ho?",
+      "answer": "Kam badalne wali cheezein upar: pehle sirf .csproj copy + `dotnet restore`, phir baaki source. Code badalne pe restore layer cache se aati hai. .dockerignore se bin/obj/.git bahar rakho.",
+      "lesson": "docker/dockerfile/dockerfile-line-by-line"
+    },
+    {
+      "id": "docker-6",
+      "level": "intermediate",
+      "question": "Container ko secure kaise banate ho?",
+      "answer": "Non-root user (official .NET images ka `app` user), minimal/chiseled base, read-only filesystem jahan possible, secrets image mein nahi (runtime pe), image scanning (Trivy), pinned base image digest, aur sirf zaroori ports.",
+      "lesson": "docker/production-images/docker-security"
+    },
+    {
+      "id": "docker-7",
+      "level": "scenario",
+      "question": "Container start hote hi exit ho jaata hai (Exited (1)). Kaise debug karoge?",
+      "answer": "`docker logs <container>` pehle — aksar missing config/connection string ya exception. `docker inspect` se exit code, OOMKilled. Interactive debug: `docker run -it --entrypoint sh image` ya `docker run` bina -d. Env vars aur mounted files verify karo.",
+      "lesson": "docker/troubleshooting/container-logs-and-troubleshooting"
+    },
+    {
+      "id": "docker-8",
+      "level": "scenario",
+      "question": "Compose mein API SQL Server se pehle start ho jaati hai aur crash karti hai. Fix?",
+      "answer": "SQL service pe healthcheck aur API mein `depends_on: sqlserver: condition: service_healthy`. Saath mein app mein retry logic (EF Core `EnableRetryOnFailure`) — kyunki production mein bhi DB thodi der unavailable ho sakta hai.",
+      "lesson": "docker/docker-compose/docker-compose-multi-container"
+    },
+    {
+      "id": "docker-9",
+      "level": "scenario",
+      "question": "Image 1.2GB ki hai, pull slow hai. Kaise chhoti karoge?",
+      "answer": "`docker history` se bade layers dekho; multi-stage use karo, runtime image (aspnet ya chiseled) pe shift, .dockerignore, ek RUN mein install+cleanup, aur unnecessary files COPY mat karo. Ho sake to trimmed/self-contained publish ke trade-offs test karo.",
+      "lesson": "docker/production-images/multi-stage-builds-and-image-optimization"
+    }
+  ]
+}

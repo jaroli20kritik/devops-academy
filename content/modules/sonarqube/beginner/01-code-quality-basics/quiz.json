@@ -1,0 +1,111 @@
+{
+  "questions": [
+    {
+      "id": "sq-b1-q1",
+      "difficulty": "beginner",
+      "question": "Static analysis ka sabse sahi matlab?",
+      "options": [
+        "Production mein app ko monitor karna",
+        "Code ko chalaye bina bugs, vulnerabilities aur code smells dhoondhna",
+        "Load testing",
+        "Manual code review"
+      ],
+      "correctIndex": 1,
+      "explanation": "Static analysis code execute kiye bina rules lagata hai; dynamic testing code chala ke behaviour dekhti hai."
+    },
+    {
+      "id": "sq-b1-q2",
+      "difficulty": "beginner",
+      "question": "C# / .NET solution ko analyse karne ke liye kaunsa scanner?",
+      "options": ["SonarScanner CLI with sonar-project.properties", "SonarScanner for .NET (dotnet-sonarscanner)", "SonarScanner for Maven", "eslint-plugin-sonarjs"],
+      "correctIndex": 1,
+      "explanation": ".NET ke liye begin / build / end wala SonarScanner for .NET; ye Roslyn analyzers build ke saath chalata hai."
+    },
+    {
+      "id": "sq-b1-q3",
+      "difficulty": "beginner",
+      "question": "SonarQube Community Build mein kaunsi cheez nahi milti?",
+      "options": ["Main branch analysis", "Quality gates", "Pull request analysis aur PR decoration", "Dashboard"],
+      "correctIndex": 2,
+      "explanation": "Community Build sirf main branch analyse karta hai; PR analysis / decoration Developer edition+ ya Cloud paid plans mein."
+    },
+    {
+      "id": "sq-b1-q4",
+      "difficulty": "intermediate",
+      "question": ".NET analysis mein steps ka sahi order?",
+      "options": [
+        "build → begin → end",
+        "begin → build (--no-incremental) → end",
+        "end → begin → build",
+        "begin → end → build"
+      ],
+      "correctIndex": 1,
+      "explanation": "begin rules / targets set karta hai, build ke dauraan analyzers chalte hain, end report upload karta hai."
+    },
+    {
+      "id": "sq-b1-q5",
+      "difficulty": "intermediate",
+      "question": "Docker pe SonarQube start hote hi band; logs mein vm.max_map_count error. Fix?",
+      "options": [
+        "Container ko zyada CPU do",
+        "Host (ya WSL VM) pe vm.max_map_count ko 524288 ya zyada set karo",
+        "Postgres version badlo",
+        "Port 9000 badlo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Elasticsearch ki kernel requirement; course workspace pe pre-check ne default 65530 dikhaya tha (recorded)."
+    },
+    {
+      "id": "sq-b1-q6",
+      "difficulty": "intermediate",
+      "question": "EMS .NET repo mein sonar-project.properties mein exclusions likhe, effect nahi hua. Kyun?",
+      "options": [
+        "File ka naam galat hai",
+        "SonarScanner for .NET sonar-project.properties use nahi karta",
+        "Exclusions sirf Cloud pe chalte hain",
+        "Token galat hai"
+      ],
+      "correctIndex": 1,
+      "explanation": ".NET scanner ko parameters begin command (/d:...) ya project settings UI se dene hote hain."
+    },
+    {
+      "id": "sq-b1-q7",
+      "difficulty": "advanced",
+      "question": "dotnet tool install dotnet-sonarscanner (bina version) ke baad purane SonarQube 10.x server pe pipeline fail. Wajah?",
+      "options": [
+        "Token expire",
+        "Scanner v12 aa gaya jo Server 2025.1 LTA se purane versions support nahi karta",
+        "Docker image missing",
+        "Coverage file missing"
+      ],
+      "correctIndex": 1,
+      "explanation": "v12 breaking change: Server 2025.1+ / Community Build 25.1+ chahiye. Version pin karo ya server upgrade."
+    },
+    {
+      "id": "sq-b1-q8",
+      "difficulty": "advanced",
+      "question": "Course mein eslint-plugin-sonarjs ne salary.js pe 4 issues diye lekin const apiPassword = \"Admin@123\" flag nahi hua. Isse kya seekh?",
+      "options": [
+        "Hard-coded passwords theek hain",
+        "Har tool / config ki coverage limited hai; review, secrets scanning aur aur layers chahiye",
+        "ESLint toota hua hai",
+        "SonarQube JS support nahi karta"
+      ],
+      "correctIndex": 1,
+      "explanation": "Recorded run mein ye miss hua — '0 issues' ka matlab 'secure' nahi."
+    },
+    {
+      "id": "sq-b1-q9",
+      "difficulty": "advanced",
+      "question": "Company policy: source code company network se bahar nahi ja sakta, PR decoration chahiye. Best option?",
+      "options": [
+        "SonarQube Cloud Free",
+        "Community Build",
+        "Self-hosted SonarQube Server Developer edition (ya upar)",
+        "Sirf IDE extension"
+      ],
+      "correctIndex": 2,
+      "explanation": "Self-hosted data network ke andar rakhta hai aur Developer+ mein branch / PR analysis + decoration hai."
+    }
+  ]
+}

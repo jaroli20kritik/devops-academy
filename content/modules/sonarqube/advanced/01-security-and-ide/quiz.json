@@ -1,0 +1,96 @@
+{
+  "questions": [
+    {
+      "id": "sq-a1-q1",
+      "difficulty": "beginner",
+      "question": "Security hotspot kya hai?",
+      "options": [
+        "Confirmed vulnerability",
+        "Security-sensitive code jise insaan review karke Safe / Fixed / Acknowledged kare",
+        "Server ka CPU spike",
+        "Duplicate code"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hotspot review maangta hai; vulnerability fix maangti hai."
+    },
+    {
+      "id": "sq-a1-q2",
+      "difficulty": "beginner",
+      "question": "SonarLint ka current naam?",
+      "options": ["SonarQube for IDE", "SonarCloud", "SonarScanner", "Sonar way"],
+      "correctIndex": 0,
+      "explanation": "SonarQube for IDE — Visual Studio, VS Code, JetBrains, Eclipse ke liye free extension."
+    },
+    {
+      "id": "sq-a1-q3",
+      "difficulty": "beginner",
+      "question": "SQL injection ka sahi fix?",
+      "options": ["Input se single quote hata do", "Parameterised queries / ORM", "Query uppercase karo", "try-catch lagao"],
+      "correctIndex": 1,
+      "explanation": "Parameters input ko data rakhte hain; escaping fragile hai."
+    },
+    {
+      "id": "sq-a1-q4",
+      "difficulty": "intermediate",
+      "question": "Course ke sqli_demo.py mein payload x' OR '1'='1 ne concatenated query pe kya kiya?",
+      "options": ["Error diya", "Saare employees ki salary return ki", "0 rows", "DB delete kiya"],
+      "correctIndex": 1,
+      "explanation": "Recorded run: BAD rows mein teeno employees; SAFE (parameter) ne 0 rows diye."
+    },
+    {
+      "id": "sq-a1-q5",
+      "difficulty": "intermediate",
+      "question": "Taint (injection) analysis kahan available nahi hai (Dec 2026 feature table)?",
+      "options": ["SonarQube Cloud Free", "SonarQube Server Developer", "SonarQube Community Build", "SonarQube Cloud Team"],
+      "correctIndex": 2,
+      "explanation": "Community Build mein injection vulnerabilities detection nahi; Cloud (Free bhi) aur Server editions mein hai."
+    },
+    {
+      "id": "sq-a1-q6",
+      "difficulty": "intermediate",
+      "question": "Connected mode mein server pe 'False positive' mark kiya issue IDE mein?",
+      "options": ["Phir bhi dikhega", "Sync hoke hide ho jaata hai", "Error ban jaata hai", "Delete ho jaata hai"],
+      "correctIndex": 1,
+      "explanation": "Connected mode suppressed / accepted issues sync karta hai — noise kam."
+    },
+    {
+      "id": "sq-a1-q7",
+      "difficulty": "advanced",
+      "question": "Dynamic ORDER BY column user input se lena hai. Safe approach?",
+      "options": [
+        "Column name ko parameter bana do",
+        "Allow-list (enum / dictionary) se known column names map karo",
+        "Input escape karo",
+        "Stored procedure mein string concat"
+      ],
+      "correctIndex": 1,
+      "explanation": "Identifiers parameterise nahi hote; allow-list hi safe tareeka hai."
+    },
+    {
+      "id": "sq-a1-q8",
+      "difficulty": "advanced",
+      "question": "Visual Studio extension v9+ ke baad IDE mein issue nahi dikha lekin CI gate fail. Ek valid wajah?",
+      "options": [
+        "IDE ab sirf open files analyse karta hai; cross-file / full-solution issues CI pe hi",
+        "IDE ne bug chhupaya",
+        "Token galat",
+        "CI galat hai"
+      ],
+      "correctIndex": 0,
+      "explanation": "v9.0 se full solution analysis hata; taint jaise cross-file rules server-side."
+    },
+    {
+      "id": "sq-a1-q9",
+      "difficulty": "advanced",
+      "question": "Gate pass karwane ke liye team saare hotspots 'Safe' mark kar rahi hai. Best control?",
+      "options": [
+        "Hotspots condition gate se hata do",
+        "Hotspot admin permission limited, har Safe pe reason, security champion review / audit",
+        "Kuch mat karo",
+        "Analysis band"
+      ],
+      "correctIndex": 1,
+      "explanation": "Review ki integrity permissions aur process se bachti hai."
+    }
+  ]
+}

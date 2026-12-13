@@ -1,0 +1,106 @@
+{
+  "questions": [
+    {
+      "id": "gha-i2-q1",
+      "difficulty": "beginner",
+      "question": "Required status check ka kaam kya hai?",
+      "options": [
+        "Workflow ko fast banana",
+        "Specified checks success hon tabhi PR merge hone dena",
+        "Secrets encrypt karna",
+        "Runner choose karna"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ruleset ka rule: latest commit pe required checks pass hone chahiye, warna merge block."
+    },
+    {
+      "id": "gha-i2-q2",
+      "difficulty": "beginner",
+      "question": "Reusable workflow banane ke liye kaunsa trigger chahiye?",
+      "options": ["workflow_dispatch", "workflow_run", "workflow_call", "repository_dispatch"],
+      "correctIndex": 2,
+      "explanation": "on: workflow_call workflow ko doosre workflows se job-level `uses:` ke through callable banata hai."
+    },
+    {
+      "id": "gha-i2-q3",
+      "difficulty": "beginner",
+      "question": "Composite action ke har `run` step mein kya likhna zaroori hai?",
+      "options": ["id:", "shell:", "timeout-minutes:", "if:"],
+      "correctIndex": 1,
+      "explanation": "Composite actions mein run steps ko default shell nahi milta; shell: bash / pwsh likhna padta hai."
+    },
+    {
+      "id": "gha-i2-q4",
+      "difficulty": "intermediate",
+      "question": "Required check wale workflow pe `paths: [src/**]` lagaya. Sirf README wala PR kya dikhayega?",
+      "options": [
+        "Check pass",
+        "Check fail",
+        "\"Expected — Waiting for status to be reported\" pe atka",
+        "Automatic merge"
+      ],
+      "correctIndex": 2,
+      "explanation": "Workflow chala hi nahi to check report nahi hota. Workflow hamesha chalao aur andar changes job se heavy jobs skip karo."
+    },
+    {
+      "id": "gha-i2-q5",
+      "difficulty": "intermediate",
+      "question": "Local composite action `./.github/actions/setup-ems` use karne se pehle kya zaroori hai?",
+      "options": [
+        "actions/checkout step",
+        "secrets: inherit",
+        "permissions: write-all",
+        "Marketplace pe publish"
+      ],
+      "correctIndex": 0,
+      "explanation": "./ path checkout kiye workspace se resolve hota hai; bina checkout ke action.yml milegi hi nahi."
+    },
+    {
+      "id": "gha-i2-q6",
+      "difficulty": "intermediate",
+      "question": "Merge queue enable karne ke baad PRs queue mein atak gaye. Workflow mein kya missing hai?",
+      "options": ["merge_group trigger", "schedule trigger", "push: tags", "workflow_call"],
+      "correctIndex": 0,
+      "explanation": "Merge queue ke required checks ke liye workflows ko merge_group event pe bhi chalna chahiye."
+    },
+    {
+      "id": "gha-i2-q7",
+      "difficulty": "advanced",
+      "question": "Required job `unit-tests` `needs: changes` hai. `changes` fail hua aur unit-tests skip hua. Bina gate ke kya hoga?",
+      "options": [
+        "PR block hoga",
+        "Skipped = success maana jaata hai, isliye PR merge ho sakta hai",
+        "Workflow automatically re-run hoga",
+        "Ruleset disable ho jaayega"
+      ],
+      "correctIndex": 1,
+      "explanation": "Skipped jobs success report karti hain. Isliye if: always() wala gate job jo needs.*.result check kare, wahi required rakho."
+    },
+    {
+      "id": "gha-i2-q8",
+      "difficulty": "advanced",
+      "question": "Course mein actionlint 1.7.12 ne `uses: $/.github/workflows/x.yml` pe kya kiya (git repo ke andar)?",
+      "options": [
+        "Exit 0, sab theek",
+        "Format error diya — ye version $/ self-repository syntax nahi pehchanta",
+        "Workflow ko auto-fix kiya",
+        "Sirf warning di"
+      ],
+      "correctIndex": 1,
+      "explanation": "$/ GitHub pe valid hai (July 2026), lekin ye linter version use reject karta hai; isliye samples mein ./ rakha gaya."
+    },
+    {
+      "id": "gha-i2-q9",
+      "difficulty": "advanced",
+      "question": "Org-wide CI template ko callers kaise reference karein taaki template ka breaking change sab repos na tode?",
+      "options": [
+        "@main se",
+        "Tag (@v1) ya full commit SHA se pin, aur Dependabot se updates",
+        "Copy-paste karke",
+        "secrets: inherit se"
+      ],
+      "correctIndex": 1,
+      "explanation": "Branch ref move hota hai; tag / SHA pin controlled upgrades dete hain."
+    }
+  ]
+}

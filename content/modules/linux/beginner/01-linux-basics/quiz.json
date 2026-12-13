@@ -1,0 +1,91 @@
+{
+  "questions": [
+    {
+      "id": "linux-basics-kernel-distro",
+      "difficulty": "beginner",
+      "question": "Linux kernel aur distribution mein farak?",
+      "options": [
+        "Dono same hain",
+        "Kernel OS ka core hai; distribution = kernel + tools + package manager (jaise Ubuntu)",
+        "Distribution sirf desktop ke liye hota hai",
+        "Kernel ek GUI hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ubuntu, Debian, RHEL, Alpine — sab Linux kernel pe bane distributions hain."
+    },
+    {
+      "id": "linux-basics-wsl-install",
+      "difficulty": "beginner",
+      "question": "Windows 11 pe Linux (Ubuntu) chalane ka sabse simple tareeka?",
+      "options": ["Dual boot", "Admin PowerShell mein wsl --install", "Visual Studio installer", "Docker Desktop delete"],
+      "correctIndex": 1,
+      "explanation": "wsl --install WSL features enable karke default Ubuntu install karta hai."
+    },
+    {
+      "id": "linux-basics-hidden",
+      "difficulty": "beginner",
+      "question": "Hidden files (jaise .bashrc) dekhne ke liye?",
+      "options": ["ls -h", "ls -a", "ls -r", "cat ."],
+      "correctIndex": 1,
+      "explanation": "-a (all) un files ko bhi dikhata hai jinke naam . se shuru hote hain."
+    },
+    {
+      "id": "linux-basics-paths",
+      "difficulty": "intermediate",
+      "question": "Aap /home/ravi/ems/src mein ho. `cd ../logs` aapko kahan le jayega?",
+      "options": ["/home/ravi/logs", "/home/ravi/ems/logs", "/logs", "/home/ravi/ems/src/logs"],
+      "correctIndex": 1,
+      "explanation": ".. = /home/ravi/ems, phir logs."
+    },
+    {
+      "id": "linux-basics-config-dir",
+      "difficulty": "intermediate",
+      "question": "Linux mein system aur services ki configuration files aam taur pe kahan hoti hain?",
+      "options": ["/tmp", "/etc", "/proc", "/dev"],
+      "correctIndex": 1,
+      "explanation": "/etc config ke liye; /var/log logs, /var/lib data, /tmp temporary."
+    },
+    {
+      "id": "linux-basics-big-log",
+      "difficulty": "intermediate",
+      "question": "2 GB log file ki aakhri errors live dekhni hain. Best command?",
+      "options": ["cat app.log", "tail -f app.log", "rm app.log", "head app.log"],
+      "correctIndex": 1,
+      "explanation": "tail -f aakhri lines dikha ke naye lines aate hi print karta hai."
+    },
+    {
+      "id": "linux-basics-mnt-c",
+      "difficulty": "advanced",
+      "question": "WSL mein project /mnt/c/src/ems pe hai aur npm/dotnet builds bahut slow hain. Best fix?",
+      "options": [
+        "Zyada RAM kharido",
+        "Project ko Linux filesystem (jaise ~/src/ems) mein move karo",
+        "WSL 1 pe wapas jao",
+        "Antivirus band"
+      ],
+      "correctIndex": 1,
+      "explanation": "WSL 2 mein Windows drive (/mnt/c) pe cross-OS file access slow hai; Linux filesystem pe tools fast chalte hain."
+    },
+    {
+      "id": "linux-basics-deleted-open",
+      "difficulty": "advanced",
+      "question": "Badi log file `rm` ki lekin `df` mein space free nahi hui. Kyun?",
+      "options": [
+        "rm kaam nahi karta",
+        "Koi process abhi bhi file open rakhe hai; handle band hone tak space free nahi hota",
+        "Disk kharab hai",
+        "File /tmp mein chali gayi"
+      ],
+      "correctIndex": 1,
+      "explanation": "lsof se process dhundho; aage se truncate (: > file) better hai."
+    },
+    {
+      "id": "linux-basics-cp-dest",
+      "difficulty": "advanced",
+      "question": "`backup/` folder pehle se hai. `cp -r deploy backup` ke baad deploy ki files kahan hongi?",
+      "options": ["backup/ ke andar seedhe", "backup/deploy/ ke andar", "Error", "deploy/backup/"],
+      "correctIndex": 1,
+      "explanation": "Destination folder exist kare to source folder uske andar copy hota hai; sirf contents ke liye cp -r deploy/. backup/."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "questions": [
+    {
+      "id": "az-i2-q1",
+      "difficulty": "beginner",
+      "question": "Bicep file compile hoke kya banti hai?",
+      "options": ["Terraform state", "ARM JSON template", "Docker image", "PowerShell script"],
+      "correctIndex": 1,
+      "explanation": "Azure Resource Manager ARM JSON deploy karta hai."
+    },
+    {
+      "id": "az-i2-q2",
+      "difficulty": "beginner",
+      "question": "Deploy se pehle 'kya badlega' dekhne ki command?",
+      "options": ["az deployment group what-if", "bicep lint", "az group show", "az bicep decompile"],
+      "correctIndex": 0,
+      "explanation": "what-if create / modify / delete preview deta hai."
+    },
+    {
+      "id": "az-i2-q3",
+      "difficulty": "beginner",
+      "question": "Password parameter ke liye kaunsa decorator?",
+      "options": ["@description()", "@secure()", "@allowed()", "@minLength()"],
+      "correctIndex": 1,
+      "explanation": "@secure() value logs / history mein nahi dikhata."
+    },
+    {
+      "id": "az-i2-q4",
+      "difficulty": "intermediate",
+      "question": "Course ke pehle Bicep draft pe linter ne kitni use-recent-api-versions warnings di (recorded)?",
+      "options": ["0", "3", "12", "50"],
+      "correctIndex": 2,
+      "explanation": "Memory se likhe purane API versions — linter ne recent versions suggest kiye."
+    },
+    {
+      "id": "az-i2-q5",
+      "difficulty": "intermediate",
+      "question": "Default deployment mode mein template ke bahar ke resources ka kya hota hai?",
+      "options": ["Delete", "Chhod diye jaate hain (incremental)", "Lock ho jaate hain", "Tag hote hain"],
+      "correctIndex": 1,
+      "explanation": "Incremental default; complete mode delete karta hai."
+    },
+    {
+      "id": "az-i2-q6",
+      "difficulty": "intermediate",
+      "question": "Deploy 'AuthorizationFailed ... roleAssignments/write' se fail. Wajah?",
+      "options": [
+        "Bicep syntax",
+        "Deploy identity ke paas role assignment banane ki permission nahi (sirf Contributor)",
+        "Region galat",
+        "ACR missing"
+      ],
+      "correctIndex": 1,
+      "explanation": "Contributor role assign nahi kar sakta; constrained RBAC Administrator ya platform-created roles."
+    },
+    {
+      "id": "az-i2-q7",
+      "difficulty": "advanced",
+      "question": "Key Vault Bicep mein purana API version (2023) rakha. 2027 mein kya risk?",
+      "options": [
+        "Koi nahi",
+        "2026-02-01 se pehle ke Key Vault control-plane API versions 27 Feb 2027 ko retire — deploys fail",
+        "Vault delete",
+        "RBAC band"
+      ],
+      "correctIndex": 1,
+      "explanation": "Microsoft docs ka retirement date; linter rule CI mein rakho."
+    },
+    {
+      "id": "az-i2-q8",
+      "difficulty": "advanced",
+      "question": "bad-sql.bicep ke recorded build mein kya NAHI pakda gaya?",
+      "options": [
+        "Hard-coded location",
+        "Non-secure password param",
+        "minimalTlsVersion '1.0'",
+        "int / string type error"
+      ],
+      "correctIndex": 2,
+      "explanation": "Linter ne baaki teen pakde; TLS 1.0 ke liye Azure Policy / review chahiye."
+    },
+    {
+      "id": "az-i2-q9",
+      "difficulty": "advanced",
+      "question": "Role assignment names ke liye `guid(scope, principal, role)` kyun?",
+      "options": [
+        "Random naam ke liye",
+        "Deterministic naam — redeploy pe duplicate / RoleAssignmentExists issues nahi",
+        "Faster deploy",
+        "Required by ACR"
+      ],
+      "correctIndex": 1,
+      "explanation": "Same inputs → same GUID → idempotent."
+    }
+  ]
+}

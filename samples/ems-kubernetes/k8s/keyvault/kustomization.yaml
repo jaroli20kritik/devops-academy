@@ -1,0 +1,8 @@
+# Production overlay idea: base + Key Vault CSI (CKV_K8S_35 fix)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../base
+  - secretproviderclass.yaml
+patches:
+  - path: deployment-csi-patch.yaml

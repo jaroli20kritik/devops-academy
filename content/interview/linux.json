@@ -1,0 +1,68 @@
+{
+  "module": "linux",
+  "questions": [
+    {
+      "id": "linux-1",
+      "level": "basic",
+      "question": "chmod 755 aur 644 ka matlab?",
+      "answer": "Teen digits owner/group/others: 7=rwx, 5=r-x, 4=r--. 755 scripts/folders ke liye (sab padh/chala sakte, sirf owner likhe), 644 normal files ke liye. Secrets ke liye 600.",
+      "lesson": "linux/users-and-permissions/file-permissions-chmod-chown"
+    },
+    {
+      "id": "linux-2",
+      "level": "basic",
+      "question": "Process ko SIGTERM aur SIGKILL mein farak?",
+      "answer": "SIGTERM (kill default) process ko saaf band hone ka mauka deta hai — ASP.NET Core graceful shutdown karta hai. SIGKILL (-9) turant maar deta hai, cleanup nahi. Pehle TERM, atke to KILL.",
+      "lesson": "linux/processes-packages-environment/processes-and-signals"
+    },
+    {
+      "id": "linux-3",
+      "level": "basic",
+      "question": "Log file mein last 100 lines aur live updates kaise dekhoge?",
+      "answer": "`tail -n 100 app.log` aur live ke liye `tail -f app.log`. systemd service ke liye `journalctl -u ems-api -n 100 -f`.",
+      "lesson": "linux/services-and-troubleshooting/systemd-services-and-logs"
+    },
+    {
+      "id": "linux-4",
+      "level": "intermediate",
+      "question": "Disk full ho gaya — kaise pata karoge kya jagah le raha hai?",
+      "answer": "`df -h` se kaunsa filesystem bhara, phir `du -sh /var/* | sort -h` se bade folders. Aam culprit: logs (/var/log, journald), Docker images/volumes (`docker system df`), core dumps. Delete ki hui lekin khuli file ke liye `lsof +L1`.",
+      "lesson": "linux/services-and-troubleshooting/disk-memory-network-troubleshooting"
+    },
+    {
+      "id": "linux-5",
+      "level": "intermediate",
+      "question": "Bash script ko CI ke liye safe kaise banate ho?",
+      "answer": "Upar `set -euo pipefail` (error pe ruko, undefined variable error, pipe ki failure na chhupe), variables quote karo (\"$var\"), shellcheck chalao, aur exit codes sahi do. Secrets echo mat karo.",
+      "lesson": "linux/scripting-and-remote/bash-scripting-for-devops"
+    },
+    {
+      "id": "linux-6",
+      "level": "intermediate",
+      "question": "systemd unit file mein ASP.NET Core app ke liye zaroori settings?",
+      "answer": "ExecStart (dotnet app.dll), WorkingDirectory, non-root User, Restart=on-failure, Environment=ASPNETCORE_ENVIRONMENT=Production (secrets EnvironmentFile ya Key Vault se), aur Type=notify agar app UseSystemd use karti hai.",
+      "lesson": "linux/services-and-troubleshooting/systemd-services-and-logs"
+    },
+    {
+      "id": "linux-7",
+      "level": "scenario",
+      "question": "Service restart pe 'address already in use' aa raha hai. Steps?",
+      "answer": "`sudo ss -ltnp | grep :5000` se dekho kaunsa process port pakde hai, `ps -fp <pid>` se pehchano (aksar purana manual run). Use band karo (kill), phir service restart, `systemctl status` aur health endpoint se confirm. Root cause: manual runs band karo ya alag port.",
+      "lesson": "linux/services-and-troubleshooting/disk-memory-network-troubleshooting"
+    },
+    {
+      "id": "linux-8",
+      "level": "scenario",
+      "question": "Server pe SSH password login band karna hai bina khud ko lock out kiye. Kaise?",
+      "answer": "Pehle key-based login setup aur doosre terminal mein test karo. Phir sshd_config mein PasswordAuthentication no, PermitRootLogin no, `sudo sshd -t` se config validate, `systemctl reload ssh`, aur purana session khula rakh ke nayi window se login confirm karo.",
+      "lesson": "linux/scripting-and-remote/ssh-and-remote-servers"
+    },
+    {
+      "id": "linux-9",
+      "level": "scenario",
+      "question": "Linux VM pe app slow hai. Pehle 5 minute mein kya dekhoge?",
+      "answer": "Load aur CPU (`uptime`, `top`), memory (`free -h` — available, swap), disk (`df -h`, `iostat`), network/ports (`ss -s`), aur app logs/journal. Fir app-level metrics. Systematic USE method: har resource ka utilization, saturation, errors.",
+      "lesson": "linux/services-and-troubleshooting/disk-memory-network-troubleshooting"
+    }
+  ]
+}

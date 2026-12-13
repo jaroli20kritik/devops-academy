@@ -1,0 +1,9 @@
+apiVersion: v2
+name: ems
+description: Employee Management System (ASP.NET Core API) — DevOps Learning Academy sample chart
+type: application
+version: 0.3.0          # chart ka version (template badle to bump karo)
+appVersion: "1.4.0"     # EMS app image ka version
+kubeVersion: ">=1.33.0-0"
+maintainers:
+  - name: EMS Platform Team

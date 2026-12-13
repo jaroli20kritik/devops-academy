@@ -1,0 +1,101 @@
+{
+  "questions": [
+    {
+      "id": "linux-proc-kill",
+      "difficulty": "beginner",
+      "question": "`kill <pid>` bina number ke kaunsa signal bhejta hai?",
+      "options": ["SIGKILL (9)", "SIGTERM (15)", "SIGINT (2)", "SIGHUP (1)"],
+      "correctIndex": 1,
+      "explanation": "Default SIGTERM — process ko graceful shutdown ka mauka."
+    },
+    {
+      "id": "linux-proc-apt-update",
+      "difficulty": "beginner",
+      "question": "`sudo apt update` kya karta hai?",
+      "options": [
+        "Saare packages upgrade",
+        "Repositories se package lists refresh (kuch install nahi)",
+        "Ubuntu version upgrade",
+        "Cache delete"
+      ],
+      "correctIndex": 1,
+      "explanation": "Upgrade ke liye apt upgrade; update sirf lists laata hai."
+    },
+    {
+      "id": "linux-proc-export",
+      "difficulty": "beginner",
+      "question": "Variable child processes (jaise dotnet app) ko milne ke liye kya karna padta hai?",
+      "options": ["echo karna", "export karna", "chmod karna", "Kuch nahi"],
+      "correctIndex": 1,
+      "explanation": "Sirf exported variables environment mein jaate hain."
+    },
+    {
+      "id": "linux-proc-sigkill-trap",
+      "difficulty": "intermediate",
+      "question": "Script mein `trap ... TERM` hai. `kill -9` karne pe trap chalega?",
+      "options": ["Haan", "Nahi — SIGKILL ko handle/ignore nahi kiya ja sakta", "Sirf root ke liye", "Sirf background mein"],
+      "correctIndex": 1,
+      "explanation": "SIGKILL kernel turant deliver karta hai; process cleanup nahi kar sakta."
+    },
+    {
+      "id": "linux-proc-docker-apt",
+      "difficulty": "intermediate",
+      "question": "Dockerfile mein apt ka best pattern?",
+      "options": [
+        "RUN apt-get update (alag) phir RUN apt-get install",
+        "Ek RUN: apt-get update && apt-get install -y --no-install-recommends pkg && rm -rf /var/lib/apt/lists/*",
+        "apt upgrade har layer mein",
+        "Packages runtime pe install"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cache staleness se bachav, chhoti image."
+    },
+    {
+      "id": "linux-proc-dotnet-env",
+      "difficulty": "intermediate",
+      "question": "ASP.NET Core ka `ConnectionStrings:Ems` Linux env var se kaise set karoge?",
+      "options": ["ConnectionStrings:Ems=...", "ConnectionStrings__Ems=...", "CONNECTION.EMS=...", "Env var se possible nahi"],
+      "correctIndex": 1,
+      "explanation": "Double underscore __ ko ASP.NET Core : ki tarah treat karta hai."
+    },
+    {
+      "id": "linux-proc-pid1",
+      "difficulty": "advanced",
+      "question": "`CMD dotnet Ems.Api.dll` (shell form) ke saath `docker stop` 10 sec leta hai aur graceful shutdown log nahi aata. Fix?",
+      "options": [
+        "docker kill use karo",
+        "Exec form ENTRYPOINT [\"dotnet\", \"Ems.Api.dll\"] (ya wrapper script mein exec)",
+        "Timeout 60 sec karo",
+        "App ko root se chalao"
+      ],
+      "correctIndex": 1,
+      "explanation": "Shell form mein /bin/sh PID 1 ban ke SIGTERM app tak forward nahi karta."
+    },
+    {
+      "id": "linux-proc-k8s-secret",
+      "difficulty": "advanced",
+      "question": "Kubernetes Secret update kiya lekin pod purana connection string use kar raha (env var se). Kyun?",
+      "options": [
+        "Secret encrypt nahi hua",
+        "Env vars container start pe set hote hain; pod restart/rollout chahiye",
+        "Kubernetes bug",
+        "ConfigMap use karna tha"
+      ],
+      "correctIndex": 1,
+      "explanation": "Running process ka environment baad mein nahi badalta."
+    },
+    {
+      "id": "linux-proc-grace",
+      "difficulty": "advanced",
+      "question": "Kubernetes pod terminate hone pe default grace period kitna aur uske baad kya?",
+      "options": [
+        "5 sec, phir restart",
+        "30 sec, phir SIGKILL",
+        "Unlimited",
+        "60 sec, phir SIGHUP"
+      ],
+      "correctIndex": 1,
+      "explanation": "terminationGracePeriodSeconds default 30; app ka shutdown timeout isse kam rakho."
+    }
+  ]
+}

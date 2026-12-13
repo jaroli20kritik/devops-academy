@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "pg-a2-q1",
+      "difficulty": "beginner",
+      "question": "Ek request ka poora safar services ke beech kis signal se dikhta hai?",
+      "options": ["Metrics", "Logs", "Traces", "Gauges"],
+      "correctIndex": 2,
+      "explanation": "Trace ke spans har step ka time aur parent-child rishta dikhate hain."
+    },
+    {
+      "id": "pg-a2-q2",
+      "difficulty": "beginner",
+      "question": "Logs ko traces se jodne ke liye log line mein kya hona chahiye?",
+      "options": ["Pod IP", "trace_id", "CPU usage", "Grafana uid"],
+      "correctIndex": 1,
+      "explanation": "Real OTel demo mein spans aur ERROR log line ka trace_id same tha."
+    },
+    {
+      "id": "pg-a2-q3",
+      "difficulty": "beginner",
+      "question": "Target DOWN ho to sabse pehle kya padhna chahiye?",
+      "options": ["Grafana theme", "Targets page/API ka lastError", "Helm history", "Disk usage"],
+      "correctIndex": 1,
+      "explanation": "Real run: 'connect: connection refused' ne turant bataya app band hai."
+    },
+    {
+      "id": "pg-a2-q4",
+      "difficulty": "intermediate",
+      "question": "employee_id label (5,000 employees) wale histogram ne real run mein kitni series lines banayi?",
+      "options": ["5,000", "18,000", "90,000", "165"],
+      "correctIndex": 2,
+      "explanation": "5,000 × 18 lines (buckets + count + sum + created) — ~6.3 MB per scrape."
+    },
+    {
+      "id": "pg-a2-q5",
+      "difficulty": "intermediate",
+      "question": "Runaway target ko Prometheus giraane se rokne ka scrape setting?",
+      "options": ["scrape_interval: 1h", "sample_limit", "honor_labels", "external_labels"],
+      "correctIndex": 1,
+      "explanation": "Limit exceed hone pe poora scrape reject (up=0), Prometheus bach jaata hai."
+    },
+    {
+      "id": "pg-a2-q6",
+      "difficulty": "intermediate",
+      "question": "Tail sampling ka fayda?",
+      "options": ["Sabse sasta, koi state nahi", "Trace complete hone ke baad errors/slow traces rakhna aur baaki sample karna", "Har trace 100% rakhna", "Logs compress karna"],
+      "correctIndex": 1,
+      "explanation": "Useful traces bachte hain; Collector ko memory/statefulness chahiye."
+    },
+    {
+      "id": "pg-a2-q7",
+      "difficulty": "advanced",
+      "question": "Real run mein EmsApiDown firing hone par Alertmanager ne EmsSalaryRunSlow ke saath kya kiya?",
+      "options": ["Do baar bheja", "Suppressed — inhibitedBy=1 (aur pichle silence se silencedBy=1)", "Delete kar diya", "Critical bana diya"],
+      "correctIndex": 1,
+      "explanation": "Inhibition rule ne root-cause alert ke rehte symptom warning dabaa di."
+    },
+    {
+      "id": "pg-a2-q8",
+      "difficulty": "advanced",
+      "question": "Long-term storage ke liye sab raw series remote_write karna kyun galat hai?",
+      "options": ["remote_write slow hai", "Cost aur network heavy; zyada tar raw series kabhi query nahi hoti — write_relabel se zaroori series bhejo", "Prometheus 3 support nahi karta", "Grafana nahi padh sakta"],
+      "correctIndex": 1,
+      "explanation": "Filtered remote_write (recording rules, up, kube_*) cost control ka standard pattern."
+    },
+    {
+      "id": "pg-a2-q9",
+      "difficulty": "advanced",
+      "question": "Real meta-monitoring mein alertmanager_notifications_failed_total{integration=\"webhook\",reason=\"other\"} = 1 tha. Kya karna chahiye?",
+      "options": ["Ignore karo", "Is metric pe alert (AlertmanagerNotificationsFailing) aur receiver config/secret fix", "Prometheus restart", "Scrape interval badhao"],
+      "correctIndex": 1,
+      "explanation": "Missing webhook secret file ki wajah se notification fail hui thi — warna asli pages chupchaap kho jaate."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+# promtool test rules prometheus/tests/ems-alerts.test.yml
+rule_files:
+  - ../rules/ems-recording.yml
+  - ../rules/ems-alerts.yml
+
+evaluation_interval: 30s
+
+tests:
+  # 1) Target down 3 minute → EmsApiDown firing
+  - interval: 30s
+    input_series:
+      - series: 'up{job="ems-api", instance="ems-api-0:8080"}'
+        values: "1 1 0 0 0 0 0 0"
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: EmsApiDown
+        exp_alerts: []
+      - eval_time: 4m
+        alertname: EmsApiDown
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              team: ems
+              job: ems-api
+              instance: ems-api-0:8080
+            exp_annotations:
+              summary: "EMS API target ems-api-0:8080 down hai"
+              description: "Prometheus 2 minute se ems-api-0:8080 scrape nahi kar pa raha."
+              runbook_url: "https://wiki.example.com/runbooks/ems/api-down"
+
+  # 2) 10% errors lagataar → EmsHighErrorRate (5m for) fire; recording rule ki value bhi check
+  - interval: 1m
+    input_series:
+      - series: 'http_server_request_duration_seconds_count{job="ems-api", http_route="/api/employees", http_response_status_code="200"}'
+        values: "0+540x20"
+      - series: 'http_server_request_duration_seconds_count{job="ems-api", http_route="/api/employees", http_response_status_code="500"}'
+        values: "0+60x20"
+    promql_expr_test:
+      - expr: ems:http_errors:ratio_rate5m
+        eval_time: 10m
+        exp_samples:
+          - labels: 'ems:http_errors:ratio_rate5m{job="ems-api"}'
+            value: 0.1
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: EmsHighErrorRate
+        exp_alerts: []
+      - eval_time: 12m
+        alertname: EmsHighErrorRate
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              team: ems
+              job: ems-api
+            exp_annotations:
+              summary: "EMS 5xx error rate 10%"
+              description: "Pichle 5 minute se 5% se zyada requests fail ho rahi hain."
+
+  # 3) 1% errors → koi alert nahi (budget ke andar se thoda upar, fast burn nahi)
+  - interval: 1m
+    input_series:
+      - series: 'http_server_request_duration_seconds_count{job="ems-api", http_route="/api/leave", http_response_status_code="201"}'
+        values: "0+990x90"
+      - series: 'http_server_request_duration_seconds_count{job="ems-api", http_route="/api/leave", http_response_status_code="500"}'
+        values: "0+10x90"
+    alert_rule_test:
+      - eval_time: 80m
+        alertname: EmsErrorBudgetFastBurn
+        exp_alerts: []
+      - eval_time: 80m
+        alertname: EmsHighErrorRate
+        exp_alerts: []

@@ -1,0 +1,25 @@
+groups:
+  - name: ems-recording
+    interval: 30s
+    rules:
+      # Requests per second per route (5m window)
+      - record: ems:http_requests:rate5m
+        expr: sum by (job, http_route) (rate(http_server_request_duration_seconds_count[5m]))
+
+      # Error ratio (5xx / total) — poori service
+      - record: ems:http_errors:ratio_rate5m
+        expr: |
+          sum by (job) (rate(http_server_request_duration_seconds_count{http_response_status_code=~"5.."}[5m]))
+          /
+          sum by (job) (rate(http_server_request_duration_seconds_count[5m]))
+
+      # p95 latency per route
+      - record: ems:http_latency_seconds:p95_5m
+        expr: histogram_quantile(0.95, sum by (job, http_route, le) (rate(http_server_request_duration_seconds_bucket[5m])))
+
+      # SLO burn-rate inputs (1h aur 5m windows)
+      - record: ems:http_errors:ratio_rate1h
+        expr: |
+          sum by (job) (rate(http_server_request_duration_seconds_count{http_response_status_code=~"5.."}[1h]))
+          /
+          sum by (job) (rate(http_server_request_duration_seconds_count[1h]))

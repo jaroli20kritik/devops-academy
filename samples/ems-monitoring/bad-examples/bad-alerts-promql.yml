@@ -1,0 +1,7 @@
+# JAAN-BOOJHKAR GALAT — PromQL mein bracket band nahi hua
+groups:
+  - name: bad-promql
+    rules:
+      - alert: HighErrors
+        expr: rate(http_server_request_duration_seconds_count{http_response_status_code=~"5.."}[5m] > 0.05
+        for: 5m

@@ -1,0 +1,101 @@
+{
+  "questions": [
+    {
+      "id": "vs-data-dbcontext",
+      "difficulty": "beginner",
+      "question": "EF Core mein database table ko kaunsi property represent karti hai?",
+      "options": ["DbConnection", "DbSet<T> (DbContext ke andar)", "SqlCommand", "IConfiguration"],
+      "correctIndex": 1,
+      "explanation": "DbContext ki DbSet<Employee> Employees property Employees table represent karti hai."
+    },
+    {
+      "id": "vs-api-201",
+      "difficulty": "beginner",
+      "question": "Naya employee successfully create hone pe REST API ko kaunsa status code dena chahiye?",
+      "options": ["200 OK", "201 Created (Location header ke saath)", "204 No Content", "302 Found"],
+      "correctIndex": 1,
+      "explanation": "201 Created aur Location header naye resource ka URL batata hai."
+    },
+    {
+      "id": "vs-data-secrets",
+      "difficulty": "beginner",
+      "question": "Local development mein SQL connection string ka password kahan rakhoge?",
+      "options": ["appsettings.json", "Program.cs mein hardcode", "User Secrets (dotnet user-secrets)", "README"],
+      "correctIndex": 2,
+      "explanation": "User Secrets project folder ke bahar store hote hain aur Git mein nahi jaate."
+    },
+    {
+      "id": "vs-data-startup-project",
+      "difficulty": "intermediate",
+      "question": "`dotnet ef migrations add` mein `--startup-project src/Ems.Api` kyun dete hain?",
+      "options": [
+        "Migrations Api project mein banane ke liye",
+        "Connection string aur DI configuration startup project (Api) se padhni hoti hai",
+        "Api project ko delete karne ke liye",
+        "Zaroorat nahi hoti"
+      ],
+      "correctIndex": 1,
+      "explanation": "--project batata hai DbContext/Migrations kahan hain; --startup-project batata hai configuration kahan se aayegi."
+    },
+    {
+      "id": "vs-api-415",
+      "difficulty": "intermediate",
+      "question": "POST request pe 415 Unsupported Media Type aata hai. Sabse likely reason?",
+      "options": ["Database down", "Content-Type: application/json header missing", "Route galat", "Validation fail"],
+      "correctIndex": 1,
+      "explanation": "API ko batana padta hai ki body JSON hai."
+    },
+    {
+      "id": "vs-api-dto",
+      "difficulty": "intermediate",
+      "question": "API mein Employee entity ki jagah Request/Response DTOs kyun?",
+      "options": [
+        "Performance ke liye hi",
+        "Over-posting se bachav, sensitive fields leak na hon, aur API contract DB schema se independent rahe",
+        "EF Core DTO ke bina kaam nahi karta",
+        "JSON serializer entity support nahi karta"
+      ],
+      "correctIndex": 1,
+      "explanation": "DTOs input aur output ko control karte hain."
+    },
+    {
+      "id": "vs-db2-linux",
+      "difficulty": "advanced",
+      "question": "EMS API Docker (Linux container) mein chalegi aur DB2 se connect karegi. Kaunsa package family?",
+      "options": [
+        "IBM.EntityFrameworkCore (Windows x64)",
+        "IBM.EntityFrameworkCore-lnx / Net.IBM.Data.Db2-lnx (Linux AMD64)",
+        "Microsoft.EntityFrameworkCore.SqlServer",
+        "Koi package nahi, ODBC kaafi hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "IBM ke DB2 .NET packages native clidriver ke saath platform-specific hain; Linux ke liye -lnx."
+    },
+    {
+      "id": "vs-data-migrate-prod",
+      "difficulty": "advanced",
+      "question": "Kubernetes pe API ke 3 replicas hain. Har replica startup pe `Database.Migrate()` chalaye — kya risk hai aur better approach?",
+      "options": [
+        "Koi risk nahi",
+        "Replicas ek saath migrate karne ki koshish kar sakte hain (race / locks); better: idempotent script ya alag migration job deployment se pehle",
+        "Migrate sirf Windows pe chalta hai",
+        "Replicas ko 1 kar do hamesha"
+      ],
+      "correctIndex": 1,
+      "explanation": "Schema change ek controlled step hona chahiye — reviewable, ek baar, rollback plan ke saath."
+    },
+    {
+      "id": "vs-api-status-monitoring",
+      "difficulty": "advanced",
+      "question": "Developer har error pe 500 return karta hai, chahe user ne galat input diya ho. Monitoring pe kya asar?",
+      "options": [
+        "Koi asar nahi",
+        "5xx error rate artificially badhegi — false alerts, aur real server failures pehchanna mushkil",
+        "Response fast ho jayega",
+        "Sirf logs badhenge"
+      ],
+      "correctIndex": 1,
+      "explanation": "Alerts aksar 5xx pe hote hain. Client errors ke liye 4xx dena monitoring signal ko saaf rakhta hai."
+    }
+  ]
+}

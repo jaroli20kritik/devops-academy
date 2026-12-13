@@ -1,0 +1,98 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ems-api
+  namespace: ems
+  labels:
+    app.kubernetes.io/name: ems-api
+    app.kubernetes.io/part-of: ems
+    app.kubernetes.io/version: "1.4.0"
+  annotations:
+    # Jaan-boojhkar liye gaye decisions — reason ke saath skip (review mein dikhte hain)
+    checkov.io/skip1: CKV_K8S_11=CPU limit nahi lagate; CFS throttling se latency badhti hai, requests + HPA kaafi
+    checkov.io/skip2: CKV_K8S_40=UID 1654 .NET image ka built-in non-root app user hai; runAsNonRoot enforced
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ems-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ems-api
+        app.kubernetes.io/part-of: ems
+        azure.workload.identity/use: "true"
+    spec:
+      serviceAccountName: ems-api
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1654          # .NET 8+ images ka built-in "app" user UID
+        runAsGroup: 1654
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: ems-api
+      containers:
+        - name: api
+          image: emsacr.azurecr.io/ems-api:1.4.0@sha256:0000000000000000000000000000000000000000000000000000000000000000
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: ems-api-config
+          env:
+            - name: ConnectionStrings__EmsDb
+              valueFrom:
+                secretKeyRef:
+                  name: ems-api-secrets
+                  key: ConnectionStrings__EmsDb
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              memory: 512Mi
+          startupProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            periodSeconds: 5
+            failureThreshold: 24
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            periodSeconds: 20
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: http
+            periodSeconds: 10
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi

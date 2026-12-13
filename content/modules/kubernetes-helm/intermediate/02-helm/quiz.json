@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "k8s-i2-q1",
+      "difficulty": "beginner",
+      "question": "Helm mein 'release' kya hai?",
+      "options": ["Chart ka zip file", "Chart ka cluster mein installed named instance", "Docker image", "Git tag"],
+      "correctIndex": 1,
+      "explanation": "Ek chart se kai releases ban sakte hain (jaise ems-stg aur ems-prod), har ek ki apni history."
+    },
+    {
+      "id": "k8s-i2-q2",
+      "difficulty": "beginner",
+      "question": "Cluster ke bina chart ka rendered YAML dekhne ki command?",
+      "options": ["helm install --dry", "helm template", "helm get", "helm show cluster"],
+      "correctIndex": 1,
+      "explanation": "`helm template` locally render karta hai — CI mein validators ko pipe karne ke liye."
+    },
+    {
+      "id": "k8s-i2-q3",
+      "difficulty": "beginner",
+      "question": "Dec 2026 mein naye projects ke liye kaunsa Helm major version use karna chahiye?",
+      "options": ["Helm 2", "Helm 3", "Helm 4", "Helm 5 beta"],
+      "correctIndex": 2,
+      "explanation": "Helm 4 Nov 2025 mein release hua; Helm 3 ko security fixes 11 Nov 2026 tak mile."
+    },
+    {
+      "id": "k8s-i2-q4",
+      "difficulty": "intermediate",
+      "question": "Values precedence mein sabse zyada priority kiski hai?",
+      "options": ["Chart ka values.yaml", "-f values-stg.yaml", "--set flag", "Chart.yaml"],
+      "correctIndex": 2,
+      "explanation": "Order: chart values.yaml < -f files < --set; isliye CI image digest --set se deta hai."
+    },
+    {
+      "id": "k8s-i2-q5",
+      "difficulty": "intermediate",
+      "question": "EMS chart mein `autoscaling.enabled: true` hone pe Deployment ka `replicas` field render kyun nahi hota?",
+      "options": ["Helm bug", "Warna har upgrade HPA ke scale kiye replicas reset kar deta", "HPA replicas field padh nahi sakta", "Schema mein allowed nahi"],
+      "correctIndex": 1,
+      "explanation": "HPA replicas ko own karta hai; template unhe set kare to upgrade pe capacity gir sakti hai."
+    },
+    {
+      "id": "k8s-i2-q6",
+      "difficulty": "intermediate",
+      "question": "`bad-examples/values-bad.yaml` (replicaCount 0, digest 'latest', environment 'Prod', CPU 150) pe schema check ne kitni errors di?",
+      "options": ["0", "1", "2", "4"],
+      "correctIndex": 3,
+      "explanation": "Real run mein chaaron invalid values pakdi gayin — values.schema.json ka exact kaam."
+    },
+    {
+      "id": "k8s-i2-q7",
+      "difficulty": "advanced",
+      "question": "Helm release ki history default mein kahan store hoti hai?",
+      "options": ["Local ~/.helm folder", "Release namespace mein Secrets (helm.sh/release.v1)", "etcd ke bahar ek alag DB", "Chart repository"],
+      "correctIndex": 1,
+      "explanation": "Isliye values mein secrets daalna risky hai — wo release Secret mein bhi save ho jaate hain."
+    },
+    {
+      "id": "k8s-i2-q8",
+      "difficulty": "advanced",
+      "question": "Helm 4 naye release install karte waqt objects kaise apply karta hai?",
+      "options": ["Client-side apply hamesha", "Server-side apply default (existing releases pichla method follow karte hain)", "kubectl replace", "Sirf create, update kabhi nahi"],
+      "correctIndex": 1,
+      "explanation": "Helm 4 overview ke mutabik naye installs SSA default; upgrades/rollbacks release ke pichle apply method pe latch rehte hain."
+    },
+    {
+      "id": "k8s-i2-q9",
+      "difficulty": "advanced",
+      "question": "Default-deny NetworkPolicy wale namespace mein `helm test` pod kyun fail ho sakta hai aur fix kya hai?",
+      "options": ["Test pod ko CPU nahi milta — limits badhao", "Policy test pod ka traffic block karti hai — test pod label ko policy mein allow karo", "Helm test NetworkPolicy support nahi karta", "Gateway disable karo"],
+      "correctIndex": 1,
+      "explanation": "EMS chart test pod pe `ems.academy/helm-test` label lagata hai aur NetworkPolicy usko explicitly allow karti hai."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "questions": [
+    {
+      "id": "docker-setup-wsl-why",
+      "difficulty": "beginner",
+      "question": "Windows pe Docker Desktop ko WSL 2 ki zaroorat kyun hai?",
+      "options": [
+        "Docker CLI sirf Linux terminal mein chalti hai",
+        "Linux containers ko Linux kernel chahiye, jo WSL 2 deta hai",
+        "WSL 2 Docker Hub ka login manage karta hai",
+        "WSL 2 ke bina images download nahi hoti"
+      ],
+      "correctIndex": 1,
+      "explanation": "Containers host kernel share karte hain. Linux containers ke liye Linux kernel chahiye, aur WSL 2 Windows pe lightweight VM mein real Linux kernel chalata hai."
+    },
+    {
+      "id": "docker-setup-verify",
+      "difficulty": "beginner",
+      "question": "`docker version` mein sirf Client part dikhe aur Server part na aaye to iska matlab kya hai?",
+      "options": [
+        "Docker sahi kaam kar raha hai",
+        "Docker Engine (daemon) chal nahi raha ya CLI usse connect nahi ho pa raha",
+        "Internet band hai",
+        "Image galat hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Server section Docker Engine se aata hai. Wo missing hai to Docker Desktop start karo aur 'Engine running' status ka wait karo."
+    },
+    {
+      "id": "docker-setup-full-name",
+      "difficulty": "beginner",
+      "question": "`docker pull nginx` asal mein kaunsi image pull karta hai?",
+      "options": [
+        "mcr.microsoft.com/nginx:latest",
+        "docker.io/library/nginx:latest",
+        "ghcr.io/nginx:stable",
+        "nginx.org/nginx:1.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Registry na likho to Docker Hub (docker.io) maana jata hai, official images 'library' namespace mein hoti hain, aur tag na do to 'latest'."
+    },
+    {
+      "id": "docker-setup-push-denied",
+      "difficulty": "intermediate",
+      "question": "Login ke baad bhi `docker push ems-api:1.0` 'denied: requested access to the resource is denied' deta hai. Sabse likely reason?",
+      "options": [
+        "Image bahut badi hai",
+        "Image naam mein username ya registry host nahi hai, isliye Docker Hub ki library namespace pe push ki koshish ho rahi hai",
+        "Tag mein dot (.) allowed nahi hai",
+        "Docker Desktop ka licence expire ho gaya"
+      ],
+      "correctIndex": 1,
+      "explanation": "Push ke liye naam `username/ems-api:1.0` ya `registry.azurecr.io/ems-api:1.0` hona chahiye. Pehle `docker tag` se sahi naam do."
+    },
+    {
+      "id": "docker-setup-wslconfig",
+      "difficulty": "intermediate",
+      "question": "Docker chalate waqt laptop slow ho jata hai aur Vmmem process bahut RAM le raha hai. Pehla fix kya hai?",
+      "options": [
+        "Docker Desktop uninstall karo",
+        "`.wslconfig` mein WSL 2 ki memory limit set karo aur `wsl --shutdown` karke restart karo",
+        "BIOS mein virtualization band karo",
+        "Har container ko root user se chalao"
+      ],
+      "correctIndex": 1,
+      "explanation": "WSL 2 VM ko default mein badi memory mil sakti hai. `.wslconfig` ki `memory` setting usse limit karti hai. SQL Server container ke liye kam se kam 2 GB chhodna."
+    },
+    {
+      "id": "docker-setup-mounted-from",
+      "difficulty": "advanced",
+      "question": "`docker push` ke output mein kuch layers ke saamne 'Mounted from dotnet/aspnet' kyun likha aata hai?",
+      "options": [
+        "Wo layers corrupt hain",
+        "Registry mein ye layers (same digest) pehle se thi, isliye upload skip hua",
+        "Docker ne layers delete kar di",
+        "Push fail ho gaya"
+      ],
+      "correctIndex": 1,
+      "explanation": "Layers content digest se identify hoti hain. Same layer kisi aur repository mein pehle se ho to registry use reuse karti hai — upload fast aur storage kam."
+    },
+    {
+      "id": "docker-setup-rate-limit-ci",
+      "difficulty": "advanced",
+      "question": "CI pipeline baar-baar 'toomanyrequests' error deti hai jab Docker Hub se base images pull karti hai. Best long-term solution?",
+      "options": [
+        "Pipeline kam chalao",
+        "Authenticated pulls use karo aur base images ko apni private registry mein mirror / cache karo",
+        "Images ko `latest` tag se pull karo",
+        "`docker system prune` chalao"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unauthenticated pulls IP ke hisaab se limited hain. Login se limit badhti hai, aur private registry mein mirror karne se Docker Hub pe dependency hi kam ho jati hai."
+    }
+  ]
+}

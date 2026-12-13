@@ -1,0 +1,111 @@
+{
+  "questions": [
+    {
+      "id": "vs-proj-mvc-vs-api",
+      "difficulty": "beginner",
+      "question": "EMS mein mobile app aur React frontend dono ko employees ka data chahiye. Kaunsa template best hai data dene ke liye?",
+      "options": ["ASP.NET Core Web App (MVC)", "ASP.NET Core Web API", "Console App", "ASP.NET Web Forms"],
+      "correctIndex": 1,
+      "explanation": "Web API JSON return karti hai jise koi bhi client use kar sakta hai. MVC HTML pages banata hai."
+    },
+    {
+      "id": "vs-proj-solution",
+      "difficulty": "beginner",
+      "question": "Solution aur project mein sahi statement?",
+      "options": [
+        "Solution compile hoke DLL banata hai",
+        "Solution projects ka container hai; har project se DLL/EXE banti hai",
+        "Project mein multiple solutions hote hain",
+        "Dono same hain"
+      ],
+      "correctIndex": 1,
+      "explanation": "Solution sirf grouping hai; compile project level pe hota hai."
+    },
+    {
+      "id": "vs-proj-binobj",
+      "difficulty": "beginner",
+      "question": "Kaunse folders Git mein commit nahi karne chahiye?",
+      "options": ["Controllers/ aur Views/", "bin/ aur obj/", "wwwroot/", "Properties/"],
+      "correctIndex": 1,
+      "explanation": "bin aur obj build output hain jo har build pe dobara bante hain."
+    },
+    {
+      "id": "vs-proj-openapi",
+      "difficulty": "intermediate",
+      "question": ".NET 10 Web API template se bani app mein `/swagger` 404 deta hai. Kyun?",
+      "options": [
+        "App crash ho gayi",
+        ".NET 9 se template built-in OpenAPI (`/openapi/v1.json`) use karta hai; Swagger UI default nahi aata",
+        "HTTPS certificate missing hai",
+        "Controller ka naam galat hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Microsoft.AspNetCore.OpenApi document generate karta hai; UI chahiye to alag package consciously add karna padta hai."
+    },
+    {
+      "id": "vs-proj-di-error",
+      "difficulty": "intermediate",
+      "question": "'Unable to resolve service for type IEmployeeService' error aata hai. Fix?",
+      "options": [
+        "Controller ko static banao",
+        "Program.cs mein `builder.Services.AddScoped<IEmployeeService, EmployeeService>()` jaisa registration add karo",
+        "Service ki class public karo, bas",
+        "View banao"
+      ],
+      "correctIndex": 1,
+      "explanation": "DI container ko pata hona chahiye kaunsi class interface ke liye deni hai."
+    },
+    {
+      "id": "vs-proj-reference-direction",
+      "difficulty": "intermediate",
+      "question": "Clean architecture mein sahi reference direction?",
+      "options": [
+        "Domain → Infrastructure → Api",
+        "Api → Infrastructure → Domain",
+        "Domain aur Infrastructure ek doosre ko reference karein",
+        "Web → Api ka ProjectReference"
+      ],
+      "correctIndex": 1,
+      "explanation": "Domain kisi pe depend nahi karta; outer layers andar ki taraf depend karti hain. Circular references allowed nahi."
+    },
+    {
+      "id": "vs-proj-slnx",
+      "difficulty": "advanced",
+      "question": ".NET 10 mein `dotnet new sln` kaunsa format banata hai aur uska fayda?",
+      "options": [
+        ".sln, GUIDs ke saath",
+        ".slnx — XML based, chhota aur readable, merge conflicts kam",
+        ".json solution",
+        "Koi file nahi banata"
+      ],
+      "correctIndex": 1,
+      "explanation": ".NET 10 ka breaking change: dotnet new sln ab SLNX banata hai; purana format `--format sln` se."
+    },
+    {
+      "id": "vs-proj-captive",
+      "difficulty": "advanced",
+      "question": "Scoped DbContext ko Singleton service ke constructor mein inject kiya. Kya problem hogi?",
+      "options": [
+        "Koi problem nahi",
+        "Captive dependency — DbContext poori app life tak ek hi rehta hai; concurrency bugs aur stale data",
+        "App fast ho jayegi",
+        "Compile error"
+      ],
+      "correctIndex": 1,
+      "explanation": "Singleton longer-lived hai; usme inject hua scoped object bhi capture ho jata hai. DbContext thread-safe nahi hai."
+    },
+    {
+      "id": "vs-proj-overposting",
+      "difficulty": "advanced",
+      "question": "Create form mein Salary field nahi hai, lekin attacker request mein `Salary=999999` bhej deta hai aur value save ho jati hai. Is attack ka naam aur fix?",
+      "options": [
+        "SQL injection; parameterized queries",
+        "Over-posting / mass assignment; ViewModel/DTO jisme sirf allowed fields hon",
+        "CSRF; antiforgery token",
+        "XSS; HTML encoding"
+      ],
+      "correctIndex": 1,
+      "explanation": "Model binding jo bhi matching field aaye bhar deta hai. Input ke liye alag ViewModel se sirf allowed properties bind hoti hain."
+    }
+  ]
+}

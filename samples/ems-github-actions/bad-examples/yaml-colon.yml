@@ -1,0 +1,9 @@
+# JAAN-BOOJH KAR GALAT: unquoted ": " YAML ko tod deta hai.
+name: yaml-colon
+on: push
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Greet
+        run: echo Build status: ok

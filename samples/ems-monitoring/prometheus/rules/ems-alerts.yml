@@ -1,0 +1,46 @@
+groups:
+  - name: ems-alerts
+    rules:
+      - alert: EmsApiDown
+        expr: up{job="ems-api"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          team: ems
+        annotations:
+          summary: "EMS API target {{ $labels.instance }} down hai"
+          description: "Prometheus 2 minute se {{ $labels.instance }} scrape nahi kar pa raha."
+          runbook_url: "https://wiki.example.com/runbooks/ems/api-down"
+
+      - alert: EmsHighErrorRate
+        expr: ems:http_errors:ratio_rate5m > 0.05
+        for: 5m
+        labels:
+          severity: warning
+          team: ems
+        annotations:
+          summary: "EMS 5xx error rate {{ $value | humanizePercentage }}"
+          description: "Pichle 5 minute se 5% se zyada requests fail ho rahi hain."
+
+      - alert: EmsSalaryRunSlow
+        expr: ems:http_latency_seconds:p95_5m{http_route="/api/salary/run"} > 2
+        for: 10m
+        labels:
+          severity: warning
+          team: ems
+        annotations:
+          summary: "Salary run p95 latency {{ $value | humanizeDuration }}"
+
+      # SLO: 99.5% success (error budget 0.5%). Fast burn: 1h aur 5m dono windows mein 14.4x budget.
+      - alert: EmsErrorBudgetFastBurn
+        expr: |
+          ems:http_errors:ratio_rate1h > (14.4 * 0.005)
+          and
+          ems:http_errors:ratio_rate5m > (14.4 * 0.005)
+        for: 2m
+        labels:
+          severity: critical
+          team: ems
+        annotations:
+          summary: "EMS error budget tezi se khatam ho raha hai (fast burn)"
+          description: "Is rate pe 30 din ka 2% budget 1 ghante mein khatam."

@@ -1,0 +1,30 @@
+# Default deny ingress + sirf ems-gateway ke proxy pods se ems-api tak traffic.
+# AKS app routing (approuting-istio) gateway proxies Gateway wale namespace mein hi chalte hain.
+# Label apne cluster pe confirm karo: kubectl get pods -n ems-stg --show-labels
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: ems
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress"]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-gateway-to-ems-api
+  namespace: ems
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: ems-api
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              gateway.networking.k8s.io/gateway-name: ems-gateway
+      ports:
+        - protocol: TCP
+          port: 8080

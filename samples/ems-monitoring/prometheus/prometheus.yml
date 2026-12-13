@@ -1,0 +1,27 @@
+# EMS local Prometheus config (Docker Compose / local binary)
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    environment: local
+
+rule_files:
+  - rules/ems-recording.yml
+  - rules/ems-alerts.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["localhost:9093"]   # compose mein: alertmanager:9093
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: ems-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["localhost:9464"]      # compose mein: ems-api:8080 (.NET) ya demo app
+        labels:
+          app: ems-api

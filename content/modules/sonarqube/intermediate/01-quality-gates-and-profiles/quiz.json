@@ -1,0 +1,106 @@
+{
+  "questions": [
+    {
+      "id": "sq-i1-q1",
+      "difficulty": "beginner",
+      "question": "Quality gate aur quality profile mein farak?",
+      "options": [
+        "Dono same",
+        "Profile = kaunse rules active; gate = results pe pass / fail conditions",
+        "Gate = rules list; profile = pass / fail",
+        "Profile sirf Cloud mein"
+      ],
+      "correctIndex": 1,
+      "explanation": "Profile decide karta hai kya check hoga; gate decide karta hai analysis pass hua ya nahi."
+    },
+    {
+      "id": "sq-i1-q2",
+      "difficulty": "beginner",
+      "question": "Sonar way gate mein new code coverage ki condition?",
+      "options": ["≥ 50%", "≥ 70%", "≥ 80%", "100%"],
+      "correctIndex": 2,
+      "explanation": "Sonar way: new code coverage 80.0% se kam ho to fail."
+    },
+    {
+      "id": "sq-i1-q3",
+      "difficulty": "beginner",
+      "question": "Clean as You Code ka matlab?",
+      "options": [
+        "Pehle saara legacy code saaf karo",
+        "Quality standard naye / badle code pe lagao",
+        "Har raat code format karo",
+        "Comments hatao"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gate new code pe; legacy dheere dheere saaf hota hai jab use chhuote ho."
+    },
+    {
+      "id": "sq-i1-q4",
+      "difficulty": "intermediate",
+      "question": "Custom C# profile banana hai jo Sonar ke future naye rules bhi automatically le. Kaise?",
+      "options": ["Sonar way copy karo", "Sonar way ko extend (inherit) karo", "Sonar way edit karo", "Profile ki zarurat nahi"],
+      "correctIndex": 1,
+      "explanation": "Extend parent ke updates inherit karta hai; copy snapshot hai; Sonar way read-only hai."
+    },
+    {
+      "id": "sq-i1-q5",
+      "difficulty": "intermediate",
+      "question": "Program.cs aur DTOs ko coverage calculation se hatana hai lekin issues analyse hone chahiye. Kaunsi setting?",
+      "options": ["sonar.exclusions", "sonar.coverage.exclusions", "sonar.cpd.exclusions", "SonarQubeExclude"],
+      "correctIndex": 1,
+      "explanation": "coverage.exclusions sirf coverage se bahar rakhta hai; exclusions poori tarah bahar."
+    },
+    {
+      "id": "sq-i1-q6",
+      "difficulty": "intermediate",
+      "question": "gate_status.py ne `new_coverage actual=71.4 LT 80` FAIL dikhaya. Matlab?",
+      "options": [
+        "Coverage 80 se zyada hai",
+        "New code coverage 71.4% hai jo 80 se kam hone ki wajah se condition fail",
+        "Overall coverage 71.4%",
+        "Coverage report missing"
+      ],
+      "correctIndex": 1,
+      "explanation": "LT comparator = 'is se kam ho to error'. (Course mein script asli chala, input handwritten sample tha.)"
+    },
+    {
+      "id": "sq-i1-q7",
+      "difficulty": "advanced",
+      "question": "Course ke recorded run mein cognitive-complexity threshold 25 karne pe issue gayab hua. Is se kya seekh?",
+      "options": [
+        "Threshold badhana best fix hai",
+        "Parameter badalna standard badalna hai — team decision with reason, code problem chhupane ka shortcut nahi",
+        "ESLint galat hai",
+        "Complexity matter nahi karti"
+      ],
+      "correctIndex": 1,
+      "explanation": "Code same tha; sirf rule ka standard badla. Profile changes documented aur reviewed hone chahiye."
+    },
+    {
+      "id": "sq-i1-q8",
+      "difficulty": "advanced",
+      "question": "CI green ho gaya lekin baad mein dashboard pe gate Failed dikha. Root cause?",
+      "options": [
+        "Token galat",
+        "Scanner ne report upload karke gate ka wait nahi kiya (sonar.qualitygate.wait / API polling missing)",
+        "Profile missing",
+        "Coverage 100% tha"
+      ],
+      "correctIndex": 1,
+      "explanation": "Compute Engine report baad mein process karta hai; CI ko gate result ka wait karna chahiye."
+    },
+    {
+      "id": "sq-i1-q9",
+      "difficulty": "advanced",
+      "question": "SonarQube Cloud Free plan pe custom quality gate kyun nahi bana pa rahe?",
+      "options": [
+        "Bug hai",
+        "Feature table ke hisaab se Free plan mein custom quality gates available nahi; default gate lagta hai",
+        "Admin permission missing",
+        "Cloud mein gates hote hi nahi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Custom gates Cloud Team / Enterprise aur self-hosted editions mein."
+    }
+  ]
+}

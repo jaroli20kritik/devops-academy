@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "pg-i1-q1",
+      "difficulty": "beginner",
+      "question": "Grafana ka main kaam kya hai?",
+      "options": ["Metrics scrape karna", "Kai data sources se dashboards, Explore aur alerting dena", "Containers build karna", "Logs store karna"],
+      "correctIndex": 1,
+      "explanation": "Prometheus data collect/store karta hai; Grafana visualization layer hai."
+    },
+    {
+      "id": "pg-i1-q2",
+      "difficulty": "beginner",
+      "question": "Grafana provisioning ka fayda?",
+      "options": ["Grafana fast chalta hai", "Data sources aur dashboards files/Git se, UI clicks ke bina aur repeatable", "License free ho jaata hai", "Passwords encrypt hote hain"],
+      "correctIndex": 1,
+      "explanation": "Infrastructure as code jaisa — review, history, environments mein same."
+    },
+    {
+      "id": "pg-i1-q3",
+      "difficulty": "beginner",
+      "question": "Error ratio (0–1) ko percentage dikhane ke liye panel unit?",
+      "options": ["percent", "percentunit", "short", "reqps"],
+      "correctIndex": 1,
+      "explanation": "`percentunit` 0.05 ko 5% dikhata hai; `percent` 5 ko 5% maanta hai."
+    },
+    {
+      "id": "pg-i1-q4",
+      "difficulty": "intermediate",
+      "question": "Multi-select `$route` variable ke saath sahi selector?",
+      "options": ["http_route=\"$route\"", "http_route=~\"$route\"", "http_route!=\"$route\"", "route($route)"],
+      "correctIndex": 1,
+      "explanation": "Multiple values regex alternation ban jaati hain, isliye =~ chahiye."
+    },
+    {
+      "id": "pg-i1-q5",
+      "difficulty": "intermediate",
+      "question": "Compose mein `${GRAFANA_ADMIN_PASSWORD:?...}` likhne ka effect (real run)?",
+      "options": ["Default password admin lag jaata hai", "Variable set na ho to compose config error deta hai — default password production tak nahi jaata", "Password Git mein save hota hai", "Kuch nahi"],
+      "correctIndex": 1,
+      "explanation": "Real run mein 'required variable GRAFANA_ADMIN_PASSWORD is missing a value' error aaya."
+    },
+    {
+      "id": "pg-i1-q6",
+      "difficulty": "intermediate",
+      "question": "Dec 2026 mein Azure Managed Grafana ke naye workspace ke liye kaunsa tier?",
+      "options": ["Essential (preview)", "Standard", "Free", "Basic"],
+      "correctIndex": 1,
+      "explanation": "Essential tier deprecate ho raha hai aur naye workspaces mein select nahi hota."
+    },
+    {
+      "id": "pg-i1-q7",
+      "difficulty": "advanced",
+      "question": "Real run mein `docker compose config ... | tail -1; echo \"exit=$?\"` ne exit=0 dikhaya jabki compose fail hua. Kyun?",
+      "options": ["Compose ne error ignore kiya", "Pipe mein $? aakhri command (tail) ka exit code hota hai", "Docker daemon nahi tha", "Variable set tha"],
+      "correctIndex": 1,
+      "explanation": "Isi wajah se CI scripts mein `set -o pipefail` lagate hain."
+    },
+    {
+      "id": "pg-i1-q8",
+      "difficulty": "advanced",
+      "question": "`check_dashboard_queries.py` ka real run kya verify karta hai aur kya nahi?",
+      "options": ["Panels ka render aur colours", "Har PromQL query valid hai aur Prometheus pe data deti hai; Grafana rendering/schema migration nahi", "Grafana login", "Alert routing"],
+      "correctIndex": 1,
+      "explanation": "11/11 queries OK thi; Grafana khud is workspace mein nahi chala, isliye render untested hai."
+    },
+    {
+      "id": "pg-i1-q9",
+      "difficulty": "advanced",
+      "question": "Grafana 13 ka Git Sync file provisioning se kaise alag hai?",
+      "options": ["Same cheez hai", "Two-way: UI edit se commit/PR aur Git changes Grafana mein; file provisioning read-only mount", "Git Sync sirf backups leta hai", "File provisioning deprecated hai"],
+      "correctIndex": 1,
+      "explanation": "Git Sync Grafana 13 mein GA hua — UI-friendly GitOps."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "questions": [
+    {
+      "id": "az-a1-q1",
+      "difficulty": "beginner",
+      "question": "Managed identity ka sabse bada fayda?",
+      "options": ["Free compute", "Code / config mein koi secret nahi — Azure identity manage karta hai", "Fast network", "Unlimited storage"],
+      "correctIndex": 1,
+      "explanation": "Tokens Entra se; password kabhi app ke paas nahi."
+    },
+    {
+      "id": "az-a1-q2",
+      "difficulty": "beginner",
+      "question": "RBAC role assignment ke teen parts?",
+      "options": ["User, password, region", "Security principal, role definition, scope", "Tenant, subscription, tag", "Key, secret, certificate"],
+      "correctIndex": 1,
+      "explanation": "Kaun (principal), kya (role), kahan (scope) — teeno milke ek assignment."
+    },
+    {
+      "id": "az-a1-q3",
+      "difficulty": "beginner",
+      "question": "App ko Key Vault secret padhne ke liye minimum RBAC role?",
+      "options": ["Owner", "Contributor", "Key Vault Secrets User", "Key Vault Administrator"],
+      "correctIndex": 2,
+      "explanation": "Data-plane read; Contributor control plane hai."
+    },
+    {
+      "id": "az-a1-q4",
+      "difficulty": "intermediate",
+      "question": "User-assigned identity ke saath DefaultAzureCredential galat / koi identity nahi utha raha. Fix?",
+      "options": ["Owner role", "AZURE_CLIENT_ID env var mein identity ka client id", "Region badlo", "Key Vault delete"],
+      "correctIndex": 1,
+      "explanation": "Kai identities ho sakti hain; client id batana padta hai."
+    },
+    {
+      "id": "az-a1-q5",
+      "difficulty": "intermediate",
+      "question": "Key Vault API 2026-02-01 se naye vaults ka default access model?",
+      "options": ["Access policies", "Azure RBAC", "Shared keys", "Anonymous"],
+      "correctIndex": 1,
+      "explanation": "enableRbacAuthorization default true; legacy ke liye explicitly false."
+    },
+    {
+      "id": "az-a1-q6",
+      "difficulty": "intermediate",
+      "question": "ASP.NET Core mein Key Vault secret `PayrollApi--Key` kis config key pe milta hai?",
+      "options": ["PayrollApi--Key", "PayrollApi:Key", "PayrollApi.Key", "PAYROLLAPI_KEY"],
+      "correctIndex": 1,
+      "explanation": "`--` config separator `:` ban jaata hai."
+    },
+    {
+      "id": "az-a1-q7",
+      "difficulty": "advanced",
+      "question": "Course ke recorded ARM output mein EMS identity ke role assignments ka scope kya tha?",
+      "options": ["Subscription", "Resource group", "Specific ACR aur specific Key Vault", "Tenant"],
+      "correctIndex": 2,
+      "explanation": "Least privilege — resource scope (pehle draft ka RG scope narrow kiya)."
+    },
+    {
+      "id": "az-a1-q8",
+      "difficulty": "advanced",
+      "question": "27 February 2027 Key Vault ke liye kya date hai?",
+      "options": [
+        "Key Vault service band",
+        "2026-02-01 se pehle ke control-plane API versions retire",
+        "Secrets auto-delete",
+        "RBAC removed"
+      ],
+      "correctIndex": 1,
+      "explanation": "Data plane affected nahi; IaC / SDK / scripts update karo."
+    },
+    {
+      "id": "az-a1-q9",
+      "difficulty": "advanced",
+      "question": "Contributor wala user Key Vault (RBAC mode) ka secret padh nahi pa raha. Kyun?",
+      "options": [
+        "Bug",
+        "Contributor control-plane role hai; secret padhna data-plane action (Secrets User chahiye)",
+        "Vault deleted",
+        "Region issue"
+      ],
+      "correctIndex": 1,
+      "explanation": "Control vs data plane separation."
+    }
+  ]
+}

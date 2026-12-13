@@ -1,0 +1,8 @@
+{
+  "slug": "linux",
+  "title": "Linux Fundamentals",
+  "level": 1,
+  "order": 3,
+  "summary": "Filesystem, permissions, processes, shell commands jo containers mein kaam aate hain",
+  "prerequisites": []
+}

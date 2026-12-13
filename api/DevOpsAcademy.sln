@@ -1,0 +1,61 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{3E825C64-3D16-55BA-A6DA-3E7332800F65}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{9F5897EB-18A6-5E05-BAB1-25DC7EC9FC35}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DevOpsAcademy.Domain", "src\DevOpsAcademy.Domain\DevOpsAcademy.Domain.csproj", "{6B1BB7C9-345F-50D0-AE8A-C7C74BF7E144}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DevOpsAcademy.Application", "src\DevOpsAcademy.Application\DevOpsAcademy.Application.csproj", "{C8AB667A-2EF8-5E6E-9158-9405C1635BE6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DevOpsAcademy.Infrastructure", "src\DevOpsAcademy.Infrastructure\DevOpsAcademy.Infrastructure.csproj", "{97519D59-5E03-5251-8C7B-CC67FED6F957}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DevOpsAcademy.Api", "src\DevOpsAcademy.Api\DevOpsAcademy.Api.csproj", "{59D0A125-6FE0-5F5B-80CC-A3E6E69EA237}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DevOpsAcademy.UnitTests", "tests\DevOpsAcademy.UnitTests\DevOpsAcademy.UnitTests.csproj", "{1A886CC3-E3AB-56ED-80D2-20CA95C1ECE5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DevOpsAcademy.IntegrationTests", "tests\DevOpsAcademy.IntegrationTests\DevOpsAcademy.IntegrationTests.csproj", "{357C7C3D-BB94-5C5E-89DC-A1816F96421D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6B1BB7C9-345F-50D0-AE8A-C7C74BF7E144}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B1BB7C9-345F-50D0-AE8A-C7C74BF7E144}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B1BB7C9-345F-50D0-AE8A-C7C74BF7E144}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B1BB7C9-345F-50D0-AE8A-C7C74BF7E144}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C8AB667A-2EF8-5E6E-9158-9405C1635BE6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C8AB667A-2EF8-5E6E-9158-9405C1635BE6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C8AB667A-2EF8-5E6E-9158-9405C1635BE6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C8AB667A-2EF8-5E6E-9158-9405C1635BE6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{97519D59-5E03-5251-8C7B-CC67FED6F957}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{97519D59-5E03-5251-8C7B-CC67FED6F957}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{97519D59-5E03-5251-8C7B-CC67FED6F957}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{97519D59-5E03-5251-8C7B-CC67FED6F957}.Release|Any CPU.Build.0 = Release|Any CPU
+		{59D0A125-6FE0-5F5B-80CC-A3E6E69EA237}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{59D0A125-6FE0-5F5B-80CC-A3E6E69EA237}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{59D0A125-6FE0-5F5B-80CC-A3E6E69EA237}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{59D0A125-6FE0-5F5B-80CC-A3E6E69EA237}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1A886CC3-E3AB-56ED-80D2-20CA95C1ECE5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1A886CC3-E3AB-56ED-80D2-20CA95C1ECE5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1A886CC3-E3AB-56ED-80D2-20CA95C1ECE5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1A886CC3-E3AB-56ED-80D2-20CA95C1ECE5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{357C7C3D-BB94-5C5E-89DC-A1816F96421D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{357C7C3D-BB94-5C5E-89DC-A1816F96421D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{357C7C3D-BB94-5C5E-89DC-A1816F96421D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{357C7C3D-BB94-5C5E-89DC-A1816F96421D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{6B1BB7C9-345F-50D0-AE8A-C7C74BF7E144} = {3E825C64-3D16-55BA-A6DA-3E7332800F65}
+		{C8AB667A-2EF8-5E6E-9158-9405C1635BE6} = {3E825C64-3D16-55BA-A6DA-3E7332800F65}
+		{97519D59-5E03-5251-8C7B-CC67FED6F957} = {3E825C64-3D16-55BA-A6DA-3E7332800F65}
+		{59D0A125-6FE0-5F5B-80CC-A3E6E69EA237} = {3E825C64-3D16-55BA-A6DA-3E7332800F65}
+		{1A886CC3-E3AB-56ED-80D2-20CA95C1ECE5} = {9F5897EB-18A6-5E05-BAB1-25DC7EC9FC35}
+		{357C7C3D-BB94-5C5E-89DC-A1816F96421D} = {9F5897EB-18A6-5E05-BAB1-25DC7EC9FC35}
+	EndGlobalSection
+EndGlobal

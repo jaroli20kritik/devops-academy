@@ -1,0 +1,1324 @@
+{
+  "terms": [
+    {
+      "term": "Alert",
+      "aka": [],
+      "definition": "Rule jo metric ke kisi condition pe (jaise error rate 5% se upar 5 minute tak) fire hota hai aur on-call ko notify karta hai.",
+      "modules": [
+        "prometheus-grafana"
+      ],
+      "lesson": "prometheus-grafana/alerting/alerting-rules-and-alertmanager"
+    },
+    {
+      "term": "Alertmanager",
+      "aka": [],
+      "definition": "Prometheus ka companion jo alerts ko group, deduplicate, silence aur route karta hai — email, Teams, PagerDuty jaisi jagah.",
+      "modules": [
+        "prometheus-grafana"
+      ],
+      "lesson": "prometheus-grafana/alerting/alerting-rules-and-alertmanager"
+    },
+    {
+      "term": "API Gateway",
+      "aka": [],
+      "definition": "Clients aur backend services ke beech ek entry point jo routing, auth, rate limiting jaise kaam karta hai.",
+      "modules": [
+        "networking",
+        "azure"
+      ],
+      "lesson": "networking/tls-and-load-balancing/load-balancers-and-reverse-proxies"
+    },
+    {
+      "term": "App Service",
+      "aka": [],
+      "definition": "Azure ka managed web hosting (PaaS): ASP.NET Core app deploy karo, servers/OS patching Azure sambhalta hai.",
+      "modules": [
+        "azure"
+      ],
+      "lesson": "azure/first-deployments/app-service-for-aspnet-core"
+    },
+    {
+      "term": "Argo CD",
+      "aka": [],
+      "definition": "Kubernetes ke liye GitOps tool: Git repo ki YAML ko cluster ki desired state maanta hai aur cluster ko usse sync rakhta hai.",
+      "modules": [
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/gitops/gitops-with-argo-cd"
+    },
+    {
+      "term": "Argo Rollouts",
+      "aka": [],
+      "definition": "Kubernetes controller jo canary aur blue-green deployments metrics-based analysis ke saath karta hai.",
+      "modules": [
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/deployment-strategies/progressive-delivery-with-argo-rollouts"
+    },
+    {
+      "term": "Artifact",
+      "aka": [],
+      "definition": "Build ka output jo aage use hota hai — jaise publish folder, NuGet package, Docker image, ya CI mein upload ki gayi test report.",
+      "modules": [
+        "github-actions"
+      ],
+      "lesson": "github-actions/dotnet-ci/artifacts-and-caching"
+    },
+    {
+      "term": "Availability zone",
+      "aka": [
+        "AZ"
+      ],
+      "definition": "Azure region ke andar physically alag datacenter(s) — alag power, cooling, network. Zones mein spread karne se ek datacenter fail hone pe app chalti rehti hai.",
+      "modules": [
+        "azure",
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/reliability/high-availability-and-disaster-recovery"
+    },
+    {
+      "term": "Azure Container Registry",
+      "aka": [
+        "ACR"
+      ],
+      "definition": "Azure ka private Docker image registry. AKS/Container Apps yahin se images pull karte hain.",
+      "modules": [
+        "azure",
+        "docker"
+      ],
+      "lesson": "azure/containers-in-azure/azure-container-registry"
+    },
+    {
+      "term": "Azure Kubernetes Service",
+      "aka": [
+        "AKS"
+      ],
+      "definition": "Azure ka managed Kubernetes: control plane Azure chalata hai, aap node pools aur workloads sambhalte ho.",
+      "modules": [
+        "kubernetes-helm",
+        "azure"
+      ],
+      "lesson": "kubernetes-helm/production-aks/aks-cluster-and-workload-identity"
+    },
+    {
+      "term": "Bicep",
+      "aka": [],
+      "definition": "Azure ki Infrastructure as Code language — JSON ARM templates se chhoti aur padhne mein aasaan; deploy se pehle ARM mein compile hoti hai.",
+      "modules": [
+        "azure"
+      ],
+      "lesson": "azure/infrastructure-as-code/bicep-fundamentals"
+    },
+    {
+      "term": "Blue-green deployment",
+      "aka": [],
+      "definition": "Do identical environments: naya version green pe deploy, test, phir traffic ek jhatke mein blue se green pe switch. Rollback = wapas switch.",
+      "modules": [
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/deployment-strategies/blue-green-canary-and-feature-flags"
+    },
+    {
+      "term": "Branch",
+      "aka": [],
+      "definition": "Git mein commits ki ek alag line — main ko chhuye bina feature pe kaam karne ke liye. Andar se bas ek commit ka pointer.",
+      "modules": [
+        "git-github"
+      ],
+      "lesson": "git-github/branching/branches-and-merging"
+    },
+    {
+      "term": "Branch protection",
+      "aka": [
+        "Ruleset"
+      ],
+      "definition": "GitHub rules jo important branch (main) pe direct push, bina review merge, ya failing checks ke saath merge rokte hain. Naya tareeka: rulesets.",
+      "modules": [
+        "git-github",
+        "github-actions"
+      ],
+      "lesson": "git-github/protection-and-security/rulesets-branch-protection-codeowners"
+    },
+    {
+      "term": "Breakpoint",
+      "aka": [],
+      "definition": "Code ki line jahan debugger execution rok deta hai taaki variables aur call stack dekh sako.",
+      "modules": [
+        "visual-studio"
+      ],
+      "lesson": "visual-studio/debugging/debugging-and-breakpoints"
+    },
+    {
+      "term": "Build context",
+      "aka": [],
+      "definition": "Wo folder jo `docker build` Docker engine ko bhejta hai; Dockerfile ke COPY isi ke relative paths use karte hain.",
+      "modules": [
+        "docker"
+      ],
+      "example": "docker build -t ems-api:1.0 .  (aakhri . = context)",
+      "lesson": "docker/dockerfile/build-tag-and-run-images"
+    },
+    {
+      "term": "Canary release",
+      "aka": [],
+      "definition": "Naya version pehle traffic ke chhote hisse (jaise 10%) ko diya jaata hai; metrics theek hon to dheere-dheere 100%.",
+      "modules": [
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/deployment-strategies/blue-green-canary-and-feature-flags"
+    },
+    {
+      "term": "Cardinality",
+      "aka": [],
+      "definition": "Ek metric ke kitne alag label combinations (time series) hain. User ID jaisa label cardinality phoda deta hai aur Prometheus ko slow/costly bana deta hai.",
+      "modules": [
+        "prometheus-grafana"
+      ],
+      "lesson": "prometheus-grafana/scale-and-operations/cardinality-retention-and-long-term-storage"
+    },
+    {
+      "term": "CI/CD",
+      "aka": [],
+      "definition": "Continuous Integration (har change pe automatic build + test) aur Continuous Delivery/Deployment (tested build ko automatically release karna).",
+      "modules": [
+        "github-actions"
+      ],
+      "lesson": "github-actions/ci-cd-basics/what-is-ci-cd-and-github-actions"
+    },
+    {
+      "term": "CIDR",
+      "aka": [],
+      "definition": "IP range likhne ka tareeka: `10.0.0.0/16` matlab pehle 16 bits network ke, baaki hosts ke (65,536 addresses).",
+      "modules": [
+        "networking",
+        "azure"
+      ],
+      "lesson": "networking/network-basics/ip-addresses-subnets-cidr"
+    },
+    {
+      "term": "Clean as You Code",
+      "aka": [],
+      "definition": "SonarQube ka approach: quality gate sirf naye/badle code pe strict, taaki legacy code ke saath bhi quality dheere-dheere sudhre.",
+      "modules": [
+        "sonarqube"
+      ],
+      "lesson": "sonarqube/quality-gates-and-profiles/quality-gates-and-clean-as-you-code"
+    },
+    {
+      "term": "ClusterIP",
+      "aka": [],
+      "definition": "Kubernetes Service ka default type: cluster ke andar stable IP aur DNS naam; bahar se seedha access nahi.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/core-workloads/services-and-dns"
+    },
+    {
+      "term": "Code coverage",
+      "aka": [],
+      "definition": "Tests chalne par code ka kitna hissa execute hua, uska percentage. Zyada coverage achha hai, lekin achhe asserts ki guarantee nahi.",
+      "modules": [
+        "sonarqube",
+        "visual-studio"
+      ],
+      "lesson": "sonarqube/coverage-and-ci/code-coverage-for-dotnet"
+    },
+    {
+      "term": "CODEOWNERS",
+      "aka": [],
+      "definition": "GitHub file jo batati hai kaunsi files ka review kaun karega; branch rules ke saath owner review zaroori ban jaata hai.",
+      "modules": [
+        "git-github"
+      ],
+      "lesson": "git-github/protection-and-security/rulesets-branch-protection-codeowners"
+    },
+    {
+      "term": "Commit",
+      "aka": [],
+      "definition": "Git mein staged changes ka permanent snapshot — unique hash, author, time aur message ke saath.",
+      "modules": [
+        "git-github"
+      ],
+      "lesson": "git-github/git-basics/first-repository-init-add-commit"
+    },
+    {
+      "term": "ConfigMap",
+      "aka": [],
+      "definition": "Kubernetes object jo non-secret configuration (key-value ya files) rakhta hai; pods ise env vars ya files ke roop mein padhte hain.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/configuration-and-health/configmaps-and-secrets"
+    },
+    {
+      "term": "Connection string",
+      "aka": [],
+      "definition": "Database se judne ki details (server, database, auth) ek string mein. Password wali connection string kabhi Git mein mat rakho.",
+      "modules": [
+        "visual-studio",
+        "azure"
+      ],
+      "lesson": "visual-studio/data-and-apis/connect-sql-server-and-db2"
+    },
+    {
+      "term": "Container",
+      "aka": [],
+      "definition": "Image se chalne wala isolated process — apni filesystem, network aur limits ke saath, lekin host ka kernel share karta hai.",
+      "modules": [
+        "docker"
+      ],
+      "lesson": "docker/docker-basics/images-and-containers"
+    },
+    {
+      "term": "Container Apps",
+      "aka": [],
+      "definition": "Azure ka serverless container platform (Kubernetes ke upar): scale-to-zero, revisions, ingress — bina cluster manage kiye.",
+      "modules": [
+        "azure"
+      ],
+      "lesson": "azure/containers-in-azure/azure-container-apps"
+    },
+    {
+      "term": "Control plane",
+      "aka": [],
+      "definition": "Kubernetes ka dimaag: API server, etcd, scheduler, controller manager. AKS mein Microsoft manage karta hai.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/kubernetes-foundations/what-is-kubernetes"
+    },
+    {
+      "term": "CrashLoopBackOff",
+      "aka": [],
+      "definition": "Pod status jab container baar-baar start hoke crash ho raha ho; Kubernetes har retry ke beech wait badhata jaata hai.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/production-aks/statefulsets-upgrades-and-troubleshooting"
+    },
+    {
+      "term": "Daemon",
+      "aka": [],
+      "definition": "Background mein chalne wala service process — jaise dockerd (Docker daemon) ya systemd se chalne wali services.",
+      "modules": [
+        "linux",
+        "docker"
+      ],
+      "lesson": "linux/services-and-troubleshooting/systemd-services-and-logs"
+    },
+    {
+      "term": "Dashboard",
+      "aka": [],
+      "definition": "Grafana mein panels ka set jo metrics/logs ko graphs aur stats ke roop mein dikhata hai.",
+      "modules": [
+        "prometheus-grafana"
+      ],
+      "lesson": "prometheus-grafana/grafana/building-dashboards"
+    },
+    {
+      "term": "Deployment",
+      "aka": [],
+      "definition": "Kubernetes object jo stateless pods ki desired replicas maintain karta hai aur rolling update/rollback karta hai.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/core-workloads/pods-and-deployments"
+    },
+    {
+      "term": "Digest",
+      "aka": [],
+      "definition": "Container image ki immutable pehchaan (`sha256:…`). Tag badal sakta hai, digest nahi — production deploy digest se safer hai.",
+      "modules": [
+        "docker",
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/devsecops/supply-chain-security-sbom-and-signing"
+    },
+    {
+      "term": "Disaster recovery",
+      "aka": [
+        "DR"
+      ],
+      "definition": "Badi failure (region down, data corruption) ke baad service aur data wapas laane ka plan aur practice.",
+      "modules": [
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/reliability/high-availability-and-disaster-recovery"
+    },
+    {
+      "term": "DNS",
+      "aka": [],
+      "definition": "Domain naam (jaise ems.example.com) ko IP address mein badalne wala system — internet ki phonebook.",
+      "modules": [
+        "networking"
+      ],
+      "lesson": "networking/dns-and-http/dns"
+    },
+    {
+      "term": "Docker Compose",
+      "aka": [],
+      "definition": "YAML file se multi-container app (API + SQL Server) ko ek command (`docker compose up`) se chalane ka tool.",
+      "modules": [
+        "docker"
+      ],
+      "lesson": "docker/docker-compose/docker-compose-multi-container"
+    },
+    {
+      "term": "Dockerfile",
+      "aka": [],
+      "definition": "Text file jismein image banane ke steps hote hain: base image, files copy, build commands, start command.",
+      "modules": [
+        "docker"
+      ],
+      "lesson": "docker/dockerfile/dockerfile-line-by-line"
+    },
+    {
+      "term": "DORA metrics",
+      "aka": [],
+      "definition": "Software delivery performance ke metrics: deployment frequency, lead time, change fail rate, recovery time aur rework rate.",
+      "modules": [
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/production-excellence/ems-capstone-end-to-end-pipeline"
+    },
+    {
+      "term": "Entra ID",
+      "aka": [
+        "Azure AD"
+      ],
+      "definition": "Microsoft ki identity service (pehle Azure Active Directory): users, groups, app registrations aur managed identities.",
+      "modules": [
+        "azure"
+      ],
+      "lesson": "azure/identity-and-secrets/entra-id-rbac-and-managed-identity"
+    },
+    {
+      "term": "Environment (GitHub)",
+      "aka": [],
+      "definition": "GitHub Actions ka deployment target (stg, prod) jismein apne secrets, required reviewers aur wait timers hote hain.",
+      "modules": [
+        "github-actions"
+      ],
+      "lesson": "github-actions/workflow-features/secrets-variables-environments"
+    },
+    {
+      "term": "Environment variable",
+      "aka": [],
+      "definition": "Process ko bahar se di gayi key=value setting. ASP.NET Core `ASPNETCORE_ENVIRONMENT` se Development/Staging/Production chunta hai.",
+      "modules": [
+        "linux",
+        "docker"
+      ],
+      "lesson": "linux/processes-packages-environment/environment-variables-and-shell-config"
+    },
+    {
+      "term": "Error budget",
+      "aka": [],
+      "definition": "SLO ke hisaab se allowed failure: 99.9% SLO = mahine mein ~43 minute downtime ka budget. Budget khatam → releases dheemi, reliability pe kaam.",
+      "modules": [
+        "prometheus-grafana"
+      ],
+      "lesson": "prometheus-grafana/kubernetes-monitoring/slos-and-error-budgets"
+    },
+    {
+      "term": "Exit code",
+      "aka": [],
+      "definition": "Process khatam hone pe diya number: 0 = success, baaki = failure. CI steps aur scripts isi se pass/fail tay karte hain.",
+      "modules": [
+        "linux",
+        "github-actions"
+      ],
+      "lesson": "linux/scripting-and-remote/bash-scripting-for-devops"
+    },
+    {
+      "term": "Expand/contract migration",
+      "aka": [],
+      "definition": "Database change ka zero-downtime tareeka: pehle naya column jodo (expand), dono versions chalne do, phir purana hatao (contract).",
+      "modules": [
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/deployment-strategies/zero-downtime-database-migrations"
+    },
+    {
+      "term": "Fast-forward merge",
+      "aka": [],
+      "definition": "Merge jismein naya commit nahi banta — branch ka pointer bas aage khisak jaata hai, kyunki target pe koi naya kaam nahi tha.",
+      "modules": [
+        "git-github"
+      ],
+      "lesson": "git-github/branching/branches-and-merging"
+    },
+    {
+      "term": "Feature flag",
+      "aka": [
+        "Feature toggle"
+      ],
+      "definition": "Code mein switch jisse feature bina deploy kiye on/off ho sake — risky changes ko release se alag karne ke liye.",
+      "modules": [
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/deployment-strategies/blue-green-canary-and-feature-flags"
+    },
+    {
+      "term": "Firewall",
+      "aka": [],
+      "definition": "Rules jo tay karte hain kaunsa network traffic aane/jaane diya jaaye — Azure mein NSG, Linux mein ufw/iptables.",
+      "modules": [
+        "networking"
+      ],
+      "lesson": "networking/routing-and-firewalls/firewalls-and-security-groups"
+    },
+    {
+      "term": "Gateway API",
+      "aka": [],
+      "definition": "Kubernetes mein bahar ka HTTP traffic route karne ka naya standard (Ingress ka successor) — Gateway, HTTPRoute objects.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/traffic-and-security/gateway-api-and-ingress"
+    },
+    {
+      "term": "GitHub Actions",
+      "aka": [],
+      "definition": "GitHub ka built-in CI/CD: `.github/workflows/*.yml` files events (push, PR) pe jobs chalati hain.",
+      "modules": [
+        "github-actions"
+      ],
+      "lesson": "github-actions/ci-cd-basics/what-is-ci-cd-and-github-actions"
+    },
+    {
+      "term": ".gitignore",
+      "aka": [],
+      "definition": "File jo batati hai Git kin files ko ignore kare — jaise bin/, obj/, secrets, .vs/.",
+      "modules": [
+        "git-github"
+      ],
+      "lesson": "git-github/github-basics/gitignore-and-what-not-to-commit"
+    },
+    {
+      "term": "GitOps",
+      "aka": [],
+      "definition": "Deployment model jismein Git hi desired state hai; cluster mein agent (Argo CD/Flux) changes khud pull karke apply karta hai.",
+      "modules": [
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/gitops/gitops-with-argo-cd"
+    },
+    {
+      "term": "Grafana",
+      "aka": [],
+      "definition": "Dashboards aur visualization tool jo Prometheus, Loki, Azure Monitor jaise data sources se graphs banata hai.",
+      "modules": [
+        "prometheus-grafana"
+      ],
+      "lesson": "prometheus-grafana/grafana/grafana-setup-and-data-sources"
+    },
+    {
+      "term": "Health check",
+      "aka": [],
+      "definition": "Endpoint (jaise /health/live, /health/ready) jo batata hai app zinda hai aur traffic lene ko taiyar hai.",
+      "modules": [
+        "kubernetes-helm",
+        "docker"
+      ],
+      "lesson": "kubernetes-helm/configuration-and-health/probes-resources-and-autoscaling"
+    },
+    {
+      "term": "Helm",
+      "aka": [],
+      "definition": "Kubernetes ka package manager: templated YAML (chart) + values file se app install/upgrade/rollback.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/helm/helm-fundamentals"
+    },
+    {
+      "term": "Helm chart",
+      "aka": [],
+      "definition": "Helm package: templates, default values.yaml aur Chart.yaml metadata ka folder.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/helm/writing-the-ems-helm-chart"
+    },
+    {
+      "term": "Horizontal Pod Autoscaler",
+      "aka": [
+        "HPA"
+      ],
+      "definition": "Kubernetes object jo CPU/memory ya custom metrics ke hisaab se Deployment ke replicas badhata-ghatata hai.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/configuration-and-health/probes-resources-and-autoscaling"
+    },
+    {
+      "term": "HTTP status code",
+      "aka": [],
+      "definition": "Response ka result number: 2xx success, 3xx redirect, 4xx client ki galti, 5xx server ki galti.",
+      "modules": [
+        "networking"
+      ],
+      "lesson": "networking/dns-and-http/http-and-https"
+    },
+    {
+      "term": "Idempotent",
+      "aka": [],
+      "definition": "Operation jise kitni bhi baar chalao, result same — jaise `kubectl apply` ya Terraform apply. Automation ke liye zaroori gun.",
+      "modules": [
+        "kubernetes-helm",
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/terraform/terraform-fundamentals"
+    },
+    {
+      "term": "Image",
+      "aka": [],
+      "definition": "Container banane ka read-only template — app, runtime aur dependencies layers mein.",
+      "modules": [
+        "docker"
+      ],
+      "lesson": "docker/docker-basics/images-and-containers"
+    },
+    {
+      "term": "ImagePullBackOff",
+      "aka": [],
+      "definition": "Pod status jab kubelet image pull nahi kar pa raha (galat tag, registry auth missing) aur retry ke beech wait kar raha hai.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/production-aks/statefulsets-upgrades-and-troubleshooting"
+    },
+    {
+      "term": "Infrastructure as Code",
+      "aka": [
+        "IaC"
+      ],
+      "definition": "Servers, networks, databases ko code files (Bicep, Terraform) se banana — repeatable, reviewable, version-controlled.",
+      "modules": [
+        "azure",
+        "advanced-devops"
+      ],
+      "lesson": "azure/infrastructure-as-code/bicep-fundamentals"
+    },
+    {
+      "term": "Kestrel",
+      "aka": [],
+      "definition": "ASP.NET Core ka built-in cross-platform web server. Containers mein default port 8080 pe sunta hai (.NET 8+).",
+      "modules": [
+        "visual-studio",
+        "docker"
+      ],
+      "lesson": "visual-studio/first-projects/create-aspnet-core-projects"
+    },
+    {
+      "term": "Key Vault",
+      "aka": [],
+      "definition": "Azure ka secrets, keys aur certificates store; apps managed identity se bina password ke secrets padhti hain.",
+      "modules": [
+        "azure"
+      ],
+      "lesson": "azure/identity-and-secrets/key-vault-and-app-configuration"
+    },
+    {
+      "term": "kubectl",
+      "aka": [],
+      "definition": "Kubernetes API se baat karne ka command-line tool: get, apply, describe, logs, rollout.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/kubernetes-foundations/local-cluster-and-kubectl"
+    },
+    {
+      "term": "kubelet",
+      "aka": [],
+      "definition": "Har node pe chalne wala agent jo pods ke containers start karta hai, probes chalata hai aur status report karta hai.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/kubernetes-foundations/what-is-kubernetes"
+    },
+    {
+      "term": "Kustomize",
+      "aka": [],
+      "definition": "Bina templates ke Kubernetes YAML ko environment ke hisaab se customize karne ka tool (base + overlays); `kubectl apply -k` mein built-in.",
+      "modules": [
+        "kubernetes-helm",
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/gitops/environment-promotion-and-config"
+    },
+    {
+      "term": "Latency",
+      "aka": [],
+      "definition": "Request bhejne se jawab aane tak ka time. Average ke bajaye p95/p99 dekho — dheemi requests wahi chhupi hoti hain.",
+      "modules": [
+        "networking",
+        "prometheus-grafana"
+      ],
+      "lesson": "prometheus-grafana/observability-basics/what-is-observability-and-monitoring"
+    },
+    {
+      "term": "Lead time for changes",
+      "aka": [],
+      "definition": "Commit se production tak pahunchne ka time — DORA metric.",
+      "modules": [
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/production-excellence/ems-capstone-end-to-end-pipeline"
+    },
+    {
+      "term": "Liveness probe",
+      "aka": [],
+      "definition": "Kubernetes check jo fail hone pe container restart karta hai. Isme database jaisi dependencies check mat karo.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/configuration-and-health/probes-resources-and-autoscaling"
+    },
+    {
+      "term": "Load balancer",
+      "aka": [],
+      "definition": "Traffic ko kai servers/pods mein baantne wala component; unhealthy backends ko hata deta hai.",
+      "modules": [
+        "networking",
+        "azure"
+      ],
+      "lesson": "networking/tls-and-load-balancing/load-balancers-and-reverse-proxies"
+    },
+    {
+      "term": "Managed identity",
+      "aka": [],
+      "definition": "Azure resource ki apni Entra ID identity — app bina password/secret ke Key Vault, SQL, Storage access kar sakti hai.",
+      "modules": [
+        "azure"
+      ],
+      "lesson": "azure/identity-and-secrets/entra-id-rbac-and-managed-identity"
+    },
+    {
+      "term": "Matrix build",
+      "aka": [],
+      "definition": "GitHub Actions feature jo ek job ko kai combinations (OS, .NET version) mein parallel chalata hai.",
+      "modules": [
+        "github-actions"
+      ],
+      "lesson": "github-actions/workflow-features/triggers-filters-matrix-concurrency"
+    },
+    {
+      "term": "Merge conflict",
+      "aka": [],
+      "definition": "Jab do branches ne same lines alag tarah badli hon aur Git khud tay na kar sake — insaan ko chunna padta hai.",
+      "modules": [
+        "git-github"
+      ],
+      "lesson": "git-github/branching/merge-conflicts"
+    },
+    {
+      "term": "Metric",
+      "aka": [],
+      "definition": "Time ke saath record hone wala number (request count, latency, memory). Types: counter, gauge, histogram.",
+      "modules": [
+        "prometheus-grafana"
+      ],
+      "lesson": "prometheus-grafana/metrics-and-promql/metric-types-and-dotnet-instrumentation"
+    },
+    {
+      "term": "Multi-stage build",
+      "aka": [],
+      "definition": "Dockerfile jismein ek stage (SDK) mein build aur doosre chhote stage (runtime) mein sirf output — chhoti, safer image.",
+      "modules": [
+        "docker"
+      ],
+      "lesson": "docker/production-images/multi-stage-builds-and-image-optimization"
+    },
+    {
+      "term": "Namespace",
+      "aka": [],
+      "definition": "Kubernetes cluster ke andar logical partition (ems-stg, ems-prod) — naam, RBAC aur quotas alag.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/kubernetes-foundations/what-is-kubernetes"
+    },
+    {
+      "term": "NAT",
+      "aka": [],
+      "definition": "Network Address Translation: private IPs ko ek public IP ke peeche chhupa ke internet access dena.",
+      "modules": [
+        "networking"
+      ],
+      "lesson": "networking/routing-and-firewalls/routing-gateways-and-nat"
+    },
+    {
+      "term": "Network Security Group",
+      "aka": [
+        "NSG"
+      ],
+      "definition": "Azure ka firewall: subnet ya NIC pe allow/deny rules (port, IP, priority).",
+      "modules": [
+        "azure",
+        "networking"
+      ],
+      "lesson": "networking/routing-and-firewalls/firewalls-and-security-groups"
+    },
+    {
+      "term": "NetworkPolicy",
+      "aka": [],
+      "definition": "Kubernetes rules jo tay karte hain kaunse pods aapas mein baat kar sakte hain — default sab allowed hota hai.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/traffic-and-security/kubernetes-security-rbac-networkpolicy"
+    },
+    {
+      "term": "Node",
+      "aka": [],
+      "definition": "Kubernetes cluster ki machine (VM) jahan pods chalte hain.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/kubernetes-foundations/what-is-kubernetes"
+    },
+    {
+      "term": "NuGet",
+      "aka": [],
+      "definition": ".NET ka package manager — libraries (jaise EF Core, Serilog) project mein jodne ke liye.",
+      "modules": [
+        "visual-studio"
+      ],
+      "lesson": "visual-studio/build-and-packages/nuget-packages"
+    },
+    {
+      "term": "Observability",
+      "aka": [],
+      "definition": "System ke andar kya ho raha hai ye bahar ke signals (metrics, logs, traces) se samajh paana — sirf 'up/down' se aage.",
+      "modules": [
+        "prometheus-grafana"
+      ],
+      "lesson": "prometheus-grafana/observability-basics/what-is-observability-and-monitoring"
+    },
+    {
+      "term": "OIDC (GitHub to Azure)",
+      "aka": [
+        "Workload identity federation"
+      ],
+      "definition": "OpenID Connect se GitHub Actions bina stored password ke Azure mein login karta hai — short-lived token, federated credential.",
+      "modules": [
+        "github-actions",
+        "azure"
+      ],
+      "lesson": "github-actions/deployment/cd-to-azure-with-oidc"
+    },
+    {
+      "term": "OpenTelemetry",
+      "aka": [
+        "OTel"
+      ],
+      "definition": "Vendor-neutral standard aur SDKs jo app se metrics, logs aur traces nikaalte hain.",
+      "modules": [
+        "prometheus-grafana"
+      ],
+      "lesson": "prometheus-grafana/scale-and-operations/logs-and-traces-with-opentelemetry"
+    },
+    {
+      "term": "OpenTofu",
+      "aka": [],
+      "definition": "Terraform ka open-source (MPL 2.0) fork, Linux Foundation ke under; same HCL language.",
+      "modules": [
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/terraform/terraform-fundamentals"
+    },
+    {
+      "term": "Pipe",
+      "aka": [],
+      "definition": "`|` se ek command ka output doosre ka input banta hai — jaise `grep ERROR app.log | wc -l`.",
+      "modules": [
+        "linux"
+      ],
+      "lesson": "linux/text-and-pipes/pipes-redirection-and-grep"
+    },
+    {
+      "term": "Pod",
+      "aka": [],
+      "definition": "Kubernetes ki sabse chhoti unit: ek ya zyada containers jo network aur storage share karte hain.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/core-workloads/pods-and-deployments"
+    },
+    {
+      "term": "PodDisruptionBudget",
+      "aka": [
+        "PDB"
+      ],
+      "definition": "Kubernetes rule ki maintenance (node drain) ke waqt kam se kam kitne pods chalte rehne chahiye.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/configuration-and-health/ems-on-kubernetes-manifests"
+    },
+    {
+      "term": "Port",
+      "aka": [],
+      "definition": "Ek machine pe alag services ko pehchaanne ka number (0–65535): HTTP 80, HTTPS 443, SQL Server 1433.",
+      "modules": [
+        "networking"
+      ],
+      "lesson": "networking/network-basics/ports-tcp-udp"
+    },
+    {
+      "term": "Port mapping",
+      "aka": [],
+      "definition": "Host ka port container ke port se jodna: `-p 5000:8080` = laptop ka 5000 → container ka 8080.",
+      "modules": [
+        "docker"
+      ],
+      "lesson": "docker/docker-commands/port-mapping-and-environment-variables"
+    },
+    {
+      "term": "Prometheus",
+      "aka": [],
+      "definition": "Open-source monitoring system jo targets se metrics scrape karke time-series DB mein rakhta hai aur PromQL se query hota hai.",
+      "modules": [
+        "prometheus-grafana"
+      ],
+      "lesson": "prometheus-grafana/observability-basics/prometheus-architecture-and-setup"
+    },
+    {
+      "term": "PromQL",
+      "aka": [],
+      "definition": "Prometheus ki query language — jaise `rate(http_requests_total[5m])`.",
+      "modules": [
+        "prometheus-grafana"
+      ],
+      "lesson": "prometheus-grafana/metrics-and-promql/promql-basics"
+    },
+    {
+      "term": "Pull request",
+      "aka": [
+        "PR"
+      ],
+      "definition": "GitHub pe branch ke changes main mein merge karne ka request — review, discussion aur CI checks ke saath.",
+      "modules": [
+        "git-github"
+      ],
+      "lesson": "git-github/collaboration/pull-requests-and-code-review"
+    },
+    {
+      "term": "Quality gate",
+      "aka": [],
+      "definition": "SonarQube conditions (naye code pe bugs 0, coverage ≥ 80% …) jinke fail hone pe PR/pipeline rok di jaati hai.",
+      "modules": [
+        "sonarqube"
+      ],
+      "lesson": "sonarqube/quality-gates-and-profiles/quality-gates-and-clean-as-you-code"
+    },
+    {
+      "term": "RBAC",
+      "aka": [],
+      "definition": "Role-Based Access Control: permissions roles ko dete hain, roles users/identities ko — Azure aur Kubernetes dono mein.",
+      "modules": [
+        "azure",
+        "kubernetes-helm"
+      ],
+      "lesson": "azure/identity-and-secrets/entra-id-rbac-and-managed-identity"
+    },
+    {
+      "term": "Readiness probe",
+      "aka": [],
+      "definition": "Kubernetes check jo fail hone pe pod ko Service se hata deta hai (restart nahi) — jab tak app traffic ke liye taiyar na ho.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/configuration-and-health/probes-resources-and-autoscaling"
+    },
+    {
+      "term": "Rebase",
+      "aka": [],
+      "definition": "Apne commits ko doosri branch ke latest commit ke upar dobara lagana — history seedhi rehti hai. Shared branch pe mat karo.",
+      "modules": [
+        "git-github"
+      ],
+      "lesson": "git-github/branching/rebase-and-stash"
+    },
+    {
+      "term": "Registry",
+      "aka": [],
+      "definition": "Container images store karne ki jagah — Docker Hub, GitHub Container Registry, Azure Container Registry.",
+      "modules": [
+        "docker"
+      ],
+      "lesson": "docker/docker-setup/docker-hub-and-registries"
+    },
+    {
+      "term": "Remote",
+      "aka": [],
+      "definition": "Doosri jagah (jaise GitHub) rakhi repo ka naam+URL; default naam `origin`.",
+      "modules": [
+        "git-github"
+      ],
+      "lesson": "git-github/github-basics/github-remote-push-pull-clone"
+    },
+    {
+      "term": "Replica",
+      "aka": [],
+      "definition": "Same pod ki ek copy; zyada replicas = zyada capacity aur availability.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/core-workloads/pods-and-deployments"
+    },
+    {
+      "term": "Resource group",
+      "aka": [],
+      "definition": "Azure mein related resources ka logical folder — ek saath manage, permission aur delete.",
+      "modules": [
+        "azure"
+      ],
+      "lesson": "azure/cloud-and-azure-basics/subscriptions-resource-groups-and-azure-cli"
+    },
+    {
+      "term": "Reverse proxy",
+      "aka": [],
+      "definition": "Server jo clients ki requests le ke backend apps ko aage bhejta hai (Nginx, YARP) — TLS, routing, caching sambhalta hai.",
+      "modules": [
+        "networking"
+      ],
+      "lesson": "networking/tls-and-load-balancing/load-balancers-and-reverse-proxies"
+    },
+    {
+      "term": "Rollback",
+      "aka": [],
+      "definition": "Kharab release ke baad pichle achhe version pe wapas jaana — jaise `kubectl rollout undo` ya `helm rollback`.",
+      "modules": [
+        "kubernetes-helm",
+        "advanced-devops"
+      ],
+      "lesson": "kubernetes-helm/production-aks/statefulsets-upgrades-and-troubleshooting"
+    },
+    {
+      "term": "Rolling update",
+      "aka": [],
+      "definition": "Pods ko ek-ek karke naye version se badalna taaki downtime na ho — Kubernetes Deployment ki default strategy.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/core-workloads/pods-and-deployments"
+    },
+    {
+      "term": "RTO / RPO",
+      "aka": [],
+      "definition": "RTO: disaster ke baad service kitni der mein wapas chahiye. RPO: kitna data loss (time mein) chalega.",
+      "modules": [
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/reliability/high-availability-and-disaster-recovery"
+    },
+    {
+      "term": "Runner",
+      "aka": [],
+      "definition": "Machine jo GitHub Actions jobs chalati hai — GitHub-hosted (ubuntu-latest) ya self-hosted.",
+      "modules": [
+        "github-actions"
+      ],
+      "lesson": "github-actions/security-and-operations/self-hosted-runners-costs-troubleshooting"
+    },
+    {
+      "term": "SBOM",
+      "aka": [],
+      "definition": "Software Bill of Materials: kisi artifact ke andar ke saare components aur versions ki list (CycloneDX/SPDX).",
+      "modules": [
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/devsecops/supply-chain-security-sbom-and-signing"
+    },
+    {
+      "term": "Scrape",
+      "aka": [],
+      "definition": "Prometheus ka targets ke `/metrics` endpoint se time-time pe metrics kheenchna (pull model).",
+      "modules": [
+        "prometheus-grafana"
+      ],
+      "lesson": "prometheus-grafana/observability-basics/prometheus-architecture-and-setup"
+    },
+    {
+      "term": "Secret",
+      "aka": [],
+      "definition": "Password, API key, connection string jaisi sensitive value. Kubernetes Secret base64 hai, encrypted nahi — asli safety Key Vault/RBAC se.",
+      "modules": [
+        "kubernetes-helm",
+        "github-actions",
+        "azure"
+      ],
+      "lesson": "kubernetes-helm/configuration-and-health/configmaps-and-secrets"
+    },
+    {
+      "term": "Secret scanning",
+      "aka": [],
+      "definition": "Code/history mein leaked passwords, keys aur tokens dhoondhna — GitHub push protection, detect-secrets, gitleaks.",
+      "modules": [
+        "git-github",
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/devsecops/policy-as-code-and-secret-scanning"
+    },
+    {
+      "term": "Security hotspot",
+      "aka": [],
+      "definition": "SonarQube ka flag: security-sensitive code jise insaan ko review karke safe/unsafe tay karna hai.",
+      "modules": [
+        "sonarqube"
+      ],
+      "lesson": "sonarqube/security-and-ide/security-hotspots-and-vulnerabilities"
+    },
+    {
+      "term": "Self-hosted runner",
+      "aka": [],
+      "definition": "Aapki apni machine/VM jo GitHub Actions jobs chalaye — private network access ke liye, lekin security aur maintenance aapki.",
+      "modules": [
+        "github-actions"
+      ],
+      "lesson": "github-actions/security-and-operations/self-hosted-runners-costs-troubleshooting"
+    },
+    {
+      "term": "Semantic versioning",
+      "aka": [
+        "SemVer"
+      ],
+      "definition": "MAJOR.MINOR.PATCH (jaise 1.4.2): breaking change → major, naya feature → minor, bug fix → patch.",
+      "modules": [
+        "git-github"
+      ],
+      "lesson": "git-github/history-and-releases/tags-releases-semver"
+    },
+    {
+      "term": "Service (Kubernetes)",
+      "aka": [],
+      "definition": "Pods ke badalte IPs ke saamne stable naam/IP aur load balancing; labels se pods select karta hai.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/core-workloads/services-and-dns"
+    },
+    {
+      "term": "SLI / SLO / SLA",
+      "aka": [],
+      "definition": "SLI: measure (success rate). SLO: internal target (99.9%). SLA: customer se contract, tootne pe penalty.",
+      "modules": [
+        "prometheus-grafana"
+      ],
+      "lesson": "prometheus-grafana/kubernetes-monitoring/slos-and-error-budgets"
+    },
+    {
+      "term": "SonarQube",
+      "aka": [],
+      "definition": "Static analysis platform jo code ke bugs, vulnerabilities, code smells, coverage aur duplication track karta hai.",
+      "modules": [
+        "sonarqube"
+      ],
+      "lesson": "sonarqube/code-quality-basics/what-is-static-analysis-and-sonarqube"
+    },
+    {
+      "term": "SSH",
+      "aka": [],
+      "definition": "Secure Shell: remote Linux server pe encrypted login aur commands — keys se, password se nahi.",
+      "modules": [
+        "linux"
+      ],
+      "lesson": "linux/scripting-and-remote/ssh-and-remote-servers"
+    },
+    {
+      "term": "Staging area",
+      "aka": [
+        "Index"
+      ],
+      "definition": "Git ka beech ka hissa (index) jahan `git add` se changes agle commit ke liye taiyar rakhte hain.",
+      "modules": [
+        "git-github"
+      ],
+      "lesson": "git-github/git-basics/first-repository-init-add-commit"
+    },
+    {
+      "term": "State file (Terraform)",
+      "aka": [],
+      "definition": "Terraform ka record ki real infrastructure mein kya bana hai; team mein remote backend (Azure Storage) mein lock ke saath rakho.",
+      "modules": [
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/terraform/terraform-state-modules-and-ci"
+    },
+    {
+      "term": "StatefulSet",
+      "aka": [],
+      "definition": "Stateful apps (databases) ke liye Kubernetes object: stable naam, ordered start, har pod ka apna volume.",
+      "modules": [
+        "kubernetes-helm"
+      ],
+      "lesson": "kubernetes-helm/production-aks/statefulsets-upgrades-and-troubleshooting"
+    },
+    {
+      "term": "Static analysis",
+      "aka": [],
+      "definition": "Code ko chalaye bina padh ke bugs, security issues aur smells dhoondhna.",
+      "modules": [
+        "sonarqube"
+      ],
+      "lesson": "sonarqube/code-quality-basics/what-is-static-analysis-and-sonarqube"
+    },
+    {
+      "term": "Subnet",
+      "aka": [],
+      "definition": "Bade network (VNet) ka chhota hissa, apni IP range aur rules ke saath.",
+      "modules": [
+        "networking",
+        "azure"
+      ],
+      "lesson": "networking/network-basics/ip-addresses-subnets-cidr"
+    },
+    {
+      "term": "sudo",
+      "aka": [],
+      "definition": "Linux mein admin (root) permission se ek command chalana — `sudo systemctl restart ems-api`.",
+      "modules": [
+        "linux"
+      ],
+      "lesson": "linux/users-and-permissions/users-groups-and-sudo"
+    },
+    {
+      "term": "systemd",
+      "aka": [],
+      "definition": "Linux ka service manager: services start/stop/restart, boot pe auto-start, logs journald mein.",
+      "modules": [
+        "linux"
+      ],
+      "lesson": "linux/services-and-troubleshooting/systemd-services-and-logs"
+    },
+    {
+      "term": "Tag (Docker)",
+      "aka": [],
+      "definition": "Image ka human-readable label (ems-api:1.4.0). Mutable hai — isliye production mein digest bhi dekho.",
+      "modules": [
+        "docker"
+      ],
+      "lesson": "docker/dockerfile/build-tag-and-run-images"
+    },
+    {
+      "term": "Tag (Git)",
+      "aka": [],
+      "definition": "Kisi commit pe fixed naam (v1.4.0) — releases mark karne ke liye.",
+      "modules": [
+        "git-github"
+      ],
+      "lesson": "git-github/history-and-releases/tags-releases-semver"
+    },
+    {
+      "term": "TCP / UDP",
+      "aka": [],
+      "definition": "Transport protocols: TCP reliable aur ordered (HTTP, SQL), UDP fast lekin bina guarantee (DNS, streaming).",
+      "modules": [
+        "networking"
+      ],
+      "lesson": "networking/network-basics/ports-tcp-udp"
+    },
+    {
+      "term": "Technical debt",
+      "aka": [],
+      "definition": "Jaldi ke chakkar mein liye shortcuts ki future cost — SonarQube ise fix karne ke estimated time mein dikhata hai.",
+      "modules": [
+        "sonarqube"
+      ],
+      "lesson": "sonarqube/reading-results/metrics-ratings-and-technical-debt"
+    },
+    {
+      "term": "Terraform",
+      "aka": [],
+      "definition": "HashiCorp ka multi-cloud IaC tool (HCL language); init → plan → apply. 1.6 se licence BUSL hai.",
+      "modules": [
+        "advanced-devops"
+      ],
+      "lesson": "advanced-devops/terraform/terraform-fundamentals"
+    },
+    {
+      "term": "TLS",
+      "aka": [],
+      "definition": "Network traffic encrypt karne ka protocol (HTTPS ka 'S'); certificate server ki pehchaan prove karta hai.",
+      "modules": [
+        "networking"
+      ],
+      "lesson": "networking/tls-and-load-balancing/tls-and-certificates"
+    },
+    {
+      "term": "Trace",
+      "aka": [],
+      "definition": "Ek request ka poora safar services ke beech (spans ke saath) — kahan time laga, ye dikhata hai.",
+      "modules": [
+        "prometheus-grafana"
+      ],
+      "lesson": "prometheus-grafana/scale-and-operations/logs-and-traces-with-opentelemetry"
+    },
+    {
+      "term": "Unit test",
+      "aka": [],
+      "definition": "Code ke chhote hisse (method) ka automatic test, bina database/network ke — xUnit, NUnit, MSTest.",
+      "modules": [
+        "visual-studio"
+      ],
+      "lesson": "visual-studio/quality/unit-testing"
+    },
+    {
+      "term": "Virtual Network",
+      "aka": [
+        "VNet"
+      ],
+      "definition": "Azure mein aapka private network: subnets, NSGs, peering, private endpoints.",
+      "modules": [
+        "azure",
+        "networking"
+      ],
+      "lesson": "networking/cloud-and-troubleshooting/azure-virtual-network-basics"
+    },
+    {
+      "term": "Volume",
+      "aka": [],
+      "definition": "Container ke bahar persistent storage — container hatne pe bhi data bachta hai (SQL Server data ke liye zaroori).",
+      "modules": [
+        "docker",
+        "kubernetes-helm"
+      ],
+      "lesson": "docker/data-and-networking/docker-volumes"
+    },
+    {
+      "term": "Workflow",
+      "aka": [],
+      "definition": "GitHub Actions ki YAML file: triggers (on), jobs aur steps.",
+      "modules": [
+        "github-actions"
+      ],
+      "lesson": "github-actions/ci-cd-basics/workflow-anatomy"
+    },
+    {
+      "term": "WSL",
+      "aka": [
+        "WSL 2"
+      ],
+      "definition": "Windows Subsystem for Linux — Windows pe asli Linux kernel; Docker Desktop isi pe chalta hai.",
+      "modules": [
+        "linux",
+        "docker"
+      ],
+      "lesson": "linux/linux-basics/what-is-linux-and-wsl"
+    },
+    {
+      "term": "YAML",
+      "aka": [],
+      "definition": "Indentation-based config format — Kubernetes manifests, GitHub workflows, Compose files sab YAML mein. Tabs nahi, spaces.",
+      "modules": [
+        "kubernetes-helm",
+        "github-actions",
+        "docker"
+      ],
+      "lesson": "github-actions/ci-cd-basics/workflow-anatomy"
+    }
+  ]
+}

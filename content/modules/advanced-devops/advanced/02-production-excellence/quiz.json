@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "ad-a2-q1",
+      "difficulty": "beginner",
+      "question": "Production incident mein sabse pehla kaam?",
+      "options": ["Root cause dhoondhna", "User impact rokna (rollback/flag off/scale/failover)", "Postmortem likhna", "Sab pods restart"],
+      "correctIndex": 1,
+      "explanation": "Mitigate first; diagnosis baad mein evidence ke saath."
+    },
+    {
+      "id": "ad-a2-q2",
+      "difficulty": "beginner",
+      "question": "DORA metrics mein kaun sa metric NAHI hai?",
+      "options": ["Deployment frequency", "Lines of code per day", "Change fail rate", "Lead time for changes"],
+      "correctIndex": 1,
+      "explanation": "Paanch metrics: frequency, lead time, recovery time, change fail rate, rework rate."
+    },
+    {
+      "id": "ad-a2-q3",
+      "difficulty": "beginner",
+      "question": "Capstone pipeline mein Azure login kaise hota hai?",
+      "options": ["Client secret GitHub secret mein", "OIDC federated credential (id-token: write)", "Admin username/password", "Storage key"],
+      "correctIndex": 1,
+      "explanation": "Short-lived token, koi long-lived secret nahi."
+    },
+    {
+      "id": "ad-a2-q4",
+      "difficulty": "intermediate",
+      "question": "Real troubleshooting run mein liveness 200 (2 ms) tha, phir bhi problem kaise dikhi?",
+      "options": ["Logs se", "curl TTFB ~0.71 s aur 40 mein se 8 responses 500", "ss ne error diya", "Kuch nahi dikha"],
+      "correctIndex": 1,
+      "explanation": "Liveness sirf process zinda batata hai; user-facing SLIs alag dekho."
+    },
+    {
+      "id": "ad-a2-q5",
+      "difficulty": "intermediate",
+      "question": "curl mein time_connect chhota aur time_starttransfer bada ho to?",
+      "options": ["DNS problem", "Network/TCP theek, server-side processing slow", "TLS problem", "Client slow"],
+      "correctIndex": 1,
+      "explanation": "TTFB mein server ka processing time shamil hai."
+    },
+    {
+      "id": "ad-a2-q6",
+      "difficulty": "intermediate",
+      "question": "Capstone ka 'build once, promote digest' kyun?",
+      "options": ["Fast hai bas", "Jo staging mein test hua wahi exact image prod mein jaaye", "Registry sasti", "Tags support nahi"],
+      "correctIndex": 1,
+      "explanation": "Rebuild se alag dependencies/base image aa sakti hai."
+    },
+    {
+      "id": "ad-a2-q7",
+      "difficulty": "advanced",
+      "question": "zizmor ki pehli run ke 2 high/2 medium findings ka fix kya tha?",
+      "options": ["Workflow delete", "App token pe permission-contents: write aur checkout pe persist-credentials: false", "Actions ko tags pe pin", "Self-hosted runners"],
+      "correctIndex": 1,
+      "explanation": "Fix ke baad zizmor ne 'No findings to report' diya (real run)."
+    },
+    {
+      "id": "ad-a2-q8",
+      "difficulty": "advanced",
+      "question": "ASP.NET Core API load pe slow, CPU low, threadpool queue badh raha — likely cause?",
+      "options": ["GC tuning", "Sync-over-async (.Result/.GetAwaiter().GetResult()) se thread starvation", "Zyada RAM", "HTTPS"],
+      "correctIndex": 1,
+      "explanation": "dotnet-counters aur dotnet-dump se prove karo; fix async all the way."
+    },
+    {
+      "id": "ad-a2-q9",
+      "difficulty": "advanced",
+      "question": "Liveness probe mein database check daalne ka risk?",
+      "options": ["Koi nahi", "DB slow hone pe saare pods restart loop — cascading outage", "Probe slow", "Logs zyada"],
+      "correctIndex": 1,
+      "explanation": "Dependencies readiness/alerts mein; liveness sirf process health."
+    }
+  ]
+}

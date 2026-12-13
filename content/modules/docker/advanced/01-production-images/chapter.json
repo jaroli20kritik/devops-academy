@@ -1,0 +1,6 @@
+{
+  "slug": "production-images",
+  "title": "Production-ready Images",
+  "order": 1,
+  "summary": "Multi-stage builds, image size optimisation aur container security"
+}

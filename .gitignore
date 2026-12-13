@@ -1,0 +1,32 @@
+# Node / frontend
+node_modules/
+dist/
+web/public/generated/
+*.log
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+appsettings.Development.local.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Local SQLite dev database
+*.db
+
+# Playwright
+web/test-results/
+web/playwright-report/

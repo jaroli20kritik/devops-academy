@@ -1,0 +1,6 @@
+{
+  "slug": "docker-basics",
+  "title": "Docker Basics",
+  "order": 1,
+  "summary": "Docker kya hai, container aur image ka farq, aur pehla container chalana"
+}

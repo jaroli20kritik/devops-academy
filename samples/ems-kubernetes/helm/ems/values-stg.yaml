@@ -1,0 +1,7 @@
+config:
+  aspnetcoreEnvironment: Staging
+autoscaling:
+  maxReplicas: 3
+gateway:
+  enabled: true
+  hostname: ems-stg.example.com

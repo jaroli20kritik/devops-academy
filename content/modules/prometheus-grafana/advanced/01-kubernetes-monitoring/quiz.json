@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "pg-a1-q1",
+      "difficulty": "beginner",
+      "question": "Prometheus Operator ka kaunsa CRD batata hai ki kis Service ka /metrics scrape karna hai?",
+      "options": ["PrometheusRule", "ServiceMonitor", "AlertmanagerConfig", "HorizontalPodAutoscaler"],
+      "correctIndex": 1,
+      "explanation": "ServiceMonitor label selector se Services aur named port/path chunta hai."
+    },
+    {
+      "id": "pg-a1-q2",
+      "difficulty": "beginner",
+      "question": "Deployment ke available replicas aur pod restarts jaisi object state metrics kaun deta hai?",
+      "options": ["metrics-server", "kube-state-metrics", "node-exporter", "Grafana"],
+      "correctIndex": 1,
+      "explanation": "metrics-server HPA ke liye usage deta hai; node-exporter node hardware metrics."
+    },
+    {
+      "id": "pg-a1-q3",
+      "difficulty": "beginner",
+      "question": "SLO 99.5% aur observed error ratio 1.75% ho to burn rate?",
+      "options": ["0.35x", "1.75x", "3.5x", "14.4x"],
+      "correctIndex": 2,
+      "explanation": "0.0175 / 0.005 = 3.5 — slo_budget.py ke real run se bhi verified."
+    },
+    {
+      "id": "pg-a1-q4",
+      "difficulty": "intermediate",
+      "question": "ServiceMonitor bana diya par kube-prometheus-stack ka Prometheus use pick nahi kar raha. Sabse common reason?",
+      "options": ["Port number galat format", "`release: <helm-release>` label missing — default serviceMonitorSelector match nahi", "Grafana band hai", "PVC full"],
+      "correctIndex": 1,
+      "explanation": "Chart default mein sirf release label wale ServiceMonitors uthata hai (values se badal sakte ho)."
+    },
+    {
+      "id": "pg-a1-q5",
+      "difficulty": "intermediate",
+      "question": "EMS target DOWN 'context deadline exceeded' — EMS namespace mein default-deny NetworkPolicy hai. Fix?",
+      "options": ["Prometheus restart", "monitoring namespace ke Prometheus pods ko port 8080 ke liye ingress allow", "Service type LoadBalancer", "Scrape interval 1s"],
+      "correctIndex": 1,
+      "explanation": "Kubernetes module ki default-deny policy monitoring traffic bhi rokti hai."
+    },
+    {
+      "id": "pg-a1-q6",
+      "difficulty": "intermediate",
+      "question": "Fast-burn alert ko 1h window ke saath 5m window ki AND condition kyun?",
+      "options": ["Query fast ho", "Problem fix hote hi alert jaldi resolve ho (fast reset) aur stale firing na rahe", "5m mandatory hai Prometheus mein", "Cost kam ho"],
+      "correctIndex": 1,
+      "explanation": "Multi-window pattern precision aur reset time dono improve karta hai."
+    },
+    {
+      "id": "pg-a1-q7",
+      "difficulty": "advanced",
+      "question": "30 din window ke liye fast-burn factor 14.4 kaise aata hai?",
+      "options": ["Random convention", "1 ghante mein 2% budget: 0.02 × 720h / 1h", "99.5 / 6.9", "24 × 0.6"],
+      "correctIndex": 1,
+      "explanation": "Google SRE Workbook ka multi-window multi-burn-rate pattern."
+    },
+    {
+      "id": "pg-a1-q8",
+      "difficulty": "advanced",
+      "question": "Helm upgrade ke baad Prometheus Operator ke naye CRD fields kaam nahi kar rahe. Kyun?",
+      "options": ["Grafana version purana", "Helm upgrade pe CRDs update nahi karta — chart README ke mutabik CRDs pehle apply karne padte hain", "AKS bug", "NetworkPolicy"],
+      "correctIndex": 1,
+      "explanation": "Helm ki CRD limitation; server-side apply se CRDs upgrade karo."
+    },
+    {
+      "id": "pg-a1-q9",
+      "difficulty": "advanced",
+      "question": "Raat ko 2 requests mein 1 fail hone pe fast-burn page aa gaya. Behtar design?",
+      "options": ["SLO 100% karo", "Minimum traffic condition ya synthetic probes / time-slice SLO", "Alert delete karo", "Scrape interval badhao"],
+      "correctIndex": 1,
+      "explanation": "Chhote denominator pe ratio bahut uchhalta hai; low-traffic guard chahiye."
+    }
+  ]
+}

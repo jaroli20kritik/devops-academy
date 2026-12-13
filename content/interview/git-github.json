@@ -1,0 +1,68 @@
+{
+  "module": "git-github",
+  "questions": [
+    {
+      "id": "git-github-1",
+      "level": "basic",
+      "question": "git fetch aur git pull mein kya farak hai?",
+      "answer": "`git fetch` sirf remote ke naye commits download karta hai, aapki branch nahi badalta. `git pull` = fetch + merge (ya rebase) current branch mein. Pehle fetch karke dekhna safe aadat hai.",
+      "lesson": "git-github/github-basics/github-remote-push-pull-clone"
+    },
+    {
+      "id": "git-github-2",
+      "level": "basic",
+      "question": ".gitignore mein galti se commit hui file daal di, phir bhi track ho rahi hai. Kyun?",
+      "answer": ".gitignore sirf untracked files pe lagta hai. Already tracked file ke liye `git rm --cached <file>` karke commit karo; agar secret tha to rotate bhi karo kyunki history mein hai.",
+      "lesson": "git-github/github-basics/gitignore-and-what-not-to-commit"
+    },
+    {
+      "id": "git-github-3",
+      "level": "basic",
+      "question": "Merge aur rebase mein kya farak hai?",
+      "answer": "Merge dono histories jodta hai (merge commit ban sakta hai) — history jaisi hui waisi. Rebase aapke commits ko naye base pe dobara likhta hai — seedhi history, lekin commit hashes badalte hain. Shared/pushed branch pe rebase mat karo.",
+      "lesson": "git-github/branching/rebase-and-stash"
+    },
+    {
+      "id": "git-github-4",
+      "level": "intermediate",
+      "question": "`git reset --hard`, `git revert` aur `git restore` kab use karte ho?",
+      "answer": "restore: working file ke uncommitted change hatana. revert: pushed commit ko ulta karne ka naya commit — shared branch ke liye safe. reset --hard: local branch pointer peeche aur changes delete — sirf unpushed local kaam pe, aur reflog se recover ho sakta hai.",
+      "lesson": "git-github/history-and-releases/undo-and-history"
+    },
+    {
+      "id": "git-github-5",
+      "level": "intermediate",
+      "question": "Trunk-based development aur GitFlow mein kya chunoge aur kyun?",
+      "answer": "Chhoti, frequent releases aur achhe CI ke saath trunk-based (short-lived branches, feature flags) — merge conflicts kam, fast feedback. GitFlow tab jab multiple versions parallel support karne hon (jaise on-prem releases). Zyada tar web/API teams ke liye trunk-based behtar.",
+      "lesson": "git-github/collaboration/branching-strategies"
+    },
+    {
+      "id": "git-github-6",
+      "level": "intermediate",
+      "question": "main branch ko kaise protect karoge?",
+      "answer": "Ruleset/branch protection: PR zaroori, kam se kam 1 approval (CODEOWNERS), required status checks (build, tests, Sonar), force push aur deletion band, linear history ya squash. Admins pe bhi lagao taaki bypass na ho.",
+      "lesson": "git-github/protection-and-security/rulesets-branch-protection-codeowners"
+    },
+    {
+      "id": "git-github-7",
+      "level": "scenario",
+      "question": "Kisi ne production connection string commit karke push kar di. Kya karoge?",
+      "answer": "Pehle secret rotate karo (password badlo) — ye asli fix hai, kyunki clones/forks mein copy pahunch chuki ho sakti hai. Phir commit hatao (revert ya history rewrite — git filter-repo — aur team ko re-clone batao), GitHub secret scanning/push protection on karo, aur config ko Key Vault/user-secrets pe le jao.",
+      "lesson": "git-github/protection-and-security/secrets-and-supply-chain-security"
+    },
+    {
+      "id": "git-github-8",
+      "level": "scenario",
+      "question": "Release branch pe hotfix kiya, ab wahi fix main mein bhi chahiye. Kaise?",
+      "answer": "Fix commit ko `git cherry-pick <hash>` se main pe lagao (ya main se PR). Behtar: fix pehle main pe karo aur release branch pe cherry-pick — taaki fix kabhi chhoot na jaaye. Tag (v1.4.1) aur release notes update karo.",
+      "lesson": "git-github/history-and-releases/tags-releases-semver"
+    },
+    {
+      "id": "git-github-9",
+      "level": "scenario",
+      "question": "Galti se `git reset --hard` kar diya aur 3 commits gayab. Wapas kaise laoge?",
+      "answer": "`git reflog` mein HEAD ki purani positions dikhti hain; sahi entry ka hash lekar `git reset --hard <hash>` ya nayi branch `git branch rescue <hash>`. Reflog local hai aur default ~90 din rakhta hai — isliye jaldi karo.",
+      "lesson": "git-github/history-and-releases/undo-and-history"
+    }
+  ]
+}

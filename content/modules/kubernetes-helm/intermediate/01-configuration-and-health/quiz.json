@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "k8s-i1-q1",
+      "difficulty": "beginner",
+      "question": "Kubernetes Secret ka data by default kis form mein stored hota hai?",
+      "options": ["AES-256 encrypted", "Base64 encoded", "Hashed (SHA-256)", "Plain text file on node disk"],
+      "correctIndex": 1,
+      "explanation": "Base64 sirf encoding hai; encryption-at-rest cluster/provider config pe depend karta hai, isliye RBAC aur Key Vault zaroori."
+    },
+    {
+      "id": "k8s-i1-q2",
+      "difficulty": "beginner",
+      "question": "Readiness probe fail hone pe kya hota hai?",
+      "options": ["Container restart", "Pod delete", "Pod Service endpoints se hat jaata hai (traffic band), restart nahi", "Node reboot"],
+      "correctIndex": 2,
+      "explanation": "Readiness traffic control karta hai; restart liveness failure pe hota hai."
+    },
+    {
+      "id": "k8s-i1-q3",
+      "difficulty": "beginner",
+      "question": "ASP.NET Core mein `Logging:LogLevel:Default` ko environment variable se kaise set karoge?",
+      "options": ["Logging.LogLevel.Default", "Logging__LogLevel__Default", "LOGGING-LOGLEVEL-DEFAULT", "Logging/LogLevel/Default"],
+      "correctIndex": 1,
+      "explanation": ".NET configuration double underscore ko section separator `:` maanta hai."
+    },
+    {
+      "id": "k8s-i1-q4",
+      "difficulty": "intermediate",
+      "question": "Liveness probe mein database check rakhna kyun khatarnak hai?",
+      "options": ["Probe slow ho jaata hai", "DB slow/down hone pe saare pods ek saath restart hokar cascading outage", "Liveness HTTP support nahi karta", "DB password leak hota hai"],
+      "correctIndex": 1,
+      "explanation": "Dependency check readiness mein rakho; liveness sirf process ki apni health."
+    },
+    {
+      "id": "k8s-i1-q5",
+      "difficulty": "intermediate",
+      "question": "Container ka exit code 137 aur reason OOMKilled ka matlab?",
+      "options": ["Image pull fail", "Memory limit cross hui aur kernel ne SIGKILL kiya", "Liveness timeout", "CPU throttle"],
+      "correctIndex": 1,
+      "explanation": "137 = 128 + 9 (SIGKILL); memory limit badhao ya leak fix karo."
+    },
+    {
+      "id": "k8s-i1-q6",
+      "difficulty": "intermediate",
+      "question": "HPA TARGETS column mein `<unknown>/70%` dikhe to sabse likely cause?",
+      "options": ["Deployment ka naam galat", "metrics-server nahi ya containers pe CPU requests set nahi", "Service type ClusterIP hai", "PDB missing hai"],
+      "correctIndex": 1,
+      "explanation": "Utilization requests ke percentage mein calculate hota hai aur metrics source chahiye."
+    },
+    {
+      "id": "k8s-i1-q7",
+      "difficulty": "advanced",
+      "question": "Real run mein `kubernetes-validate` ne `extensions/v1beta1` Deployment wali file pe kya kiya?",
+      "options": ["Error ke saath exit 1", "Sirf WARN 'Couldn't find schema' aur exit 0", "File auto-fix kar di", "Crash ho gaya"],
+      "correctIndex": 1,
+      "explanation": "Removed API ka schema hi nahi milta, isliye warning aur exit 0 — semantic check (ya --dry-run=server) ki zaroorat isi wajah se."
+    },
+    {
+      "id": "k8s-i1-q8",
+      "difficulty": "advanced",
+      "question": "replicas 1 aur PDB minAvailable 1 ke saath `kubectl drain` kya karega?",
+      "options": ["Pod turant evict", "Eviction PDB violate karega isliye drain atak jaayega", "PDB ignore ho jaayega", "Naya node banega"],
+      "correctIndex": 1,
+      "explanation": "Kabhi bhi ek pod evict karna minAvailable tod dega; replicas ≥ 2 ya maxUnavailable use karo."
+    },
+    {
+      "id": "k8s-i1-q9",
+      "difficulty": "advanced",
+      "question": "Helm chart mein `checksum/config` pod annotation ka purpose?",
+      "options": ["ConfigMap ko encrypt karna", "Config badalne pe pod template badal ke automatic rolling update trigger karna", "Image digest verify karna", "Helm test chalana"],
+      "correctIndex": 1,
+      "explanation": "Rendered ConfigMap ka hash annotation mein hai; config change → template change → rollout."
+    }
+  ]
+}

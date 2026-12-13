@@ -1,0 +1,101 @@
+{
+  "questions": [
+    {
+      "id": "net-tls-what",
+      "difficulty": "beginner",
+      "question": "TLS kya provide karta hai?",
+      "options": [
+        "Sirf compression",
+        "Encryption, integrity aur server authentication",
+        "Load balancing",
+        "DNS resolution"
+      ],
+      "correctIndex": 1,
+      "explanation": "HTTPS = HTTP over TLS."
+    },
+    {
+      "id": "net-lb-what",
+      "difficulty": "beginner",
+      "question": "Load balancer ka main kaam?",
+      "options": [
+        "Database backup",
+        "Traffic ko kai backends mein baantna aur unhealthy backends hatana",
+        "DNS records banana",
+        "Certificates sign karna"
+      ],
+      "correctIndex": 1,
+      "explanation": "Scale-out aur high availability."
+    },
+    {
+      "id": "net-tls-san",
+      "difficulty": "beginner",
+      "question": "Client certificate ke kis field se hostname match karta hai?",
+      "options": ["Issuer", "Subject Alternative Name (SAN)", "Serial number", "Signature"],
+      "correctIndex": 1,
+      "explanation": "Modern clients SAN dekhte hain."
+    },
+    {
+      "id": "net-tls-mismatch",
+      "difficulty": "intermediate",
+      "question": "`curl https://10.0.1.10/` pe 'no alternative certificate subject name matches' aaya, jabki `https://api.ems.internal/` chalta hai. Kyun?",
+      "options": [
+        "Certificate expire",
+        "Certificate SAN mein IP nahi, sirf naam hai — naam se call karo",
+        "CA untrusted",
+        "Port galat"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hostname verification URL ke host ko SAN se match karta hai."
+    },
+    {
+      "id": "net-lb-l7",
+      "difficulty": "intermediate",
+      "question": "`/api/*` ek service pe aur `/` frontend pe bhejna hai. Kaunsa load balancer type?",
+      "options": ["L4", "L7", "DNS", "NAT"],
+      "correctIndex": 1,
+      "explanation": "Path-based routing HTTP content dekhta hai — L7."
+    },
+    {
+      "id": "net-lb-xff",
+      "difficulty": "intermediate",
+      "question": "Backend logs mein har request ka client IP load balancer ka dikhta hai. Asli IP kahan milega?",
+      "options": ["Host header", "X-Forwarded-For header (trusted proxy se)", "User-Agent", "Cookie"],
+      "correctIndex": 1,
+      "explanation": "ASP.NET Core ForwardedHeaders middleware trusted proxies ke saath."
+    },
+    {
+      "id": "net-tls-lifetime",
+      "difficulty": "advanced",
+      "question": "CA/Browser Forum SC-081v3 ke hisaab se 15 March 2026 se public TLS certificate ki max validity?",
+      "options": ["398 din", "200 din", "100 din", "47 din"],
+      "correctIndex": 1,
+      "explanation": "200 (Mar 2026), 100 (Mar 2027), 47 (Mar 2029) — renewal automation zaroori."
+    },
+    {
+      "id": "net-lb-probes",
+      "difficulty": "advanced",
+      "question": "Liveness probe mein DB check daala; DB 1 minute down hua aur saare pods restart loop mein chale gaye. Sahi design?",
+      "options": [
+        "Probes hata do",
+        "Liveness sirf process health; DB check readiness probe mein",
+        "Liveness timeout 1 ghanta",
+        "Sticky sessions"
+      ],
+      "correctIndex": 1,
+      "explanation": "Readiness fail traffic hatata hai, restart nahi."
+    },
+    {
+      "id": "net-lb-container-ca",
+      "difficulty": "advanced",
+      "question": "Internal API (private CA) host se call hoti hai lekin container ke andar se 'untrusted root'. Fix?",
+      "options": [
+        "HttpClient mein validation off",
+        "Private CA ko image ke trust store mein daalo (copy + update-ca-certificates) aur rebuild",
+        "Port 80 use karo",
+        "DNS badlo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Container ka trust store host se alag hota hai."
+    }
+  ]
+}

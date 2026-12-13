@@ -1,0 +1,69 @@
+{
+  "module": "visual-studio",
+  "questions": [
+    {
+      "id": "visual-studio-1",
+      "level": "basic",
+      "question": "Solution aur project mein kya farak hai?",
+      "answer": "Project ek deployable unit hai (.csproj — jaise Ems.Api ya Ems.Tests) jiska apna output banta hai. Solution (.sln/.slnx) kai projects ka container hai jo unhe ek saath open, build aur debug karne deta hai. CI mein aksar solution build/test hota hai.",
+      "lesson": "visual-studio/first-projects/solution-and-project-structure"
+    },
+    {
+      "id": "visual-studio-2",
+      "level": "basic",
+      "question": "Debug aur Release configuration mein kya farak hai?",
+      "answer": "Debug mein optimizations band aur full symbols hote hain taaki breakpoints sahi chalein. Release optimized hota hai aur production/publish ke liye hai. Performance hamesha Release build pe naapo.",
+      "lesson": "visual-studio/build-and-packages/build-configurations-and-publish"
+    },
+    {
+      "id": "visual-studio-3",
+      "level": "basic",
+      "question": "Conditional breakpoint kab use karte ho?",
+      "answer": "Jab loop ya bahut baar chalne wale code mein sirf kisi khaas case pe rukna ho — jaise `employeeId == 104`. Har iteration pe manually continue dabane se bachata hai.",
+      "lesson": "visual-studio/debugging/debugging-and-breakpoints"
+    },
+    {
+      "id": "visual-studio-4",
+      "level": "intermediate",
+      "question": "appsettings.json, appsettings.{Environment}.json aur user-secrets ka order kya hai?",
+      "answer": "ASP.NET Core configuration layers mein padhta hai: appsettings.json, phir environment-specific file, phir user-secrets (sirf Development), phir environment variables, phir command-line. Baad wala source pehle wale ko override karta hai — isliye container/Kubernetes mein env vars sabse upar jeet-te hain.",
+      "followUp": "Production mein secrets kahan se aane chahiye?",
+      "lesson": "visual-studio/data-and-apis/connect-sql-server-and-db2"
+    },
+    {
+      "id": "visual-studio-5",
+      "level": "intermediate",
+      "question": "Unit test aur integration test mein farak, aur EMS API ke liye dono kaise likhoge?",
+      "answer": "Unit test ek class/method ko dependencies mock karke test karta hai — fast, isolated. Integration test asli pieces jodta hai — jaise WebApplicationFactory se API ko in-memory host karke HTTP call aur test database. Business rules (salary calculation) unit tests mein, endpoints + EF mapping integration tests mein.",
+      "lesson": "visual-studio/quality/unit-testing"
+    },
+    {
+      "id": "visual-studio-6",
+      "level": "intermediate",
+      "question": "NuGet package versions ko kai projects mein consistent kaise rakhte ho?",
+      "answer": "Central Package Management: solution root pe Directory.Packages.props mein versions, projects sirf package naam likhte hain. Upgrade ek jagah, version drift khatam. Dependabot/Renovate isi file ko update karte hain.",
+      "lesson": "visual-studio/build-and-packages/nuget-packages"
+    },
+    {
+      "id": "visual-studio-7",
+      "level": "scenario",
+      "question": "Local pe API chal rahi hai, lekin Docker container mein 'connection refused' aa raha hai SQL Server se. Kya check karoge?",
+      "answer": "Container ke andar `localhost` container khud hai, host nahi — connection string mein Compose service naam (sqlserver) ya host.docker.internal chahiye. Phir check karo SQL container healthy hai, port/credentials sahi hain, aur env var se connection string override ho raha hai (`ConnectionStrings__EmsDb`).",
+      "lesson": "docker/docker-compose/docker-compose-multi-container"
+    },
+    {
+      "id": "visual-studio-8",
+      "level": "scenario",
+      "question": "Release build mein ek endpoint 10x slow hai, Debug mein theek lagta hai. Kaise investigate karoge?",
+      "answer": "Pehle reproduce aur naap: same data, Release build, timing logs ya Performance Profiler (CPU Usage, Database tool). Aksar N+1 EF queries, sync-over-async ya missing index milta hai. Fix ke baad benchmark/load test se confirm karo, andaaza nahi.",
+      "lesson": "visual-studio/quality/performance-profiling"
+    },
+    {
+      "id": "visual-studio-9",
+      "level": "scenario",
+      "question": "Naya developer team mein aaya; uske machine pe build fail ho raha hai, sabki machine pe chal raha hai. Kya karoge?",
+      "answer": "global.json se SDK version pin hai ya nahi dekho, `dotnet --info` compare karo, NuGet sources/credentials check karo, aur clean clone pe build try karo. Lambi fix: README mein setup steps, dev container ya CI jaisa hi build script — 'works on my machine' ko process se khatam karo.",
+      "lesson": "visual-studio/workflow/professional-development-workflow"
+    }
+  ]
+}

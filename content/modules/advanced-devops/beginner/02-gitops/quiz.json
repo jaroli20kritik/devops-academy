@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "ad-b2-q1",
+      "difficulty": "beginner",
+      "question": "GitOps mein desired state ka source of truth kya hota hai?",
+      "options": ["CI server", "Git repository", "Cluster etcd", "Developer laptop"],
+      "correctIndex": 1,
+      "explanation": "Agent cluster ko lagataar Git state ke barabar laata hai."
+    },
+    {
+      "id": "ad-b2-q2",
+      "difficulty": "beginner",
+      "question": "Argo CD ka `selfHeal: true` kya karta hai?",
+      "options": ["Pods restart", "Cluster mein manual changes (drift) wapas Git state pe laata hai", "Git commits revert", "Images rebuild"],
+      "correctIndex": 1,
+      "explanation": "Isliye incident mein bhi changes Git ke through karne chahiye."
+    },
+    {
+      "id": "ad-b2-q3",
+      "difficulty": "beginner",
+      "question": "Image ko immutable tareeke se refer karne ka tareeka?",
+      "options": ["latest tag", "Digest (sha256:...)", "Branch naam", "Build number tag"],
+      "correctIndex": 1,
+      "explanation": "Tag mutable hai; digest content hash hai."
+    },
+    {
+      "id": "ad-b2-q4",
+      "difficulty": "intermediate",
+      "question": "Pull-based GitOps ka security fayda?",
+      "options": ["Fast builds", "Cluster credentials CI pipeline mein nahi rehte", "Secrets Git mein safe", "No RBAC needed"],
+      "correctIndex": 1,
+      "explanation": "Agent cluster ke andar se kheenchta hai; pipeline compromise se cluster seedha compromise nahi hota."
+    },
+    {
+      "id": "ad-b2-q5",
+      "difficulty": "intermediate",
+      "question": "Real promote.py diff mein prod overlay ki kaun si lines badli?",
+      "options": ["HPA min/max", "Sirf image newTag aur digest", "Namespace", "Poori file"],
+      "correctIndex": 1,
+      "explanation": "Environment-specific HPA patch same rahe; sirf artifact promote hua."
+    },
+    {
+      "id": "ad-b2-q6",
+      "difficulty": "intermediate",
+      "question": "Argo CD AppProject ka kaam?",
+      "options": ["Images build karna", "Guardrails: allowed repos, destinations aur resource kinds", "Prometheus rules", "DNS"],
+      "correctIndex": 1,
+      "explanation": "EMS project cluster-scoped resources nahi bana sakta — blast radius limit."
+    },
+    {
+      "id": "ad-b2-q7",
+      "difficulty": "advanced",
+      "question": "Prod ke liye CI mein dobara build karna kyun galat hai jab Git SHA same hai?",
+      "options": ["Slow hai", "Base images/dependencies beech mein badal sakti hain — bytes alag, tested artifact nahi", "Registry full hota hai", "Argo CD support nahi karta"],
+      "correctIndex": 1,
+      "explanation": "Build once, deploy many — digest promote karo."
+    },
+    {
+      "id": "ad-b2-q8",
+      "difficulty": "advanced",
+      "question": "Incident ke dauraan on-call ne `kubectl scale` kiya aur 3 minute mein replicas wapas ho gaye. Kyun aur fix?",
+      "options": ["Kubernetes bug", "Argo CD selfHeal ne drift revert kiya — emergency change Git mein ya documented auto-sync pause", "HPA band hai", "Node crash"],
+      "correctIndex": 1,
+      "explanation": "GitOps mein Git hi truth hai; emergency process pehle se tay hona chahiye."
+    },
+    {
+      "id": "ad-b2-q9",
+      "difficulty": "advanced",
+      "question": "Environment branches (env/stg, env/prod) ki jagah kya recommended hai?",
+      "options": ["Har env ke liye alag repo", "Main branch pe overlays/folders aur chhote promotion PRs", "Tags", "Forks"],
+      "correctIndex": 1,
+      "explanation": "Branches mein merge conflicts aur drift; folders explicit aur reviewable."
+    }
+  ]
+}

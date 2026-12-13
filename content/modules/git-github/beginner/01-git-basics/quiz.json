@@ -1,0 +1,106 @@
+{
+  "questions": [
+    {
+      "id": "git-basics-git-vs-github",
+      "difficulty": "beginner",
+      "question": "Git aur GitHub ke baare mein kaunsa statement sahi hai?",
+      "options": [
+        "Git aur GitHub ek hi cheez ke do naam hain",
+        "Git local version control tool hai; GitHub Git repos ki online hosting aur collaboration platform hai",
+        "GitHub ke bina Git chal hi nahi sakta",
+        "Git sirf Linux pe chalta hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Git bina GitHub ke bhi poora kaam karta hai; GitHub uske upar PRs, issues, Actions jaise features deta hai."
+    },
+    {
+      "id": "git-basics-staging",
+      "difficulty": "beginner",
+      "question": "Kaunsa command changes ko staging area mein daalta hai?",
+      "options": ["git commit", "git add", "git push", "git log"],
+      "correctIndex": 1,
+      "explanation": "git add staging area mein daalta hai; git commit staged changes ka snapshot banata hai."
+    },
+    {
+      "id": "git-basics-identity",
+      "difficulty": "beginner",
+      "question": "\"Author identity unknown\" error aaye to kya karoge?",
+      "options": [
+        "Git reinstall",
+        "git config --global user.name aur user.email set karo",
+        "git init dobara",
+        "GitHub account delete"
+      ],
+      "correctIndex": 1,
+      "explanation": "Har commit mein author naam aur email jaata hai; ye set hona chahiye."
+    },
+    {
+      "id": "git-basics-status-short",
+      "difficulty": "intermediate",
+      "question": "`git status --short` mein `??` ka matlab?",
+      "options": ["File staged hai", "File deleted hai", "File untracked hai (Git ne abhi track nahi ki)", "Merge conflict"],
+      "correctIndex": 2,
+      "explanation": "?? untracked; ' M' modified (unstaged); 'M ' staged."
+    },
+    {
+      "id": "git-basics-diff-staged",
+      "difficulty": "intermediate",
+      "question": "Commit karne se pehle exactly kya commit hone wala hai, ye kaise dekhoge?",
+      "options": ["git diff", "git diff --staged", "git log", "git show HEAD"],
+      "correctIndex": 1,
+      "explanation": "git diff unstaged changes dikhata hai; --staged wahi jo agle commit mein jayega."
+    },
+    {
+      "id": "git-basics-config-levels",
+      "difficulty": "intermediate",
+      "question": "Global email personal hai, lekin office repo mein office email chahiye. Best tareeka?",
+      "options": [
+        "Har commit ke baad global email badlo",
+        "Office repo mein local config: git config user.email \"office@...\"",
+        "System config badlo",
+        "Email khali chhodo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Local (.git/config) global ko override karta hai, sirf us repo ke liye."
+    },
+    {
+      "id": "git-basics-line-endings",
+      "difficulty": "advanced",
+      "question": "Windows pe banayi .sh script Linux container mein '/bin/sh^M: bad interpreter' deti hai. Team-level fix?",
+      "options": [
+        "Har developer core.autocrlf false kare",
+        "Repo mein .gitattributes: *.sh text eol=lf, aur files renormalize karo",
+        "Script ko .txt bana do",
+        "Docker image badlo"
+      ],
+      "correctIndex": 1,
+      "explanation": ".gitattributes repo mein commit hoti hai aur sab machines pe same line ending rule lagati hai."
+    },
+    {
+      "id": "git-basics-github-password",
+      "difficulty": "advanced",
+      "question": "GitHub pe HTTPS se push karte waqt account password kaam kyun nahi karta?",
+      "options": [
+        "Password galat hai hamesha",
+        "GitHub Git operations ke liye password auth support nahi karta — GCM (OAuth), personal access token ya SSH chahiye",
+        "HTTPS band hai",
+        "Sirf paid plans mein password allowed"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tokens/OAuth/SSH revocable aur scoped hote hain; Git for Windows ka Credential Manager ye flow handle karta hai."
+    },
+    {
+      "id": "git-basics-default-branch",
+      "difficulty": "advanced",
+      "question": "Bina config ke Git 2.x mein `git init` kaunsi branch banata hai, aur `main` ke liye kya karoge?",
+      "options": [
+        "main; kuch nahi karna",
+        "master (hint ke saath); git config --global init.defaultBranch main (ya git branch -m main)",
+        "develop; git checkout main",
+        "Koi branch nahi banti"
+      ],
+      "correctIndex": 1,
+      "explanation": "Git project ne Git 3.0 mein default 'main' karne ka plan announce kiya hai; tab tak config set karo."
+    }
+  ]
+}

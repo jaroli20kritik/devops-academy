@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "ad-b1-q1",
+      "difficulty": "beginner",
+      "question": "Terraform mein kaun sa command batata hai ki kya banega/badlega, bina kuch badle?",
+      "options": ["terraform apply", "terraform plan", "terraform init", "terraform destroy"],
+      "correctIndex": 1,
+      "explanation": "Plan diff dikhata hai; apply changes karta hai."
+    },
+    {
+      "id": "ad-b1-q2",
+      "difficulty": "beginner",
+      "question": "Terraform state file ko team ke saath safely share karne ka tareeka?",
+      "options": ["Git mein commit", "Remote backend (jaise Azure Storage) with locking", "Email karna", "Har developer ka alag local state"],
+      "correctIndex": 1,
+      "explanation": "Remote backend sharing, locking aur access control deta hai; state mein secrets bhi ho sakte hain."
+    },
+    {
+      "id": "ad-b1-q3",
+      "difficulty": "beginner",
+      "question": "OpenTofu kya hai?",
+      "options": ["Azure ka naya IaC tool", "Terraform ka MPL 2.0 community fork (Linux Foundation/CNCF)", "Terraform ka paid version", "Kubernetes operator"],
+      "correctIndex": 1,
+      "explanation": "Terraform ke BUSL license change ke baad bana; commands almost same."
+    },
+    {
+      "id": "ad-b1-q4",
+      "difficulty": "intermediate",
+      "question": "Plan mein `-/+` symbol ka matlab?",
+      "options": ["In-place update", "Resource replace hoga (destroy phir create)", "Sirf read", "Kuch nahi badlega"],
+      "correctIndex": 1,
+      "explanation": "ForceNew attribute badla — data loss ka risk; review mein sabse dhyan isi pe."
+    },
+    {
+      "id": "ad-b1-q5",
+      "difficulty": "intermediate",
+      "question": "Bicep aur Terraform mein state ka farak?",
+      "options": ["Dono state file rakhte hain", "Bicep ke liye ARM/Azure khud state rakhta hai; Terraform ko state file manage karni padti hai", "Terraform state nahi rakhta", "Bicep Git mein state rakhta hai"],
+      "correctIndex": 1,
+      "explanation": "Isliye Terraform mein backend, locking aur state security extra kaam hai."
+    },
+    {
+      "id": "ad-b1-q6",
+      "difficulty": "intermediate",
+      "question": "Real checkov run mein EMS Terraform ke 10 bache findings mein se kai kis type ke the?",
+      "options": ["Syntax errors", "Premium SKU features aur private networking requirements", "Missing provider", "State corruption"],
+      "correctIndex": 1,
+      "explanation": "Triage: prod mein fix, stg mein reason ke saath skip — silent ignore nahi."
+    },
+    {
+      "id": "ad-b1-q7",
+      "difficulty": "advanced",
+      "question": "`terraform plan -detailed-exitcode` ka exit code 2 kya batata hai?",
+      "options": ["Error", "Koi change nahi", "Changes present (drift ya pending changes)", "Lock held"],
+      "correctIndex": 2,
+      "explanation": "Nightly drift detection isi pe banti hai (0 = no changes, 1 = error, 2 = changes)."
+    },
+    {
+      "id": "ad-b1-q8",
+      "difficulty": "advanced",
+      "question": "python-hcl2 8.x install karne se is workspace mein kya toota aur kyun?",
+      "options": ["Terraform", "Checkov — wo bc-python-hcl2 ke purane `hcl2` module API pe depend karta hai; dono same module naam use karte hain", "Prometheus", "Kubernetes validator"],
+      "correctIndex": 1,
+      "explanation": "Python dependency conflict ka real example — tools ko alag virtualenvs (pipx) mein rakho."
+    },
+    {
+      "id": "ad-b1-q9",
+      "difficulty": "advanced",
+      "question": "Portal se bana existing ACR Terraform mein lana hai bina recreate kiye. Sahi tareeka?",
+      "options": ["Resource delete karke Terraform se banao", "`import` block (ya terraform import) phir plan clean karo", "State file haath se edit", "depends_on lagao"],
+      "correctIndex": 1,
+      "explanation": "Import resource ko state mein adopt karta hai; phir code ko real config se match karo."
+    }
+  ]
+}

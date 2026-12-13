@@ -1,0 +1,106 @@
+{
+  "questions": [
+    {
+      "id": "gha-a1-q1",
+      "difficulty": "beginner",
+      "question": "Azure OIDC login ke liye job ko kaunsi GitHub permission chahiye?",
+      "options": ["contents: write", "id-token: write", "packages: write", "actions: write"],
+      "correctIndex": 1,
+      "explanation": "id-token: write job ko GitHub OIDC provider se signed JWT maangne deta hai."
+    },
+    {
+      "id": "gha-a1-q2",
+      "difficulty": "beginner",
+      "question": "Semver mein backward-compatible naya feature aaya. Kaunsa number badhega?",
+      "options": ["MAJOR", "MINOR", "PATCH", "Koi nahi"],
+      "correctIndex": 1,
+      "explanation": "Feature → MINOR; breaking → MAJOR; fix → PATCH."
+    },
+    {
+      "id": "gha-a1-q3",
+      "difficulty": "beginner",
+      "question": "EMS deploy ka simplest rollback kya hai?",
+      "options": [
+        "Code revert karke naya build",
+        "Pichla immutable sha-... image tag deploy workflow se dobara deploy",
+        "Azure Web App delete karna",
+        "latest tag pe deploy"
+      ],
+      "correctIndex": 1,
+      "explanation": "Image already tested aur registry mein hai — workflow_dispatch se purana tag deploy, naya build nahi."
+    },
+    {
+      "id": "gha-a1-q4",
+      "difficulty": "intermediate",
+      "question": "azure/login fail: AADSTS70021 \"No matching federated identity record\". Sabse pehle kya check karoge?",
+      "options": [
+        "Client secret expire to nahi",
+        "Login log ka subject claim vs Entra ID federated credential ka subject",
+        "Docker image size",
+        "Runner OS"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subject (jaise repo:ravi-dev/ems:environment:production) exactly match hona chahiye; environment naam / repo naam galti common hai."
+    },
+    {
+      "id": "gha-a1-q5",
+      "difficulty": "intermediate",
+      "question": "Immutable releases enabled hain. Release publish ke baad asset add karne pe 422. Sahi process?",
+      "options": [
+        "Immutability band karke asset add",
+        "Release delete karke same tag se dobara",
+        "Pehle draft release + saare assets, phir publish; galti ho to naya version",
+        "Asset ko release notes mein paste"
+      ],
+      "correctIndex": 2,
+      "explanation": "Immutable release mein publish ke baad assets / tag lock; same tag reuse bhi nahi hota."
+    },
+    {
+      "id": "gha-a1-q6",
+      "difficulty": "intermediate",
+      "question": "Deploy ke baad smoke test pehli do baar 503 deta hai, teesri baar 200. Workflow mein kya design sahi hai?",
+      "options": [
+        "Pehli 503 pe hi deploy rollback",
+        "Retries ke saath health check; saare attempts fail ho to job fail",
+        "Smoke test hata do",
+        "continue-on-error: true"
+      ],
+      "correctIndex": 1,
+      "explanation": "Container warm-up mein 503 normal hai; retries ke baad bhi fail = asli problem. Course mein ye loop fake /health server pe chala ke dekha gaya."
+    },
+    {
+      "id": "gha-a1-q7",
+      "difficulty": "advanced",
+      "question": "Federated credential subject `repo:ravi-dev/ems:environment:production` rakhne ka security fayda?",
+      "options": [
+        "Login fast hota hai",
+        "Sirf production environment wali jobs (approval / branch policy se protected) Azure mein login kar sakti hain",
+        "Secrets encrypt ho jaate hain",
+        "Image automatically sign hoti hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Feature branch ya PR ke token ka subject alag hota hai, isliye wo production identity use nahi kar sakte."
+    },
+    {
+      "id": "gha-a1-q8",
+      "difficulty": "advanced",
+      "question": "Commits: `fix(api): rounding`, `feat(api)!: remove v1 endpoints`. Last tag v1.0.0. Agla version?",
+      "options": ["v1.0.1", "v1.1.0", "v2.0.0", "v1.0.0"],
+      "correctIndex": 2,
+      "explanation": "`!` breaking change dikhata hai → MAJOR bump, minor / patch reset → v2.0.0."
+    },
+    {
+      "id": "gha-a1-q9",
+      "difficulty": "advanced",
+      "question": "Private repo, GitHub Team plan: production approval required reviewers available nahi. Practical alternative?",
+      "options": [
+        "Production secrets repo level pe rakh do",
+        "Production deploy sirf workflow_dispatch se, deployment branch policy main, aur restricted log hi run kar sakein; ya plan upgrade",
+        "Approval ki zarurat hi nahi",
+        "workflow_run trigger use karo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Docs ke hisaab se required reviewers private repos mein Enterprise maangte hain; tab tak manual dispatch + branch rules + access control se gate banao."
+    }
+  ]
+}

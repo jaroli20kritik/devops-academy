@@ -1,0 +1,1 @@
+{ "slug": "terraform", "title": "Terraform (infrastructure as code)", "order": 1, "summary": "Terraform/OpenTofu basics, state, modules aur CI" }

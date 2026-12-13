@@ -1,0 +1,106 @@
+{
+  "questions": [
+    {
+      "id": "net-azure-pe",
+      "difficulty": "beginner",
+      "question": "Azure Private Endpoint kya karta hai?",
+      "options": [
+        "VM ko public IP deta hai",
+        "PaaS service (jaise Azure SQL) ka private IP aapke subnet mein laata hai",
+        "DNS server banata hai",
+        "VPN banata hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Traffic VNet ke andar private rehta hai; DNS zone integration zaroori."
+    },
+    {
+      "id": "net-ts-first",
+      "difficulty": "beginner",
+      "question": "`curl: (6) Could not resolve host` — kaunsi layer?",
+      "options": ["TCP", "DNS", "TLS", "HTTP app"],
+      "correctIndex": 1,
+      "explanation": "Naam resolve hi nahi hua."
+    },
+    {
+      "id": "net-azure-bastion",
+      "difficulty": "beginner",
+      "question": "Azure Bastion ke subnet ka naam aur minimum size?",
+      "options": ["BastionSubnet, /29", "AzureBastionSubnet, /26", "snet-bastion, /24", "Koi bhi naam, /28"],
+      "correctIndex": 1,
+      "explanation": "Exact naam AzureBastionSubnet aur /26 ya bada."
+    },
+    {
+      "id": "net-ts-ping-port",
+      "difficulty": "intermediate",
+      "question": "Ping chalta hai, nc 1433 timeout. Server pe tcpdump mein client ke SYN dikh rahe hain lekin SYN-ACK nahi. Conclusion?",
+      "options": [
+        "Route missing",
+        "Packet server tak pahunch raha hai; server ka local firewall drop kar raha (ya app nahi sun rahi — ss se confirm)",
+        "DNS galat",
+        "Client ka certificate"
+      ],
+      "correctIndex": 1,
+      "explanation": "SYN pahuncha = path theek; jawab nahi = local filtering/listener."
+    },
+    {
+      "id": "net-azure-peering",
+      "difficulty": "intermediate",
+      "question": "VNet A–B aur B–C peered hain. A se C?",
+      "options": [
+        "Automatically connected",
+        "Nahi — peering non-transitive; direct peering ya hub firewall + UDR chahiye",
+        "Sirf DNS chalega",
+        "Sirf ICMP"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hub-spoke mein spoke-to-spoke hub ke through route karte hain."
+    },
+    {
+      "id": "net-ts-502",
+      "difficulty": "intermediate",
+      "question": "HTTPS call pe 502, response header `Server: nginx`. Agla step?",
+      "options": [
+        "DNS flush",
+        "nginx error log + backend port pe service sun rahi hai ya nahi (ss -tlnp / curl backend)",
+        "Certificate renew",
+        "Client ka browser badlo"
+      ],
+      "correctIndex": 1,
+      "explanation": "502 proxy → backend connection problem; lab mein 8080 pe koi nahi tha."
+    },
+    {
+      "id": "net-azure-pe-dns",
+      "difficulty": "advanced",
+      "question": "Private endpoint ke baad bhi app Azure SQL ka public IP resolve kar rahi. Fix?",
+      "options": [
+        "SQL restart",
+        "privatelink Private DNS zone ko VNet se link karo / custom DNS se 168.63.129.16 pe forward",
+        "NSG hatao",
+        "Peering delete"
+      ],
+      "correctIndex": 1,
+      "explanation": "Private endpoint DNS integration ke bina public FQDN public IP pe hi jaayega."
+    },
+    {
+      "id": "net-ts-retrans",
+      "difficulty": "advanced",
+      "question": "tcpdump mein same seq ke SYN ~1 second ke gap pe baar-baar. Ye kya hai?",
+      "options": ["Duplicate client bug", "TCP SYN retransmission — jawab (SYN-ACK) nahi mil raha", "DNS retry", "TLS renegotiation"],
+      "correctIndex": 1,
+      "explanation": "Client handshake retry kar raha; timeout ka packet-level saboot."
+    },
+    {
+      "id": "net-azure-overlap",
+      "difficulty": "advanced",
+      "question": "Planning script ne bataya VNet 10.10.0.0/16 on-prem 10.10.0.0/20 se overlap karta hai. Kya karoge?",
+      "options": [
+        "Ignore, Azure handle karega",
+        "VNet ko non-overlapping range do (planning stage pe) — warna VPN/ExpressRoute routing toot-egi",
+        "NAT Gateway lagao",
+        "NSG se fix"
+      ],
+      "correctIndex": 1,
+      "explanation": "Overlapping address spaces hybrid connectivity tod dete hain; re-IP baad mein mehenga."
+    }
+  ]
+}

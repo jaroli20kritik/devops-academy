@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "ad-i1-q1",
+      "difficulty": "beginner",
+      "question": "Naya version pehle 10% traffic ko dena, metrics dekh ke badhana — ye kaunsi strategy hai?",
+      "options": ["Recreate", "Blue-green", "Canary", "Rolling"],
+      "correctIndex": 2,
+      "explanation": "Canary gradual traffic + metrics-based decisions."
+    },
+    {
+      "id": "ad-i1-q2",
+      "difficulty": "beginner",
+      "question": "Feature flag ka sabse bada fayda?",
+      "options": ["Fast builds", "Deploy aur release alag ho jaate hain", "Database migrations automatic", "Kam memory"],
+      "correctIndex": 1,
+      "explanation": "Code deploy ho sakta hai feature OFF ke saath; release runtime pe."
+    },
+    {
+      "id": "ad-i1-q3",
+      "difficulty": "beginner",
+      "question": "Expand/contract mein 'contract' kab karte hain?",
+      "options": ["Expand ke saath same release", "Sab traffic naye version pe aur rollback window khatam hone ke baad", "Kabhi nahi", "Deploy se pehle"],
+      "correctIndex": 1,
+      "explanation": "Purana column tabhi hatao jab rollback ki zaroorat nahi."
+    },
+    {
+      "id": "ad-i1-q4",
+      "difficulty": "intermediate",
+      "question": "Argo Rollouts AnalysisTemplate mein failureLimit: 1 ka real run mein effect?",
+      "options": ["Pehli failure pe abort", "Dusri failure pe abort — teesra measurement liya hi nahi gaya", "Teeno measurements ke baad decide", "Failures ignore"],
+      "correctIndex": 1,
+      "explanation": "Salary route analysis 2 FAIL ke baad turant abort hua."
+    },
+    {
+      "id": "ad-i1-q5",
+      "difficulty": "intermediate",
+      "question": "Canary analysis combined (stable + canary) metrics pe kyun nahi karni chahiye?",
+      "options": ["Query slow hoti hai", "Canary ke errors stable ke bade traffic mein ghul jaate hain — analysis galat pass", "Prometheus allow nahi karta", "Cost zyada"],
+      "correctIndex": 1,
+      "explanation": "Canary-only selector (service/revision label) chahiye."
+    },
+    {
+      "id": "ad-i1-q6",
+      "difficulty": "intermediate",
+      "question": "Real Postgres demo mein old app ne sirf mobile insert kiya. phone_number mein kya aaya?",
+      "options": ["NULL", "Same number (trigger ne sync kiya)", "Error", "Purana number"],
+      "correctIndex": 1,
+      "explanation": "Expand phase ka trigger dono columns sync rakhta hai — dono app versions safe."
+    },
+    {
+      "id": "ad-i1-q7",
+      "difficulty": "advanced",
+      "question": "EF Core migrations ko app startup (Database.Migrate) mein chalana 3 replicas ke saath kyun risky hai?",
+      "options": ["EF Core support nahi karta", "Teen pods ek saath migration chala sakte hain — race/locks; DDL permission bhi app ko chahiye", "Slow startup", "Logs nahi aate"],
+      "correctIndex": 1,
+      "explanation": "Migration bundle Job/pipeline step se ek baar chalao."
+    },
+    {
+      "id": "ad-i1-q8",
+      "difficulty": "advanced",
+      "question": "Blue-green swap ke baad rollback toot gaya kyunki migration ne column drop kar diya tha. Root cause?",
+      "options": ["Slot swap bug", "Destructive schema change same release mein — schema backward-compatible nahi tha", "DNS", "Feature flag off"],
+      "correctIndex": 1,
+      "explanation": "Destructive changes alag, baad wali release mein (contract)."
+    },
+    {
+      "id": "ad-i1-q9",
+      "difficulty": "advanced",
+      "question": "Feature flag debt control karne ka tareeka?",
+      "options": ["Flags kabhi mat hatao", "Har flag ka owner + expiry, release flags short-lived, cleanup PRs/CI checks", "Sab flags ek config file mein", "Sirf ops flags rakho"],
+      "correctIndex": 1,
+      "explanation": "Purane flags complexity aur bugs badhate hain."
+    }
+  ]
+}

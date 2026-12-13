@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: ems
+    folder: EMS
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false        # dashboards Git se aate hain; UI edits save nahi honge
+    options:
+      path: /var/lib/grafana/dashboards

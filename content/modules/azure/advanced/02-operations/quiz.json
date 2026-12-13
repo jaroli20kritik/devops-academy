@@ -1,0 +1,91 @@
+{
+  "questions": [
+    {
+      "id": "az-a2-q1",
+      "difficulty": "beginner",
+      "question": "Log Analytics mein logs query karne ki language?",
+      "options": ["SQL", "KQL (Kusto Query Language)", "PromQL", "GraphQL"],
+      "correctIndex": 1,
+      "explanation": "KQL pipe (|) based query language hai jo Log Analytics aur App Insights mein chalti hai."
+    },
+    {
+      "id": "az-a2-q2",
+      "difficulty": "beginner",
+      "question": "Private endpoint kya deta hai?",
+      "options": ["Public IP", "PaaS service ka private IP tumhare VNet subnet mein", "Free bandwidth", "VPN"],
+      "correctIndex": 1,
+      "explanation": "Service ko private network se access, public access band kar sakte ho."
+    },
+    {
+      "id": "az-a2-q3",
+      "difficulty": "beginner",
+      "question": ".NET app ko Application Insights se jodne ka recommended tareeka (2026)?",
+      "options": ["Classic SDK only", "Azure Monitor OpenTelemetry distro (UseAzureMonitor)", "Event Viewer", "Manual HTTP posts"],
+      "correctIndex": 1,
+      "explanation": "OpenTelemetry standard + connection string env var."
+    },
+    {
+      "id": "az-a2-q4",
+      "difficulty": "intermediate",
+      "question": "31 March 2026 ke baad naye VNet mein VM internet tak nahi pahunch raha. Kyun?",
+      "options": [
+        "NSG bug",
+        "Naye VNets ke subnets private by default — explicit outbound (NAT Gateway) chahiye",
+        "DNS down",
+        "Region full"
+      ],
+      "correctIndex": 1,
+      "explanation": "Default outbound access ab naye VNets mein implicit nahi."
+    },
+    {
+      "id": "az-a2-q5",
+      "difficulty": "intermediate",
+      "question": "Container Apps workload profiles environment ke VNet subnet ka minimum size?",
+      "options": ["/29", "/27", "/23", "/16"],
+      "correctIndex": 1,
+      "explanation": "Docs: /27 (workload profiles); legacy consumption-only /23. Size baad mein nahi badalta."
+    },
+    {
+      "id": "az-a2-q6",
+      "difficulty": "intermediate",
+      "question": "Log Analytics bill achanak badha. Pehla check?",
+      "options": ["Region", "Ingestion volume: debug logs, EF command logs, sampling off", "Tags", "RBAC"],
+      "correctIndex": 1,
+      "explanation": "Per-GB ingestion sabse bada driver."
+    },
+    {
+      "id": "az-a2-q7",
+      "difficulty": "advanced",
+      "question": "SQL private endpoint bana, phir bhi app 'public network access denied' error de rahi. Most likely?",
+      "options": [
+        "SQL down",
+        "Private DNS zone VNet se linked nahi — FQDN public IP resolve ho raha",
+        "Wrong password",
+        "ACR issue"
+      ],
+      "correctIndex": 1,
+      "explanation": "nslookup se privatelink CNAME + private IP confirm karo."
+    },
+    {
+      "id": "az-a2-q8",
+      "difficulty": "advanced",
+      "question": "Course ke recorded VNet plan mein /24 ACA subnet pe apps ke liye approx kitne IPs?",
+      "options": ["256", "251", "242", "100"],
+      "correctIndex": 2,
+      "explanation": "256 − 14 (ACA infra, 5 Azure-reserved included) ≈ 242, docs table jaisa."
+    },
+    {
+      "id": "az-a2-q9",
+      "difficulty": "advanced",
+      "question": "Monitoring query mein POST /api/payroll/run p95 ≈ 42 s dikha. Best architectural response?",
+      "options": [
+        "Timeout badha do",
+        "Batch ko Container Apps Job / queue-based processing mein shift karo",
+        "Logging band",
+        "Replicas 0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lambe batch HTTP request mein nahi — jobs / async processing (result simulated tha, design point real)."
+    }
+  ]
+}

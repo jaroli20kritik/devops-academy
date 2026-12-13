@@ -1,0 +1,101 @@
+{
+  "questions": [
+    {
+      "id": "net-dns-a",
+      "difficulty": "beginner",
+      "question": "Kaunsa DNS record naam ko seedha IPv4 address deta hai?",
+      "options": ["CNAME", "A", "TXT", "MX"],
+      "correctIndex": 1,
+      "explanation": "A = IPv4, AAAA = IPv6, CNAME = alias."
+    },
+    {
+      "id": "net-http-201",
+      "difficulty": "beginner",
+      "question": "POST se naya employee bana. Sahi status code?",
+      "options": ["200 OK", "201 Created", "204 No Content", "302 Found"],
+      "correctIndex": 1,
+      "explanation": "201 Created, saath mein Location header."
+    },
+    {
+      "id": "net-http-401-403",
+      "difficulty": "beginner",
+      "question": "User logged in hai lekin admin page access nahi kar sakta. Sahi code?",
+      "options": ["401", "403", "404", "500"],
+      "correctIndex": 1,
+      "explanation": "401 = authentication missing; 403 = authenticated lekin permission nahi."
+    },
+    {
+      "id": "net-dns-hosts",
+      "difficulty": "intermediate",
+      "question": "dig sahi IP deta hai lekin app galat IP pe connect kar rahi hai. Sabse pehle kya check karoge?",
+      "options": ["DNS server restart", "/etc/hosts (aur getent hosts output)", "Firewall", "TLS certificate"],
+      "correctIndex": 1,
+      "explanation": "dig hosts file nahi dekhta; OS resolver (apps) pehle /etc/hosts dekhta hai."
+    },
+    {
+      "id": "net-http-415",
+      "difficulty": "intermediate",
+      "question": "`curl -X POST url -d '{...}'` pe 415 aaya. Fix?",
+      "options": [
+        "-k lagao",
+        "-H \"Content-Type: application/json\" add karo",
+        "GET use karo",
+        "Port badlo"
+      ],
+      "correctIndex": 1,
+      "explanation": "-d bina header ke form-urlencoded content type bhejta hai."
+    },
+    {
+      "id": "net-dns-ttl",
+      "difficulty": "intermediate",
+      "question": "Server migration ke liye DNS record badalna hai, kuch users purane server pe ja rahe hain. Kyun aur prevention?",
+      "options": [
+        "DNS bug; kuch nahi ho sakta",
+        "Caches TTL tak purana jawab dete hain; migration se pehle TTL kam karo",
+        "Users ka internet slow hai",
+        "CNAME use karo hamesha"
+      ],
+      "correctIndex": 1,
+      "explanation": "TTL resolvers ko batata hai kitni der cache karna hai."
+    },
+    {
+      "id": "net-http-502",
+      "difficulty": "advanced",
+      "question": "nginx 502 Bad Gateway de raha hai. Sabse likely reason?",
+      "options": [
+        "Client ne galat JSON bheja",
+        "nginx backend tak connect nahi kar paaya ya backend ne invalid/no response diya (crash, galat port)",
+        "DNS TTL",
+        "Certificate expire on client"
+      ],
+      "correctIndex": 1,
+      "explanation": "504 = backend timeout; 503 = unavailable; 502 = bad/no backend response."
+    },
+    {
+      "id": "net-dns-compose",
+      "difficulty": "advanced",
+      "question": "Docker Compose mein API `Server=sql,1433` se SQL container tak kaise pahunchti hai?",
+      "options": [
+        "/etc/hosts mein manually entry",
+        "Compose ke user-defined network pe Docker ka embedded DNS service naam ko container IP mein resolve karta hai",
+        "Public DNS",
+        "SQL Server ka broadcast"
+      ],
+      "correctIndex": 1,
+      "explanation": "Docker embedded DNS (127.0.0.11) user-defined networks pe naam resolve karta hai."
+    },
+    {
+      "id": "net-dns-private-endpoint",
+      "difficulty": "advanced",
+      "question": "Azure SQL private endpoint bana, phir bhi VNet ke andar se naam public IP resolve ho raha hai. Likely cause?",
+      "options": [
+        "Private endpoint delete ho gaya",
+        "privatelink Private DNS zone VNet se linked nahi (ya custom DNS forward nahi karta)",
+        "SQL Server down",
+        "NSG"
+      ],
+      "correctIndex": 1,
+      "explanation": "Private endpoints ko sahi private IP resolve karwane ke liye Private DNS zone integration chahiye."
+    }
+  ]
+}

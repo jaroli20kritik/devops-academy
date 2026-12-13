@@ -1,0 +1,101 @@
+{
+  "questions": [
+    {
+      "id": "vs-wf-editorconfig",
+      "difficulty": "beginner",
+      "question": "Team ke saare developers same code style follow karein, iske liye repo mein kaunsi file commit karte hain?",
+      "options": [".gitignore", ".editorconfig", "launchSettings.json", "global.json"],
+      "correctIndex": 1,
+      "explanation": ".editorconfig style aur formatting rules rakhta hai; IDEs aur dotnet format use follow karte hain."
+    },
+    {
+      "id": "vs-wf-git-changes",
+      "difficulty": "beginner",
+      "question": "Visual Studio mein commit aur push karne ke liye kaunsi window?",
+      "options": ["Solution Explorer", "Git Changes", "Test Explorer", "Immediate Window"],
+      "correctIndex": 1,
+      "explanation": "Git Changes window (Ctrl+0, Ctrl+G) mein stage, commit, push, pull hota hai."
+    },
+    {
+      "id": "vs-wf-branch",
+      "difficulty": "beginner",
+      "question": "Naya feature shuru karte waqt professional practice?",
+      "options": [
+        "Seedha main branch pe commit",
+        "Latest main pull karke feature branch banana",
+        "Code zip karke email",
+        "Commit sirf release ke din"
+      ],
+      "correctIndex": 1,
+      "explanation": "Feature branch se kaam isolated rehta hai aur PR se review hota hai."
+    },
+    {
+      "id": "vs-wf-format-verify",
+      "difficulty": "intermediate",
+      "question": "CI mein formatting check karna hai bina files badle. Kaunsa command?",
+      "options": ["dotnet format", "dotnet format --verify-no-changes", "dotnet build --format", "git format"],
+      "correctIndex": 1,
+      "explanation": "--verify-no-changes sirf check karta hai aur issue hone pe non-zero exit code deta hai."
+    },
+    {
+      "id": "vs-wf-enforce-style",
+      "difficulty": "intermediate",
+      "question": "IDE code style rules (IDExxxx) ko build (aur CI) mein bhi chalane ke liye kaunsi MSBuild property?",
+      "options": ["Nullable", "EnforceCodeStyleInBuild", "ImplicitUsings", "InvariantGlobalization"],
+      "correctIndex": 1,
+      "explanation": "EnforceCodeStyleInBuild=true se style rules build ke time bhi report hote hain."
+    },
+    {
+      "id": "vs-wf-pr-mix",
+      "difficulty": "intermediate",
+      "question": "Ek PR mein naya feature aur poore repo ka reformatting dono hai. Kya problem?",
+      "options": [
+        "Koi problem nahi",
+        "Reviewer ko asli logic change dikhna mushkil — formatting alag PR mein hona chahiye",
+        "CI chalega hi nahi",
+        "Git reformatting allow nahi karta"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chhote, focused PRs review aur rollback dono aasan banate hain."
+    },
+    {
+      "id": "vs-wf-legacy-warnings",
+      "difficulty": "advanced",
+      "question": "Legacy solution mein 5,000 warnings hain. TreatWarningsAsErrors introduce karne ka best approach?",
+      "options": [
+        "Aaj hi on kar do, sab fix ho jayega",
+        "Baseline lo, important rules pehle error banao, category-wise cleanup, aur warning count badhne na do",
+        "Saare analyzers disable kar do",
+        "Sirf production server pe on karo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gradual adoption team ko block kiye bina quality badhata hai."
+    },
+    {
+      "id": "vs-wf-human-review",
+      "difficulty": "advanced",
+      "question": "Code review mein insaan ko kis cheez pe focus karna chahiye jo tools aksar nahi pakadte?",
+      "options": [
+        "Tabs vs spaces",
+        "Business logic correctness, authorization logic, design fit aur edge cases",
+        "Semicolons",
+        "Using statements ka order"
+      ],
+      "correctIndex": 1,
+      "explanation": "Formatting aur common patterns machines check karein; humans logic, risk aur design dekhein."
+    },
+    {
+      "id": "vs-wf-ci-only-strict",
+      "difficulty": "advanced",
+      "question": "Directory.Build.props mein `<TreatWarningsAsErrors Condition=\"'$(CI)' == 'true'\">true</TreatWarningsAsErrors>` ka effect?",
+      "options": [
+        "Kabhi apply nahi hota",
+        "CI environment (jahan CI=true env var set hai, jaise GitHub Actions) mein warnings pe build fail; local pe sirf warnings",
+        "Local pe build fail, CI pe nahi",
+        "Sirf Release build mein"
+      ],
+      "correctIndex": 1,
+      "explanation": "MSBuild environment variables ko properties ki tarah padh sakta hai; GitHub Actions CI=true set karta hai."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "questions": [
+    {
+      "id": "vs-debug-f10-f11",
+      "difficulty": "beginner",
+      "question": "Line `var total = service.Calculate(order);` pe ruke ho aur Calculate method ke andar jaana hai. Kaunsi key?",
+      "options": ["F10", "F11", "F9", "Shift+F5"],
+      "correctIndex": 1,
+      "explanation": "F11 Step Into method ke andar le jata hai. F10 Step Over us call ko ek line ki tarah chala deta hai."
+    },
+    {
+      "id": "vs-debug-callstack",
+      "difficulty": "beginner",
+      "question": "Breakpoint pe ruk ke jaanna hai ki ye method kis controller action se call hua. Kaunsi window?",
+      "options": ["Output", "Call Stack", "Error List", "Solution Explorer"],
+      "correctIndex": 1,
+      "explanation": "Call Stack current line tak pahunchne wale method calls ka chain dikhata hai."
+    },
+    {
+      "id": "vs-debug-hollow",
+      "difficulty": "intermediate",
+      "question": "Breakpoint khaali (hollow) circle dikha raha hai: 'No symbols have been loaded'. Sabse likely reason?",
+      "options": [
+        "Code mein syntax error",
+        "Release build ya purani DLL chal rahi hai, ya galat process attach hai",
+        "Breakpoint bahut zyada hain",
+        "Internet band hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Debugger ko us code ke symbols (.pdb) chahiye. Debug configuration + rebuild + sahi process."
+    },
+    {
+      "id": "vs-debug-conditional",
+      "difficulty": "intermediate",
+      "question": "10,000 employees ke loop mein sirf wo case pakadna hai jahan salary negative ho jaye. Best tool?",
+      "options": [
+        "Har iteration pe F5",
+        "Conditional breakpoint (condition: newSalary < 0)",
+        "Console.WriteLine har line pe",
+        "Release build"
+      ],
+      "correctIndex": 1,
+      "explanation": "Conditional breakpoint sirf condition true hone pe rokta hai."
+    },
+    {
+      "id": "vs-debug-swallowed",
+      "difficulty": "intermediate",
+      "question": "Ek exception kahin catch block mein swallow ho rahi hai. Throw hote hi kaise pakdoge?",
+      "options": [
+        "Exception Settings mein 'Common Language Runtime Exceptions' tick karke",
+        "Ctrl+F5 se chalake",
+        "Release build mein",
+        "Breakpoint hata ke"
+      ],
+      "correctIndex": 0,
+      "explanation": "Exception Settings first-chance exceptions pe debugger ko rokta hai, catch hone se pehle."
+    },
+    {
+      "id": "vs-debug-tracepoint",
+      "difficulty": "advanced",
+      "question": "Timing-sensitive code mein variable ki value log karni hai bina execution roke aur bina code badle. Kya use karoge?",
+      "options": ["Debugger.Break()", "Tracepoint (breakpoint Actions → log message, continue execution)", "Conditional breakpoint", "Immediate Window"],
+      "correctIndex": 1,
+      "explanation": "Tracepoint Output window mein message likhta hai aur execution continue karta hai."
+    },
+    {
+      "id": "vs-debug-production",
+      "difficulty": "advanced",
+      "question": "Production API mein intermittent crash hai. Sabse sahi approach?",
+      "options": [
+        "Production server pe Visual Studio debugger attach karke breakpoint lagana",
+        "Logs/traces se path samajhna, zaroorat pe dotnet-dump se memory dump lekar Visual Studio mein analyse karna",
+        "Production ko Debug build pe chalana",
+        "Users ko wait karne bolna"
+      ],
+      "correctIndex": 1,
+      "explanation": "Live production process ko pause karna sab users ko affect karta hai. Dumps aur telemetry offline analysis dete hain."
+    },
+    {
+      "id": "vs-debug-pdb",
+      "difficulty": "advanced",
+      "question": ".pdb files ka main kaam kya hai?",
+      "options": [
+        "Database connection strings store karna",
+        "Compiled code ko source code lines se map karna — debugging aur stack traces ke line numbers ke liye",
+        "NuGet packages cache karna",
+        "App ko fast banana"
+      ],
+      "correctIndex": 1,
+      "explanation": "Symbols ke bina debugger aur crash analysis source lines nahi dikha sakte."
+    }
+  ]
+}

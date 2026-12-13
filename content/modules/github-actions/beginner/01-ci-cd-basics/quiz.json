@@ -1,0 +1,121 @@
+{
+  "questions": [
+    {
+      "id": "gha-b1-q1",
+      "difficulty": "beginner",
+      "question": "Continuous Integration (CI) ka sabse sahi matlab kya hai?",
+      "options": [
+        "Har change pe automatically build aur tests chalana",
+        "Har raat manually production deploy karna",
+        "Sirf release ke din code merge karna",
+        "Developer ke laptop pe hi tests chalana"
+      ],
+      "correctIndex": 0,
+      "explanation": "CI = har push / PR pe neutral machine pe automatic build + test, taaki integration problems turant pakdi jaayein."
+    },
+    {
+      "id": "gha-b1-q2",
+      "difficulty": "beginner",
+      "question": "GitHub Actions workflow files repo mein kahan rakhi jaati hain?",
+      "options": [
+        "Repo root mein workflow.yml",
+        ".github/workflows/ folder mein",
+        ".github/actions.yml",
+        "docs/workflows/ folder mein"
+      ],
+      "correctIndex": 1,
+      "explanation": "GitHub sirf .github/workflows/ ke andar ki .yml / .yaml files ko workflows maanta hai."
+    },
+    {
+      "id": "gha-b1-q3",
+      "difficulty": "beginner",
+      "question": "Ek step mein `run:` aur `uses:` ka farak kya hai?",
+      "options": [
+        "Dono same hain",
+        "`run` action chalata hai, `uses` shell command",
+        "`run` shell command chalata hai, `uses` reusable action",
+        "`uses` sirf Windows pe chalta hai"
+      ],
+      "correctIndex": 2,
+      "explanation": "`run:` shell script chalata hai; `uses:` ek ready-made action (jaise actions/checkout@v7) chalata hai."
+    },
+    {
+      "id": "gha-b1-q4",
+      "difficulty": "intermediate",
+      "question": "Test step fail hone ke baad bhi test results upload karne ke liye upload step pe kya likhoge?",
+      "options": [
+        "if: success()",
+        "if: ${{ !cancelled() }}",
+        "needs: test",
+        "continue-on-error: false"
+      ],
+      "correctIndex": 1,
+      "explanation": "Default condition success() hai; !cancelled() fail hone pe bhi chalta hai (sirf cancel pe nahi)."
+    },
+    {
+      "id": "gha-b1-q5",
+      "difficulty": "intermediate",
+      "question": "Ek step se doosre step ko value (jaise image tag) bhejne ka current tareeka?",
+      "options": [
+        "echo \"::set-output name=tag::v1\"",
+        "export TAG=v1 (agle step mein mil jaayega)",
+        "echo \"tag=v1\" >> \"$GITHUB_OUTPUT\" aur step pe id",
+        "Artifact upload karna zaroori hai"
+      ],
+      "correctIndex": 2,
+      "explanation": "Step ko id do aur $GITHUB_OUTPUT file mein key=value likho; ::set-output deprecated hai aur export agle step tak nahi jaata."
+    },
+    {
+      "id": "gha-b1-q6",
+      "difficulty": "intermediate",
+      "question": "Job \"Waiting for a runner to pick up this job\" mein hamesha atki hai. Sabse likely wajah?",
+      "options": [
+        "GITHUB_TOKEN expire ho gaya",
+        "runs-on mein galat / typo label (jaise ubuntu-latst)",
+        "Test fail ho gaye",
+        "Workflow mein name: missing hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Koi runner us label se match nahi karta to job queue mein rehti hai; actionlint aise label typos pakadta hai."
+    },
+    {
+      "id": "gha-b1-q7",
+      "difficulty": "advanced",
+      "question": "`run: echo \"${{ github.event.pull_request.title }}\"` kyun risky hai?",
+      "options": [
+        "Title bahut lamba ho sakta hai",
+        "Expression shell chalne se pehle text mein paste hota hai, to title mein likha code execute ho sakta hai",
+        "PR title secrets mein store hota hai",
+        "echo GitHub runner pe allowed nahi"
+      ],
+      "correctIndex": 1,
+      "explanation": "${{ }} substitution run se pehle hota hai (script injection). Untrusted value env: se bhejo aur \"$TITLE\" use karo."
+    },
+    {
+      "id": "gha-b1-q8",
+      "difficulty": "advanced",
+      "question": "Python PyYAML se workflow load karne pe top-level keys mein `on` ki jagah `True` aaya. Kyun?",
+      "options": [
+        "Workflow file corrupt hai",
+        "YAML 1.1 rules mein `on` boolean true maana jaata hai",
+        "GitHub `on` ko encrypt karta hai",
+        "Python 3 mein `on` reserved keyword hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "YAML 1.1 mein on/off/yes/no booleans hain. GitHub ka parser ise key samajhta hai, lekin custom scripts mein ye trap hai."
+    },
+    {
+      "id": "gha-b1-q9",
+      "difficulty": "advanced",
+      "question": "Regulated payroll system ke liye Continuous Delivery vs Continuous Deployment — aam taur pe kya choose hota hai aur kyun?",
+      "options": [
+        "Continuous Deployment, kyunki approval slow hai",
+        "Koi automation nahi, sab manual",
+        "Continuous Delivery: poora pipeline automated, production se pehle approval gate",
+        "Sirf CI, CD kabhi nahi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Compliance aur business timing ke liye production pe human approval rakhte hain, baaki sab automated — yahi Continuous Delivery hai."
+    }
+  ]
+}

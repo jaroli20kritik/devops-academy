@@ -1,0 +1,53 @@
+# Default values — staging/prod files sirf differences override karti hain.
+replicaCount: 2
+
+image:
+  repository: emsacr.azurecr.io/ems-api
+  tag: ""                 # khaali => Chart.appVersion use hoga
+  digest: ""              # CI se: sha256:...  (set ho to tag se priority)
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  create: true
+  workloadIdentityClientId: ""
+
+config:
+  aspnetcoreEnvironment: Production
+  logLevel: Information
+  enableSalaryExport: false
+
+# Secret chart nahi banata — pehle se maujood secret ka naam do (CI / Key Vault CSI se banta hai)
+existingSecret: ems-api-secrets
+
+service:
+  port: 80
+  targetPort: 8080
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    memory: 512Mi
+
+probes:
+  livePath: /health/live
+  readyPath: /health/ready
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+pdb:
+  enabled: true
+  minAvailable: 1
+
+gateway:
+  enabled: false
+  className: approuting-istio
+  hostname: ems.example.com
+
+networkPolicy:
+  enabled: true

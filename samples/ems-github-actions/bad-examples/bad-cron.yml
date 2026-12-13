@@ -1,0 +1,13 @@
+# JAAN-BOOJH KAR GALAT: cron aur matrix galtiyan.
+name: nightly
+on:
+  schedule:
+    - cron: "0 25 * * *"
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest]
+    steps:
+      - run: echo "${{ matrix.dotnet }}"

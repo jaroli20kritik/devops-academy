@@ -1,0 +1,1 @@
+{ "slug": "deployment", "title": "Deployment (CD)", "order": 1, "summary": "Azure pe OIDC deploy, environments, approvals, rollback aur release workflows" }

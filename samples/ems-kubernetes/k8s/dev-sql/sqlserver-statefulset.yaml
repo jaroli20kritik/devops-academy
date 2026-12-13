@@ -1,0 +1,70 @@
+# SIRF local/dev learning ke liye. Production EMS data Azure SQL (managed) pe rehta hai.
+# SQL Server Developer edition: free for dev/test, production use allowed nahi.
+apiVersion: v1
+kind: Service
+metadata:
+  name: mssql
+  namespace: ems-dev
+  labels:
+    app.kubernetes.io/name: mssql
+spec:
+  clusterIP: None            # headless: stable DNS mssql-0.mssql.ems-dev.svc.cluster.local
+  selector:
+    app.kubernetes.io/name: mssql
+  ports:
+    - name: tds
+      port: 1433
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mssql
+  namespace: ems-dev
+  labels:
+    app.kubernetes.io/name: mssql
+spec:
+  serviceName: mssql
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mssql
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: mssql
+    spec:
+      securityContext:
+        fsGroup: 10001         # mssql image ka non-root user (UID 10001)
+      containers:
+        - name: mssql
+          image: mcr.microsoft.com/mssql/server:2022-latest
+          ports:
+            - name: tds
+              containerPort: 1433
+          env:
+            - name: ACCEPT_EULA
+              value: "Y"
+            - name: MSSQL_PID
+              value: "Developer"
+            - name: MSSQL_SA_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mssql-sa
+                  key: password
+          resources:
+            requests:
+              cpu: 500m
+              memory: 2Gi
+            limits:
+              memory: 2Gi
+          volumeMounts:
+            - name: data
+              mountPath: /var/opt/mssql
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 8Gi

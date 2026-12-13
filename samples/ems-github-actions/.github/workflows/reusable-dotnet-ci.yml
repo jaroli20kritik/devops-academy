@@ -1,0 +1,50 @@
+# Reusable workflow: kai repos/workflows isse `uses:` karke same .NET CI chala sakte hain.
+# Status: actionlint se validate kiya (11 Dec 2026). GitHub pe NAHI chalaya gaya.
+name: reusable-dotnet-ci
+
+on:
+  workflow_call:
+    inputs:
+      solution:
+        description: "Solution / project path"
+        type: string
+        default: Ems.slnx
+      test-project:
+        description: "Test project path"
+        type: string
+        required: true
+      configuration:
+        type: string
+        default: Release
+    outputs:
+      test-outcome:
+        description: "Test step ka outcome (success / failure)"
+        value: ${{ jobs.build-test.outputs.test-outcome }}
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      test-outcome: ${{ steps.test.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup EMS toolchain
+        uses: ./.github/actions/setup-ems
+
+      - name: Build
+        env:
+          SLN: ${{ inputs.solution }}
+          CFG: ${{ inputs.configuration }}
+        run: dotnet build "$SLN" -c "$CFG"
+
+      - name: Test
+        id: test
+        env:
+          TESTS: ${{ inputs.test-project }}
+          CFG: ${{ inputs.configuration }}
+        run: dotnet test "$TESTS" -c "$CFG" --no-build

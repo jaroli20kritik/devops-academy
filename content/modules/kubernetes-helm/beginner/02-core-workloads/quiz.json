@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "k8s-b2-q1",
+      "difficulty": "beginner",
+      "question": "Stateless EMS API ke liye kaunsa workload object sabse sahi hai?",
+      "options": ["Naked Pod", "Deployment", "StatefulSet", "DaemonSet"],
+      "correctIndex": 1,
+      "explanation": "Deployment replicas, self-healing, rolling update aur rollback deta hai — stateless apps ke liye standard."
+    },
+    {
+      "id": "k8s-b2-q2",
+      "difficulty": "beginner",
+      "question": "Service ka default type kya hai?",
+      "options": ["NodePort", "LoadBalancer", "ClusterIP", "ExternalName"],
+      "correctIndex": 2,
+      "explanation": "ClusterIP sirf cluster ke andar reachable virtual IP deta hai; type na likho to yahi banta hai."
+    },
+    {
+      "id": "k8s-b2-q3",
+      "difficulty": "beginner",
+      "question": "Deployment ko galat version se pichhle version pe wapas laane ki command?",
+      "options": ["kubectl rollback ems-api", "kubectl rollout undo deployment/ems-api", "kubectl delete rs", "kubectl apply --previous"],
+      "correctIndex": 1,
+      "explanation": "`rollout undo` pichla ReplicaSet scale up karta hai; baad mein Git bhi revert karo."
+    },
+    {
+      "id": "k8s-b2-q4",
+      "difficulty": "intermediate",
+      "question": "replicas 4, maxSurge 25%, maxUnavailable 25% — rollout ke dauraan maximum kitne pods ho sakte hain?",
+      "options": ["4", "5", "6", "8"],
+      "correctIndex": 1,
+      "explanation": "maxSurge round up hota hai: 4 × 25% = 1, isliye max 4 + 1 = 5 (repo ke rollout_math.py run se verified)."
+    },
+    {
+      "id": "k8s-b2-q5",
+      "difficulty": "intermediate",
+      "question": "Service bani hai par traffic kahin nahi jaata. Sabse pehle kya check karoge?",
+      "options": ["Node ka OS version", "Service ki EndpointSlices — selector match aur pods Ready hain ya nahi", "Docker Desktop ka version", "etcd ka backup"],
+      "correctIndex": 1,
+      "explanation": "Khaali EndpointSlice ka matlab selector galat ya koi pod Ready nahi."
+    },
+    {
+      "id": "k8s-b2-q6",
+      "difficulty": "intermediate",
+      "question": "Doosre namespace `ems-stg` ki Service `ems-api` ko call karne ka sahi naam?",
+      "options": ["ems-api", "ems-api.ems-stg", "ems-stg/ems-api", "localhost:ems-api"],
+      "correctIndex": 1,
+      "explanation": "Short naam sirf same namespace mein chalta hai; doosre namespace se `name.namespace` ya FQDN."
+    },
+    {
+      "id": "k8s-b2-q7",
+      "difficulty": "advanced",
+      "question": "Deployment ke selector mein `app.kubernetes.io/version` label kyun nahi daalna chahiye?",
+      "options": ["Labels mein dots allowed nahi", "Selector immutable hai; version badalne pe Deployment update hi nahi ho payega", "Service version label padh nahi sakti", "Isse image pull slow hota hai"],
+      "correctIndex": 1,
+      "explanation": "Selector create ke baad badal nahi sakta; changing labels wahan rakhne se har release pe recreate karna padega."
+    },
+    {
+      "id": "k8s-b2-q8",
+      "difficulty": "advanced",
+      "question": "Headless Service (`clusterIP: None`) DNS query pe kya return karti hai?",
+      "options": ["Ek virtual IP", "Seedha Ready pod IPs (aur StatefulSet pods ke individual naam)", "Node IP", "Kuch nahi"],
+      "correctIndex": 1,
+      "explanation": "Virtual IP nahi hota; StatefulSet jaise `mssql-0.mssql` stable names ke liye use hoti hai."
+    },
+    {
+      "id": "k8s-b2-q9",
+      "difficulty": "advanced",
+      "question": "Rolling update mein purane pod ko band karte waqt Kubernetes pehle kya bhejta hai?",
+      "options": ["SIGKILL turant", "SIGTERM, phir grace period ke baad SIGKILL", "HTTP DELETE request", "Kuch nahi, seedha node reboot"],
+      "correctIndex": 1,
+      "explanation": "terminationGracePeriodSeconds (default 30s) tak app SIGTERM pe in-flight requests complete kar sakti hai."
+    }
+  ]
+}

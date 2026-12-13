@@ -1,0 +1,6 @@
+{
+  "slug": "docker-compose",
+  "title": "Docker Compose",
+  "order": 3,
+  "summary": "EMS API + SQL Server jaise multi-container applications ek YAML file se chalana"
+}

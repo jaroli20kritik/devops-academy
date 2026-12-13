@@ -1,0 +1,87 @@
+# Caller workflow: reusable workflow ko PR pe chalata hai + PR title check.
+# Branch ruleset mein sirf "gate" job ko required status check banao (neeche dekho).
+# Status: actionlint se validate kiya (11 Dec 2026). GitHub pe NAHI chalaya gaya.
+name: pr-checks
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+  merge_group:                 # merge queue on ho to required checks yahan bhi chalne chahiye
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Path filter workflow level pe lagate to sirf-docs PR pe required check "Expected" pe atak jaata.
+  # Isliye workflow hamesha chalta hai; changes job decide karti hai ki .NET tests chahiye ya nahi.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2          # PR merge commit + uska pehla parent (base)
+      - id: diff
+        run: |
+          if git diff --name-only HEAD^1 HEAD | grep -qE '^(src|tests)/|\.csproj$|^global\.json$'; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  unit-tests:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'   # skip hua job required check mein "success" ginta hai
+    uses: ./.github/workflows/reusable-dotnet-ci.yml
+    with:
+      test-project: tests/Ems.UnitTests
+
+  pr-title:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conventional commit style title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}   # untrusted input → env, seedha run: mein nahi
+        run: |
+          if printf '%s' "$TITLE" | grep -Eq '^(feat|fix|docs|chore|refactor|test|ci)(\([a-z0-9-]+\))?: .+'; then
+            echo "Title OK: $TITLE"
+          else
+            echo "::error::PR title 'type(scope): message' format mein ho (jaise 'feat(api): add employee search')"
+            exit 1
+          fi
+
+  report:
+    needs: unit-tests
+    if: needs.unit-tests.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reusable workflow ka output
+        env:
+          OUTCOME: ${{ needs.unit-tests.outputs.test-outcome }}
+        run: echo "Unit tests outcome = $OUTCOME" >> "$GITHUB_STEP_SUMMARY"
+
+  # Ruleset mein SIRF ye ek job required rakho. Skipped job "success" report karta hai —
+  # agar `changes` fail hua aur unit-tests skip ho gaye to bina gate ke PR merge ho jaata.
+  gate:
+    if: always()
+    needs: [changes, unit-tests, pr-title]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Saare jobs ka result check karo
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for r in $RESULTS; do
+            if [ "$r" = "failure" ] || [ "$r" = "cancelled" ]; then
+              echo "::error::Koi required job fail / cancel hua"; exit 1
+            fi
+          done
+          echo "gate passed"

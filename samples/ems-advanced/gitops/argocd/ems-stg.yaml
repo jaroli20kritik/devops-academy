@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ems-stg
+  namespace: argocd
+spec:
+  project: ems
+  source:
+    repoURL: https://github.com/contoso/ems-gitops.git
+    targetRevision: main
+    path: overlays/stg
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ems-stg
+  syncPolicy:
+    automated:
+      prune: true        # Git se hata to cluster se bhi hatao
+      selfHeal: true     # kubectl edit se drift → wapas Git state
+    syncOptions:
+      - ServerSideApply=true
+      - CreateNamespace=true

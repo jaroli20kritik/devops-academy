@@ -1,0 +1,111 @@
+{
+  "questions": [
+    {
+      "id": "vs-build-rebuild",
+      "difficulty": "beginner",
+      "question": "Build aur Rebuild mein farak?",
+      "options": [
+        "Dono same",
+        "Build sirf badle hue projects compile karta hai; Rebuild clean karke sab dobara compile karta hai",
+        "Rebuild sirf tests chalata hai",
+        "Build Release mein hota hai, Rebuild Debug mein"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rebuild = Clean + Build. Stale output problems mein kaam aata hai."
+    },
+    {
+      "id": "vs-nuget-what",
+      "difficulty": "beginner",
+      "question": "EF Core SQL Server provider project mein add karne ka CLI command?",
+      "options": [
+        "dotnet new package Microsoft.EntityFrameworkCore.SqlServer",
+        "dotnet add package Microsoft.EntityFrameworkCore.SqlServer",
+        "nuget install efcore",
+        "dotnet build --package efcore"
+      ],
+      "correctIndex": 1,
+      "explanation": "`dotnet add package` csproj mein PackageReference add karta hai."
+    },
+    {
+      "id": "vs-release-prod",
+      "difficulty": "beginner",
+      "question": "Production deployment kis configuration mein honi chahiye?",
+      "options": ["Debug", "Release", "Koi bhi", "Test"],
+      "correctIndex": 1,
+      "explanation": "Release optimizations on karta hai aur Debug-only code exclude karta hai."
+    },
+    {
+      "id": "vs-cpm",
+      "difficulty": "intermediate",
+      "question": "10 projects mein EF Core ka version ek jagah se control karna hai. Kya use karoge?",
+      "options": ["global.json", "Directory.Packages.props (Central Package Management)", "nuget.config", "launchSettings.json"],
+      "correctIndex": 1,
+      "explanation": "CPM mein versions Directory.Packages.props mein, csproj mein version-less PackageReference."
+    },
+    {
+      "id": "vs-publish-runtime-error",
+      "difficulty": "intermediate",
+      "question": "Framework-dependent publish server pe chalane pe 'You must install or update .NET' error. Options mein se kya sahi fix NAHI hai?",
+      "options": [
+        "Server pe ASP.NET Core 10 runtime install karna",
+        "Self-contained publish karna",
+        "Docker aspnet:10.0 image mein chalana",
+        "Debug configuration mein publish karna"
+      ],
+      "correctIndex": 3,
+      "explanation": "Configuration se runtime requirement nahi badalti. Runtime install, self-contained, ya Docker — teeno valid fixes hain."
+    },
+    {
+      "id": "vs-vulnerable",
+      "difficulty": "intermediate",
+      "question": "Indirect (transitive) dependencies mein bhi known vulnerabilities check karne ka command?",
+      "options": [
+        "dotnet list package --outdated",
+        "dotnet list package --vulnerable --include-transitive",
+        "dotnet restore --force",
+        "dotnet build --audit"
+      ],
+      "correctIndex": 1,
+      "explanation": "--include-transitive ke bina sirf top-level packages check hote hain."
+    },
+    {
+      "id": "vs-if-debug",
+      "difficulty": "advanced",
+      "question": "`#if DEBUG` block ke andar ka endpoint Release build mein kya hota hai?",
+      "options": [
+        "Runtime pe disable hota hai",
+        "Compile hi nahi hota — DLL mein exist nahi karta",
+        "Sirf admin ke liye chalta hai",
+        "Warning deta hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Preprocessor directive compile-time pe code include/exclude karta hai."
+    },
+    {
+      "id": "vs-self-contained",
+      "difficulty": "advanced",
+      "question": "Self-contained deployment ka ek nuksaan kya hai?",
+      "options": [
+        "Server pe .NET runtime install karna padta hai",
+        "Output bada hota hai aur runtime security patches ke liye app ko republish karna padta hai",
+        "Linux pe nahi chalta",
+        "Debugging impossible ho jati hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Runtime app ke saath bundled hai, isliye runtime update = naya publish + deploy."
+    },
+    {
+      "id": "vs-ci-artifacts",
+      "difficulty": "advanced",
+      "question": "Production artifacts developer ke laptop se 'right-click Publish' ki jagah CI se kyun banane chahiye?",
+      "options": [
+        "CI fast hota hai, bas",
+        "Reproducibility, commit SHA se traceability, clean environment aur audit trail",
+        "Visual Studio publish kaam nahi karta",
+        "Licence ki wajah se"
+      ],
+      "correctIndex": 1,
+      "explanation": "Local machine pe uncommitted changes, alag SDK ya local files artifact mein ja sakti hain."
+    }
+  ]
+}

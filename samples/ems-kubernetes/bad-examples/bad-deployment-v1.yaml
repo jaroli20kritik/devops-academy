@@ -1,0 +1,24 @@
+# JAAN-BOOJHKAR GALAT — valid schema, lekin security/reliability gaps (checkov pakadta hai)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ems-api
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ems
+  template:
+    metadata:
+      labels:
+        app: ems-api            # selector se match nahi karta!
+    spec:
+      containers:
+        - name: api
+          image: emsacr.azurecr.io/ems-api:latest
+          securityContext:
+            privileged: true
+          env:
+            - name: ConnectionStrings__EmsDb
+              value: "Server=sql;User Id=sa;Password=P@ssw0rd123"

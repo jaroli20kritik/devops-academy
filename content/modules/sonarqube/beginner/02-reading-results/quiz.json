@@ -1,0 +1,91 @@
+{
+  "questions": [
+    {
+      "id": "sq-b2-q1",
+      "difficulty": "beginner",
+      "question": "SonarQube ki teen software qualities kaunsi hain?",
+      "options": ["Speed, Size, Style", "Security, Reliability, Maintainability", "Bugs, Tests, Docs", "Frontend, Backend, Database"],
+      "correctIndex": 1,
+      "explanation": "Har issue in qualities ko affect karta hai; ratings bhi inhi ke liye bante hain."
+    },
+    {
+      "id": "sq-b2-q2",
+      "difficulty": "beginner",
+      "question": "Default cost to develop one line of code (technical debt ratio ke liye)?",
+      "options": ["1 minute", "10 minutes", "30 minutes", "1 hour"],
+      "correctIndex": 2,
+      "explanation": "Default 30 minutes per line; admin badal sakta hai."
+    },
+    {
+      "id": "sq-b2-q3",
+      "difficulty": "beginner",
+      "question": "Issue sahi hai lekin team abhi fix nahi karegi (business reason). Kaunsa status?",
+      "options": ["False positive", "Accepted", "Fixed", "Closed"],
+      "correctIndex": 1,
+      "explanation": "Accepted (pehle 'Won't fix') — reason ke saath. False positive sirf jab rule galat ho."
+    },
+    {
+      "id": "sq-b2-q4",
+      "difficulty": "intermediate",
+      "question": "Debt ratio 15% ho to maintainability rating?",
+      "options": ["A", "B", "C", "D"],
+      "correctIndex": 2,
+      "explanation": "Grid: A ≤5%, B <10%, C <20%, D <50%, E ≥50%. Course ka debt_rating.py bhi 15% pe C deta hai (recorded)."
+    },
+    {
+      "id": "sq-b2-q5",
+      "difficulty": "intermediate",
+      "question": "Project perfect hai sirf ek Blocker security issue hai. Security rating (MQR)?",
+      "options": ["A", "C", "D", "E"],
+      "correctIndex": 3,
+      "explanation": "Security / reliability rating sabse bure issue ki severity se banti hai; Blocker = E."
+    },
+    {
+      "id": "sq-b2-q6",
+      "difficulty": "intermediate",
+      "question": "MQR mode mein severities kaunsi hain?",
+      "options": ["Blocker, Critical, Major, Minor, Info", "Blocker, High, Medium, Low, Info", "P1, P2, P3", "Error, Warning, Info"],
+      "correctIndex": 1,
+      "explanation": "Standard Experience mein Blocker / Critical / Major / Minor / Info hain; MQR mein High / Medium / Low."
+    },
+    {
+      "id": "sq-b2-q7",
+      "difficulty": "advanced",
+      "question": "Cognitive Complexity aur Cyclomatic Complexity mein main farak?",
+      "options": [
+        "Dono same hain",
+        "Cognitive nesting ko extra penalise karti hai aur padhne ki mushkil naapti hai; cyclomatic independent paths",
+        "Cyclomatic sirf JavaScript ke liye",
+        "Cognitive sirf test code pe"
+      ],
+      "correctIndex": 1,
+      "explanation": "Isliye deep nested if / loops cognitive complexity tezi se badhate hain (EMS calculateBonus = 20)."
+    },
+    {
+      "id": "sq-b2-q8",
+      "difficulty": "advanced",
+      "question": "Team ka release cycle 3 mahine hai. New code definition '30 days' rakhne se kya problem?",
+      "options": [
+        "Koi problem nahi",
+        "Release ke beech hi kaam purana ban jaata hai, gate ka scope release ke kaam se match nahi karta",
+        "Analysis slow ho jaata hai",
+        "Coverage 0 ho jaata hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Previous version ya reference branch definition release process ke saath align hoti hai."
+    },
+    {
+      "id": "sq-b2-q9",
+      "difficulty": "advanced",
+      "question": "Course mein no-hardcoded-passwords (S2068) rule recommended config mein ON tha, phir bhi connection string password nahi pakda. Sahi conclusion?",
+      "options": [
+        "Rule off tha",
+        "Rule ka detection logic specific patterns tak hai; secrets ke liye dedicated secret scanning bhi chahiye",
+        "ESLint chala hi nahi",
+        "JS mein passwords allowed hain"
+      ],
+      "correctIndex": 1,
+      "explanation": "Recorded run: rule = error, exit 0. Tools ki coverage ko samjho aur layers mein defense rakho."
+    }
+  ]
+}

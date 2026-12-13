@@ -1,0 +1,120 @@
+# EMS project step 11 — container image ko Azure App Service pe deploy (staging → approval → production).
+# Azure login OIDC se: repo mein koi client secret / password store nahi.
+# Status: actionlint se validate kiya (11 Dec 2026). Azure subscription pe NAHI chalaya gaya.
+name: deploy
+
+on:
+  # docker-publish.yml main pe image push karne ke baad isse call karta hai (workflow_run se safer).
+  workflow_call:
+    inputs:
+      image-tag:
+        type: string
+        required: true
+      target:
+        type: string
+        default: production
+  # Manual deploy / rollback: Actions tab → deploy → Run workflow.
+  workflow_dispatch:
+    inputs:
+      image-tag:
+        description: "Kaunsa image tag deploy karna hai (rollback ke liye purana sha-... tag do)"
+        required: true
+        type: string
+      target:
+        description: "Kahan tak deploy (production chuno to pehle staging, phir approval)"
+        required: true
+        type: choice
+        options: [staging, production]
+
+permissions:
+  contents: read
+
+# Ek waqt pe ek hi deploy; chalte hue deploy ko cancel nahi karna.
+concurrency:
+  group: deploy-ems
+  cancel-in-progress: false
+
+
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: ${{ steps.deploy.outputs.webapp-url }}
+    permissions:
+      contents: read
+      id-token: write          # OIDC token maangne ke liye zaroori
+    steps:
+      - name: Image reference (lowercase owner)
+        env:
+          TAG: ${{ inputs.image-tag }}
+        run: echo "IMAGE_REF=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/ems-api:${TAG}" >> "$GITHUB_ENV"
+
+      - name: Azure login (OIDC)
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy container
+        id: deploy
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.WEBAPP_NAME }}
+          images: ${{ env.IMAGE_REF }}
+
+      - name: Smoke test
+        env:
+          URL: ${{ steps.deploy.outputs.webapp-url }}
+        run: |
+          for i in 1 2 3 4 5; do
+            if curl -fsS "$URL/health"; then echo; echo "healthy"; exit 0; fi
+            echo "attempt $i failed, retry in 10s"; sleep 10
+          done
+          echo "::error::Health check fail — deploy ko healthy mat maano"
+          exit 1
+
+  production:
+    needs: staging              # staging fail → production chalega hi nahi
+    if: inputs.target == 'production'
+    runs-on: ubuntu-latest
+    environment:
+      name: production         # Settings → Environments mein required reviewers = approval gate
+      url: ${{ steps.deploy.outputs.webapp-url }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Image reference (lowercase owner)
+        env:
+          TAG: ${{ inputs.image-tag }}
+        run: echo "IMAGE_REF=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/ems-api:${TAG}" >> "$GITHUB_ENV"
+
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy container
+        id: deploy
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.WEBAPP_NAME }}
+          images: ${{ env.IMAGE_REF }}
+
+      - name: Smoke test
+        env:
+          URL: ${{ steps.deploy.outputs.webapp-url }}
+        run: curl -fsS --retry 5 --retry-delay 10 --retry-all-errors "$URL/health"
+
+      - name: Summary
+        env:
+          TAG: ${{ inputs.image-tag }}
+        run: |
+          {
+            echo "### Production deploy"
+            echo "- Image tag: \`$TAG\`"
+            echo "- Rollback: Actions → deploy → Run workflow → purana tag + production"
+          } >> "$GITHUB_STEP_SUMMARY"

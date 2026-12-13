@@ -1,0 +1,101 @@
+{
+  "questions": [
+    {
+      "id": "az-b1-q1",
+      "difficulty": "beginner",
+      "question": "Azure App Service aur Azure SQL Database kis service model mein aate hain?",
+      "options": ["IaaS", "PaaS", "SaaS", "On-premises"],
+      "correctIndex": 1,
+      "explanation": "Platform (OS, patching, runtime) Azure manage karta hai; tum app aur data."
+    },
+    {
+      "id": "az-b1-q2",
+      "difficulty": "beginner",
+      "question": "Resource group kya hai?",
+      "options": ["Billing account", "Resources ka logical container jo saath manage / delete hota hai", "Virtual network", "User group"],
+      "correctIndex": 1,
+      "explanation": "RG ek app / environment ke resources ko group karta hai."
+    },
+    {
+      "id": "az-b1-q3",
+      "difficulty": "beginner",
+      "question": "Azure CLI mein current subscription badalne ki command?",
+      "options": ["az login --sub", "az account set --subscription <name>", "az group set", "az config sub"],
+      "correctIndex": 1,
+      "explanation": "az account set; confirm ke liye az account show."
+    },
+    {
+      "id": "az-b1-q4",
+      "difficulty": "intermediate",
+      "question": "Azure SQL Database free offer (Dec 2026) mein per database monthly kya free hai?",
+      "options": [
+        "1 vCore always-on",
+        "100,000 vCore-seconds + 32 GB data + 32 GB backup",
+        "Unlimited compute 12 mahine",
+        "Sirf 1 GB"
+      ],
+      "correctIndex": 1,
+      "explanation": "Per subscription 10 serverless DBs tak, subscription ki lifetime."
+    },
+    {
+      "id": "az-b1-q5",
+      "difficulty": "intermediate",
+      "question": "Monthly budget 100% cross hone pe kya hota hai?",
+      "options": ["Saare resources band", "Subscription delete", "Sirf alerts / notifications (automation alag se)", "Credit card block"],
+      "correctIndex": 2,
+      "explanation": "Budgets notify karte hain; resources band karne ke liye action group / runbook automation chahiye."
+    },
+    {
+      "id": "az-b1-q6",
+      "difficulty": "intermediate",
+      "question": "Script ne galat subscription mein resources bana diye. Prevention?",
+      "options": [
+        "Portal use karo",
+        "Script ke shuru mein explicit az account set + az account show",
+        "Tags hatao",
+        "Region badlo"
+      ],
+      "correctIndex": 1,
+      "explanation": "CLI pichla context yaad rakhta hai; har script explicit context set kare."
+    },
+    {
+      "id": "az-b1-q7",
+      "difficulty": "advanced",
+      "question": "Course ke free_grants.py mein same 0.5 vCPU / 1 GiB app 24 h/day active pe kya result aaya?",
+      "options": [
+        "Free grant mein fit",
+        "vCPU-seconds aur GiB-seconds dono free grant se bahar (billable)",
+        "Sirf requests billable",
+        "Container Apps 24 ghante nahi chal sakta"
+      ],
+      "correctIndex": 1,
+      "explanation": "1,296,000 vCPU-s vs 180,000 free (recorded). 2 h/day scenario poora free tha."
+    },
+    {
+      "id": "az-b1-q8",
+      "difficulty": "advanced",
+      "question": "Prod aur non-prod ko alag subscriptions mein rakhne ka sabse bada fayda?",
+      "options": [
+        "Sasta",
+        "Blast radius, RBAC / policy separation aur saaf cost reporting",
+        "Fast deploy",
+        "Region choice"
+      ],
+      "correctIndex": 1,
+      "explanation": "Galti ya permission issue non-prod se prod tak nahi failta."
+    },
+    {
+      "id": "az-b1-q9",
+      "difficulty": "advanced",
+      "question": "Log Analytics bill achanak bada hua. Sabse common wajah?",
+      "options": [
+        "Workspace ka naam",
+        "Zyada log ingestion (debug logs full volume) aur lambi retention",
+        "Tags",
+        "Region"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ingestion GB pe charge; log levels, sampling, retention tune karo."
+    }
+  ]
+}
