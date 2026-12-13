@@ -37,8 +37,8 @@ jobs:
       - run: npm ci
       - name: Content check
         run: npm run content:check
-      - name: Unit tests
-        run: npx vitest run
+      - name: Tests (content build + unit + script tests)
+        run: npm test
       - name: Build for the Pages sub-path
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}

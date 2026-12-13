@@ -11,7 +11,7 @@
     "content:build": "tsx scripts/build-manifest.ts",
     "content:manifest": "tsx scripts/build-manifest.ts",
     "typecheck": "tsc --noEmit -p .",
-    "test": "vitest run && npm run test:scripts",
+    "test": "npm run content:build && vitest run && npm run test:scripts",
     "test:scripts": "tsx --test scripts/**/*.test.ts",
     "test:e2e": "playwright test"
   },
