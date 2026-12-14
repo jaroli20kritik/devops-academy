@@ -1,6 +1,6 @@
 # Website ko GitHub Pages pe deploy karta hai: https://jaroli20kritik.github.io/devops-academy/
 # Sirf static frontend jaata hai (guest mode — progress browser mein). API Pages pe nahi chalti.
-# Ek baar repo Settings → Pages → Source: "GitHub Actions" set karna zaroori hai.
+# Ek baar repo Settings → Pages → Source: "GitHub Actions" set karna zaroori hai (14 Dec 2026 ko set kiya).
 name: deploy-pages
 
 on:
